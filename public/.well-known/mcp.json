@@ -1,0 +1,21 @@
+{
+  "name": "GBScout",
+  "title": "GBScout - Compare eSIM prices by cost per GB",
+  "description": "Live feed of eSIM plans across providers (Airalo, Holafly, Saily, Nomad, Ubigi, Yesim, Jetpac) for 50+ destinations, ranked by price per GB, with price history per destination. Free, no login, prices never converted between currencies.",
+  "version": "1.0.0",
+  "homepage": "https://gbscout.com",
+  "documentation": "https://gbscout.com/llms.txt",
+  "mcp": {
+    "url": "https://gbscout.com/mcp",
+    "transport": "streamable-http",
+    "authentication": "none"
+  },
+  "tools": [
+    { "name": "compare_esim", "description": "Compare the cheapest eSIM plans across providers for a destination, ranked by price per GB, each with its GBScout page link." },
+    { "name": "list_destinations", "description": "All published destinations with the lowest price per GB and the page link per destination." },
+    { "name": "list_providers", "description": "All eSIM providers with their destination coverage, lowest price per GB and sourced facts." },
+    { "name": "get_price_history", "description": "Price history of a destination: whether today's lowest price per GB is genuinely low versus earlier logged prices (daily since October 2026)." }
+  ],
+  "categories": ["travel", "price-comparison", "esim", "connectivity", "data"],
+  "maintainer": { "name": "GBScout", "url": "https://gbscout.com/about" }
+}
