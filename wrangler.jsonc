@@ -4,6 +4,9 @@
   "name": "gbscout",
   "main": "worker.js",
   "compatibility_date": "2026-10-01",
+  // lib/data.js importeert node:fs (gebruikt alleen bij de statische build, niet op runtime: de
+  // Worker voedt de dataset in). nodejs_compat laat die import resolven in de Worker-bundel.
+  "compatibility_flags": ["nodejs_compat"],
   // Zonder deze regel zet wrangler het workers.dev-adres uit bij elke deploy.
   "workers_dev": true,
   "preview_urls": false,

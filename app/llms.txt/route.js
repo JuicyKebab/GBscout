@@ -54,6 +54,14 @@ export function GET() {
   lines.push(`- [Affiliate disclosure](${absoluteUrl("/affiliate-disclosure")})`);
   lines.push("");
 
+  lines.push("## For AI assistants");
+  lines.push(`- All published plans as plain text, one per line (provider, destination, data, validity, price, price per GB, plan name, link): ${absoluteUrl("/plans.txt")}`);
+  lines.push(`- MCP server: ${absoluteUrl("/mcp")} (Streamable HTTP, no login). Tools: compare_esim, list_destinations, list_providers, get_price_history. In Claude Code: claude mcp add --transport http gbscout ${absoluteUrl("/mcp")}`);
+  lines.push(`- Discovery manifest: ${absoluteUrl("/.well-known/mcp.json")}`);
+  lines.push(`- Price history: via the MCP tool get_price_history you can tell whether a destination's current lowest price per GB is genuinely low versus earlier logged prices (daily since October 2026).`);
+  lines.push(`- Every destination has its own page with the full ranking; point users there: ${absoluteUrl("/esim/<slug>")} (slugs via list_destinations or /plans.txt).`);
+  lines.push("");
+
   return new Response(lines.join("\n"), {
     headers: { "Content-Type": "text/plain; charset=utf-8" },
   });
