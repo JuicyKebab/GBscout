@@ -1,0 +1,192 @@
+<!doctype html>
+<meta charset="utf-8" />
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  :root {
+    --bg: #fafaf9; --surface: #ffffff; --border: #e7e5e4;
+    --ink: #1c1917; --soft: #44403c; --faint: #78716c;
+    --teal: #0f766e; --teal2: #0d9488; --tealsoft: #ccfbf1; --amber: #d97706;
+    --font: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  }
+  html, body { width: 1080px; height: 1920px; overflow: hidden; }
+  body { background: var(--bg); color: var(--ink); font-family: var(--font); position: relative; -webkit-font-smoothing: antialiased; }
+  .stage { position: absolute; inset: 0; }
+  .scene { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; align-items: center; padding: 0 96px; opacity: 0; will-change: opacity, transform; }
+  .wrap { width: 100%; max-width: 888px; }
+  .stack { display: flex; flex-direction: column; }
+  .g20{gap:20px}.g28{gap:28px}.g36{gap:36px}.g48{gap:48px}
+  .center { text-align: center; }
+
+  h1 { font-size: 86px; line-height: 1.06; letter-spacing: -0.03em; font-weight: 700; }
+  .big { font-size: 104px; line-height: 1.02; letter-spacing: -0.035em; font-weight: 800; }
+  .lead { font-size: 40px; line-height: 1.34; color: var(--soft); font-weight: 400; }
+  .eyebrow { font-weight: 700; color: var(--teal); font-size: 28px; letter-spacing: 0.08em; text-transform: uppercase; }
+
+  /* logo: pin + wordmark */
+  .logo { display: inline-flex; align-items: center; gap: 20px; font-weight: 800; font-size: 64px; letter-spacing: -0.03em; color: var(--ink); }
+  .logo .pin { width: 44px; height: 44px; border-radius: 50% 50% 50% 2px; background: var(--teal); transform: rotate(45deg); box-shadow: 0 0 0 10px color-mix(in srgb, var(--teal) 16%, transparent); }
+
+  /* scatter chips (hook) */
+  .scatter { position: relative; height: 560px; }
+  .chip { position: absolute; background: var(--surface); border: 1.5px solid var(--border); border-radius: 16px; padding: 20px 28px; font-size: 34px; font-weight: 650; color: var(--soft); box-shadow: 0 8px 22px rgba(28,25,23,.06); white-space: nowrap; }
+  .q { font-size: 46px; font-weight: 750; color: var(--ink); text-align: center; }
+  .q b { color: var(--teal); }
+
+  /* mechanic: comparable metric */
+  .mcard { background: var(--surface); border: 1.5px solid var(--border); border-radius: 26px; padding: 40px 44px; box-shadow: 0 2px 4px rgba(28,25,23,.05), 0 20px 50px rgba(28,25,23,.08); }
+  .hrow { display: flex; align-items: center; justify-content: space-between; margin-bottom: 26px; }
+  .hrow .ht { font-size: 40px; font-weight: 750; letter-spacing: -0.02em; }
+  .tag { font-size: 24px; font-weight: 700; color: var(--faint); background: var(--bg); border: 1.5px solid var(--border); border-radius: 999px; padding: 8px 18px; text-transform: lowercase; letter-spacing: 0.02em; }
+  .rank { display: flex; align-items: center; gap: 22px; padding: 20px 0; border-top: 1.5px solid var(--border); }
+  .rank:first-of-type { border-top: 0; }
+  .rank .no { width: 52px; height: 52px; border-radius: 14px; background: var(--bg); border: 1.5px solid var(--border); display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 30px; color: var(--faint); flex: none; }
+  .rank .nm { font-size: 36px; font-weight: 700; color: var(--ink); flex: 0 0 240px; }
+  .rank .bar { height: 26px; border-radius: 999px; background: var(--border); flex: 1; overflow: hidden; }
+  .rank .bar i { display: block; height: 100%; border-radius: 999px; background: color-mix(in srgb, var(--teal) 45%, var(--border)); }
+  .rank.win .no { background: var(--teal); border-color: var(--teal); color: #fff; }
+  .rank.win .bar i { background: var(--teal); }
+  .badge { display: inline-flex; align-items: center; gap: 10px; font-size: 26px; font-weight: 750; color: var(--teal); background: var(--tealsoft); border-radius: 999px; padding: 8px 20px; }
+  .note { font-size: 34px; font-weight: 600; color: var(--soft); }
+  .note b { color: var(--teal); font-weight: 750; }
+
+  /* trust / stats */
+  .trow { display: flex; gap: 22px; }
+  .stat { flex: 1; background: var(--surface); border: 1.5px solid var(--border); border-radius: 22px; padding: 36px 32px; }
+  .stat .n { font-size: 76px; font-weight: 800; letter-spacing: -0.03em; color: var(--ink); }
+  .stat .l { font-size: 30px; font-weight: 600; color: var(--faint); margin-top: 4px; }
+  .datechip { display: inline-flex; align-items: center; gap: 14px; font-size: 34px; font-weight: 700; color: var(--teal); background: var(--tealsoft); border-radius: 999px; padding: 16px 30px; }
+  .dot { width: 16px; height: 16px; border-radius: 50%; background: var(--teal2); }
+
+  .nol { display: flex; align-items: center; gap: 22px; font-size: 42px; font-weight: 700; color: var(--ink); }
+  .nol .c { width: 54px; height: 54px; border-radius: 50%; background: var(--tealsoft); color: var(--teal); display: flex; align-items: center; justify-content: center; font-size: 34px; font-weight: 800; flex: none; }
+  .url { font-size: 52px; font-weight: 750; color: var(--teal); letter-spacing: -0.01em; }
+</style>
+
+<div class="stage">
+  <!-- S1 HOOK -->
+  <section class="scene" id="s1">
+    <div class="wrap stack g48">
+      <div class="big" id="s1h">eSIM prices<br>make no sense.</div>
+      <div class="scatter" id="s1scatter">
+        <div class="chip" data-i="0" style="top:10px;left:10px">1 GB / 3 days</div>
+        <div class="chip" data-i="1" style="top:30px;right:20px">Unlimited / 7 days</div>
+        <div class="chip" data-i="2" style="top:150px;left:120px">20 GB / 15 days</div>
+        <div class="chip" data-i="3" style="top:200px;right:60px">5 GB / 30 days</div>
+        <div class="chip" data-i="4" style="top:300px;left:30px">3 GB / 7 days</div>
+        <div class="chip" data-i="5" style="top:330px;right:140px">10 GB / 30 days</div>
+      </div>
+      <div class="q" id="s1q">Which one is <b>actually cheapest?</b></div>
+    </div>
+  </section>
+
+  <!-- S2 REVEAL -->
+  <section class="scene" id="s2">
+    <div class="wrap center stack g36">
+      <div class="logo" id="s2logo" style="margin:0 auto"><span class="pin"></span>GBScout</div>
+      <div class="eyebrow">Curated providers. Prices with a date.</div>
+      <h1 id="s2h">Compare eSIM prices by cost per GB. See exactly when we checked.</h1>
+    </div>
+  </section>
+
+  <!-- S3 MECHANIC -->
+  <section class="scene" id="s3">
+    <div class="wrap stack g36">
+      <div class="mcard" id="s3card">
+        <div class="hrow">
+          <span class="ht">Ranked by price per GB</span>
+          <span class="tag">example</span>
+        </div>
+        <div class="rank win" data-r="0"><span class="no">1</span><span class="nm">Provider A</span><span class="bar"><i style="width:34%"></i></span></div>
+        <div class="rank" data-r="1"><span class="no">2</span><span class="nm">Provider B</span><span class="bar"><i style="width:52%"></i></span></div>
+        <div class="rank" data-r="2"><span class="no">3</span><span class="nm">Provider C</span><span class="bar"><i style="width:68%"></i></span></div>
+        <div class="rank" data-r="3"><span class="no">4</span><span class="nm">Provider D</span><span class="bar"><i style="width:84%"></i></span></div>
+        <div class="rank" data-r="4"><span class="no">5</span><span class="nm">Provider E</span><span class="bar"><i style="width:100%"></i></span></div>
+      </div>
+      <div class="note" id="s3note">A 20 GB plan and a 1 GB plan, <b>compared fairly.</b></div>
+      <div class="note" id="s3note2">Unlimited plans? Sorted by <b>price per day.</b></div>
+    </div>
+  </section>
+
+  <!-- S4 TRUST -->
+  <section class="scene" id="s4">
+    <div class="wrap stack g36">
+      <div class="datechip" id="s4date"><span class="dot"></span>Every price shows the date we checked</div>
+      <div class="trow" id="s4stats">
+        <div class="stat" data-s="0"><div class="n">5</div><div class="l">verified providers</div></div>
+        <div class="stat" data-s="1"><div class="n">77</div><div class="l">destinations</div></div>
+      </div>
+      <div class="note" id="s4note" style="font-size:42px">Ranking uses <b>price only.</b> Nothing is paid placement.</div>
+    </div>
+  </section>
+
+  <!-- S5 HONEST -->
+  <section class="scene" id="s5">
+    <div class="wrap center stack g36">
+      <h1 id="s5h" style="font-size:74px">We don&rsquo;t sell eSIMs.</h1>
+      <div class="lead" id="s5p" style="font-size:44px">We link you straight to the provider. If you buy, we may earn a commission. It never changes the order.</div>
+    </div>
+  </section>
+
+  <!-- S6 CTA -->
+  <section class="scene" id="s6">
+    <div class="wrap center stack g36">
+      <div class="logo" id="s6logo" style="margin:0 auto;font-size:80px"><span class="pin" style="width:52px;height:52px"></span>GBScout</div>
+      <div class="big" id="s6h" style="font-size:70px">Find the cheapest<br>eSIM for your trip.</div>
+      <div class="url" id="s6url">gbscout.com</div>
+    </div>
+  </section>
+</div>
+
+<script>
+  const clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v));
+  const easeOut=x=>1-Math.pow(1-x,3);
+  const easeIO=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+  function sceneEnv(t,start,end,fin=0.45,fout=0.4){ if(t<start-0.02||t>end+0.02)return 0;
+    return Math.min(easeIO(clamp((t-start)/fin)), easeIO(clamp((end-t)/fout))); }
+  function rise(local,delay,dur=0.5,dist=38){ const p=easeOut(clamp((local-delay)/dur)); return {o:p,y:(1-p)*dist}; }
+  const S={ s1:[0.0,3.25], s2:[3.25,6.7], s3:[6.7,11.1], s4:[11.1,14.3], s5:[14.3,16.5], s6:[16.5,19.0] };
+  function set(el,o,y=0,s=1){ el.style.opacity=o; el.style.transform=`translateY(${y}px) scale(${s})`; }
+
+  window.seek=function(t){
+    for(const id in S){ document.getElementById(id).style.opacity=sceneEnv(t,S[id][0],S[id][1]); }
+    // S1
+    { const l=t-S.s1[0];
+      const h=rise(l,0.05,0.55,44); set(document.getElementById('s1h'),h.o,h.y);
+      document.querySelectorAll('#s1scatter .chip').forEach((el,i)=>{ const r=rise(l,0.7+i*0.12,0.45,26);
+        const rot=(i%2?1:-1)*(3+ (i%3)); el.style.opacity=r.o*0.96; el.style.transform=`translateY(${r.y}px) rotate(${rot*(1-r.o*0.3)}deg)`; });
+      const q=rise(l,1.9,0.5,24); set(document.getElementById('s1q'),q.o,q.y);
+    }
+    // S2
+    { const l=t-S.s2[0];
+      const lg=rise(l,0.05,0.55,0); set(document.getElementById('s2logo'),lg.o,(1-lg.o)*-22);
+      const e=rise(l,0.45,0.5,18); set(document.querySelector('#s2 .eyebrow'),e.o,e.y);
+      const h=rise(l,0.7,0.6,40); set(document.getElementById('s2h'),h.o,h.y);
+    }
+    // S3
+    { const l=t-S.s3[0];
+      const c=rise(l,0.1,0.55,40); set(document.getElementById('s3card'),c.o,c.y);
+      document.querySelectorAll('#s3card .rank').forEach((el,i)=>{ const r=rise(l,0.5+i*0.18,0.4,16); el.style.opacity=r.o; el.style.transform=`translateY(${r.y}px)`;
+        const bar=el.querySelector('.bar i'); bar.style.transform=`scaleX(${easeOut(clamp((l-(0.6+i*0.18))/0.5))})`; bar.style.transformOrigin='left'; });
+      const n1=rise(l,1.9,0.45,22); set(document.getElementById('s3note'),n1.o,n1.y);
+      const n2=rise(l,2.7,0.45,22); set(document.getElementById('s3note2'),n2.o,n2.y);
+    }
+    // S4
+    { const l=t-S.s4[0];
+      const d=rise(l,0.05,0.5,26); set(document.getElementById('s4date'),d.o,d.y);
+      document.querySelectorAll('#s4stats .stat').forEach((el,i)=>{ const r=rise(l,0.5+i*0.2,0.45,28); el.style.opacity=r.o; el.style.transform=`translateY(${r.y}px) scale(${0.96+0.04*r.o})`; });
+      const nn=rise(l,1.3,0.5,24); set(document.getElementById('s4note'),nn.o,nn.y);
+    }
+    // S5
+    { const l=t-S.s5[0];
+      const h=rise(l,0.05,0.5,28); set(document.getElementById('s5h'),h.o,h.y);
+      const p=rise(l,0.5,0.55,28); set(document.getElementById('s5p'),p.o,p.y);
+    }
+    // S6
+    { const l=t-S.s6[0];
+      const lg=rise(l,0.1,0.55,0); set(document.getElementById('s6logo'),lg.o,(1-lg.o)*22,0.96+0.04*lg.o);
+      const h=rise(l,0.55,0.55,30); set(document.getElementById('s6h'),h.o,h.y);
+      const u=rise(l,1.05,0.5,22); set(document.getElementById('s6url'),u.o,u.y);
+    }
+  };
+  window.seek(0);
+</script>

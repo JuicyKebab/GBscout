@@ -1,0 +1,11 @@
+directory,tier,submit_url,needs_login,ready_to_submit,status,date,listing_url,backlink_rel,notes
+IndexNow,-,https://api.indexnow.org/indexnow,no,yes,done,2026-11-03,,,"96 sitemap URLs submitted HTTP 202. Key 4a5db179...txt live. Re-run after new destinations/providers."
+GitHub (profile),8,,done,yes,live,2026-11-03,https://github.com/JuicyKebab/GBscout,unqualified,"FIXED+DEPLOYED 2026-11-03: GitHub added to lib/site.js fallback (commit 7d2ad50), redeployed, verified live in prod sameAs."
+Instagram,8,,done,yes,live,,https://www.instagram.com/gbscoutr/,,"Live in sameAs"
+Facebook,8,,done,yes,live,,https://www.facebook.com/profile.php?id=61595002755607,,"Live in sameAs"
+Medium,8,,done,yes,unknown,,,,"If a Medium profile exists, add URL to SAME_AS + redeploy"
+Product Hunt,1,https://www.producthunt.com/posts/new,yes,unknown,unknown,,,,"Check if already launched (carpriceradar + amiowed were). If done, add PH URL to sameAs. Fit: eSIM comparison tool."
+AlternativeTo,2,https://alternativeto.net/manage/suggest-app/,yes,yes,not_started,,,,"Alternative to: Airalo, Holafly, Nomad eSIM. Copy: compares eSIM data plans by country/provider."
+SaaSHub,2,https://www.saashub.com/submit,yes,yes,not_started,,,,"Comparison-tool angle"
+Crunchbase,2,https://www.crunchbase.com/add-new,yes,yes,not_started,,,,"Company profile. Possible paid-trial gate."
+Wikidata,2,https://www.wikidata.org/wiki/Special:NewItem,yes,yes,not_started,,,,"instance of=website Q35127, official website=gbscout.com, inception=2026. Account instant, no email verify."
