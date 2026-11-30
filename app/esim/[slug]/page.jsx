@@ -6,6 +6,7 @@ import FaqList from "@/components/FaqList";
 import JsonLd from "@/components/JsonLd";
 import PlanTable, { planLabel } from "@/components/PlanTable";
 import Verdicts from "@/components/Verdicts";
+import RoamingCompare from "@/components/RoamingCompare";
 import Freshness from "@/components/Freshness";
 import { FairUseNotes } from "@/components/FactsTable";
 import { DESTINATIONS, getDestination, forName } from "@/lib/destinations";
@@ -124,6 +125,20 @@ export default async function DestinationPage({ params }) {
   const withReviews = new Set(providersWithData());
   const providerPages = o.providers.filter((p) => withReviews.has(p));
   const twoMetrics = o.fixed.length > 0 && o.unlimited.length > 0;
+  // Bill-shock-haak: een ECHTE representatieve plan-rij voor deze bestemming naast een geciteerd
+  // standaard-roamingtarief. Voorkeur voor een concreet 5 GB+ plan, anders het goedkoopste
+  // onbeperkte, anders de laagste prijs per GB. Nooit een verzonnen prijs.
+  const roamRow = o.verdicts.cheapest5gb || o.verdicts.cheapestUnlimited || o.verdicts.lowestPerGb;
+  const roamEsim = roamRow
+    ? {
+        price: roamRow.price,
+        days: roamRow.days,
+        provider: providerName(roamRow.provider),
+        label: planLabel(roamRow),
+        currency: o.currency,
+        perGb: roamRow.unlimited ? null : roamRow.perGb,
+      }
+    : null;
 
   return (
     <div className="mx-auto max-w-5xl px-4 py-10">
@@ -141,6 +156,19 @@ export default async function DestinationPage({ params }) {
       <p className="mt-4 max-w-3xl text-base text-pretty text-stone-800 sm:text-lg">{answerText(d, o)}</p>
 
       <Verdicts offers={o} />
+
+      {roamEsim ? (
+        <section aria-labelledby="roaming" className="mt-8">
+          <h2 id="roaming" className="sr-only">Roaming versus this eSIM</h2>
+          <RoamingCompare esim={roamEsim} destinationName={forName(d)} />
+          <p className="mt-2 text-sm text-stone-500">
+            More on this:{" "}
+            <Link href="/roaming-vs-esim" className="underline underline-offset-2 hover:text-stone-900">
+              roaming vs eSIM — what travel data really costs
+            </Link>.
+          </p>
+        </section>
+      ) : null}
 
       <p className="mt-6 rounded-xl border border-stone-200 bg-stone-50 px-4 py-3 text-sm text-pretty text-stone-700">
         Works on any unlocked, eSIM-capable phone (iPhone XS or newer, most Pixel and Galaxy from 2019 on). You install
