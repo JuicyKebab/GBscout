@@ -63,10 +63,10 @@ export async function generateMetadata({ params }) {
 function answerText(name, d, pd) {
   const date = fullDate(pd.fetchedAt);
   const parts = [
-    `${date ? `As of ${date}, ${name}` : `${name}`} has ${plural(pd.plans, "verified plan")} for ${forName(d)} in ${pd.currency}.`,
+    `${name} has ${plural(pd.plans, "verified plan")} for ${forName(d)}, priced in ${pd.currency}${date ? ` (checked ${date})` : ""}.`,
   ];
   if (pd.cheapestPerGb) {
-    parts.push(`Its best value is ${planLabel(pd.cheapestPerGb)} at ${money(pd.cheapestPerGb.price, pd.currency)}, or ${money(pd.cheapestPerGb.perGb, pd.currency)} per GB.`);
+    parts.push(`The cheapest works out to ${money(pd.cheapestPerGb.perGb, pd.currency)} per GB — its ${planLabel(pd.cheapestPerGb)} at ${money(pd.cheapestPerGb.price, pd.currency)}.`);
   }
   if (pd.cheapestUnlimited7) {
     parts.push(`Its cheapest 7-day unlimited plan is ${money(pd.cheapestUnlimited7.price, pd.currency)}.`);
@@ -75,11 +75,11 @@ function answerText(name, d, pd) {
     const best = pd.ladder[0];
     parts.push(
       pd.rank === 1
-        ? `On price per GB it is the cheapest of the ${pd.ladderSize} providers we compare for ${forName(d)}.`
-        : `On price per GB it ranks #${pd.rank} of the ${pd.ladderSize} providers we compare for ${forName(d)}; the cheapest is ${providerName(best.provider)} at ${money(best.perGb, pd.currency)} per GB.`
+        ? `That makes it the cheapest per GB of the ${pd.ladderSize} providers we compare for ${forName(d)}.`
+        : `On price per GB that puts it #${pd.rank} of the ${pd.ladderSize} providers we compare for ${forName(d)}, behind ${providerName(best.provider)} at ${money(best.perGb, pd.currency)} per GB.`
     );
   }
-  parts.push("Prices change often, so check the provider's page before you buy. We rank on price only, not network quality or speed.");
+  parts.push("Prices move often, so check the provider's page before you buy. We rank on price only, not network quality or speed.");
   return parts.join(" ");
 }
 

@@ -24,8 +24,9 @@ export default function HomePage() {
           Compare eSIM prices by cost per GB, and see exactly when we checked
         </h1>
         <p className="mt-4 max-w-2xl text-lg text-pretty text-stone-700">
-          Other sites list every provider. GBScout ranks every plan by price per gigabyte (and unlimited plans by price
-          per day), shows the date each price was verified, and points you to the few worth buying for your destination.
+          Other sites list every provider and leave the math to you. GBScout ranks each plan by price per gigabyte
+          &mdash; unlimited plans by price per day &mdash; and shows the date each price was checked, so you land on the
+          few worth buying for your destination.
         </p>
         <p className="mt-3 max-w-2xl text-sm text-pretty text-stone-500">
           We rank on price only and link you straight to the provider. We may earn a commission if you buy; it never

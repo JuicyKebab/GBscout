@@ -20,7 +20,7 @@ export function generateStaticParams() {
 
 const METRIC = {
   perGb: {
-    lower: "the lower best price per GB",
+    lower: "the cheaper price per GB",
     column: "Lowest price per GB",
     cell: (r) => r.perGb,
     method:
@@ -28,7 +28,7 @@ const METRIC = {
     note: "",
   },
   unlimited7: {
-    lower: "the lower price for a 7-day unlimited plan",
+    lower: "the cheaper 7-day unlimited plan",
     column: "7-day unlimited plan",
     cell: (r) => r.price,
     method:
