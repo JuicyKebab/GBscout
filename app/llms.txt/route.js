@@ -1,6 +1,6 @@
 import { SITE, absoluteUrl } from "@/lib/site";
 import { DESTINATIONS, forName } from "@/lib/destinations";
-import { getOffers, validPairs, getDatasetMeta } from "@/lib/data";
+import { getOffers, validPairs, getDatasetMeta, providersWithData } from "@/lib/data";
 import { providerName, pairSlug } from "@/lib/providers";
 import { money, fullDate } from "@/lib/format";
 
@@ -45,8 +45,20 @@ export function GET() {
     lines.push("");
   }
 
+  const provs = providersWithData();
+  if (provs.length) {
+    lines.push("## Providers");
+    for (const p of provs) {
+      lines.push(`- [${providerName(p)} eSIM review](${absoluteUrl(`/providers/${p}`)})`);
+    }
+    lines.push(`- Per provider per destination (that provider's plans for one country): ${absoluteUrl("/providers/<provider>/<destination>")} — e.g. ${absoluteUrl("/providers/airalo/japan")}.`);
+    lines.push("");
+  }
+
   lines.push("## Data");
+  lines.push(`- [eSIM price index](${absoluteUrl("/esim-price-index")}): average and cheapest price per GB by country, with a daily-logged trend (free to cite).`);
   lines.push(`- [eSIM price spread by destination](${absoluteUrl("/esim-price-spread")}): cheapest vs most expensive provider per GB, same destination (free to cite).`);
+  lines.push(`- [Roaming vs eSIM](${absoluteUrl("/roaming-vs-esim")}): what standard carrier roaming typically costs versus a travel eSIM.`);
   lines.push("");
 
   lines.push("## About");
