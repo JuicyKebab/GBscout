@@ -5,7 +5,7 @@ import FaqList from "@/components/FaqList";
 import JsonLd from "@/components/JsonLd";
 import PlanTable, { planLabel } from "@/components/PlanTable";
 import { getDestination, forName } from "@/lib/destinations";
-import { getProviderDestination, providerDestinationPairs, providersWithData, validPairs } from "@/lib/data";
+import { getProviderDestination, getProviderOverview, providerDestinationPairs, providersWithData, validPairs } from "@/lib/data";
 import { fullDate, money, plural } from "@/lib/format";
 import { outbound, providerName, pairSlug } from "@/lib/providers";
 import { breadcrumbJsonLd, itemListJsonLd } from "@/lib/schema";
@@ -104,6 +104,10 @@ export default async function ProviderDestinationPage({ params }) {
   const nets = networksFor(pd);
   const pair = relevantPair(provider, pd);
   const text = answerText(name, d, pd);
+  // Cluster deze combinatiepagina met andere bestemmingen van DEZELFDE provider: de top-bestemmingen
+  // (op prijs per GB) uit het provideroverzicht, de huidige slug uitgesloten, max 10 om verdunning te
+  // vermijden. Zo linken combinatiepagina's elkaar binnen één provider, niet alleen de rivalen.
+  const siblings = getProviderOverview(provider).rows.filter((r) => r.slug !== slug).slice(0, 10);
 
   const faqs = [
     { q: `How much does a ${name} eSIM for ${forName(d)} cost?`, a: text },
@@ -250,6 +254,21 @@ export default async function ProviderDestinationPage({ params }) {
           ) : null}
         </ul>
       </section>
+
+      {siblings.length ? (
+        <section aria-labelledby="other-provider-destinations" className="mt-12">
+          <h2 id="other-provider-destinations" className="text-lg font-semibold text-stone-900">Other {name} destinations</h2>
+          <ul className="mt-3 flex flex-wrap gap-2">
+            {siblings.map((r) => (
+              <li key={r.slug}>
+                <Link href={`/providers/${provider}/${r.slug}`} className="inline-block rounded-lg border border-stone-200 bg-white px-3 py-1.5 text-sm hover:border-teal-700">
+                  {name} eSIM for {r.name}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ) : null}
 
       <p className="mt-10 text-sm text-stone-500">
         Read the <Link href="/methodology" className="underline underline-offset-2 hover:text-stone-900">methodology</Link> and the{" "}
