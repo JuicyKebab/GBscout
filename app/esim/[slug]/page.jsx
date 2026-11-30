@@ -6,6 +6,8 @@ import FaqList from "@/components/FaqList";
 import JsonLd from "@/components/JsonLd";
 import PlanTable, { planLabel } from "@/components/PlanTable";
 import Verdicts from "@/components/Verdicts";
+import Freshness from "@/components/Freshness";
+import { FairUseNotes } from "@/components/FactsTable";
 import { DESTINATIONS, getDestination, forName } from "@/lib/destinations";
 import { getOffers, providersWithData } from "@/lib/data";
 import { days, fullDate, money, plural } from "@/lib/format";
@@ -112,7 +114,6 @@ export default async function DestinationPage({ params }) {
   const faqs = faqsFor(d, o);
   const anyAffiliate = o.providers.some((p) => outbound(p, {}).affiliate);
   const subid = `esim-${slug}`;
-  const date = fullDate(o.fetchedAt);
   // Roterend venster i.p.v. altijd de top-8: elke bestemming linkt de 12 erna (rondlopend), zodat
   // interne links en link-equity gelijkmatig over de long-tail verdelen i.p.v. zich op te hopen bij
   // een handvol populaire landen. De /esim-hub linkt sowieso alles.
@@ -130,7 +131,7 @@ export default async function DestinationPage({ params }) {
       <h1 className="mt-6 max-w-3xl text-3xl font-semibold text-balance text-stone-900 sm:text-4xl">
         Best eSIM for {forName(d)}: {plural(o.providers.length, "provider")} compared on price
       </h1>
-      {date ? <p className="mt-2 text-sm text-stone-500">Prices checked {date}.</p> : null}
+      <Freshness fetchedAt={o.fetchedAt} className="mt-2" />
       {twoMetrics ? (
         <p className="mt-2 text-sm text-stone-600">
           Two honest numbers: <span className="font-medium text-stone-900">price per GB</span> for data plans,{" "}
@@ -167,6 +168,7 @@ export default async function DestinationPage({ params }) {
           <div className="mt-4">
             <PlanTable rows={o.unlimited} currency={o.currency} mode="unlimited" subid={subid} caption={`Unlimited eSIM plans for ${forName(d)} by trip length`} />
           </div>
+          <FairUseNotes providers={o.providers} />
         </section>
       ) : null}
 

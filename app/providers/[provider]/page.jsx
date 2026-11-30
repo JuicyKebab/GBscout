@@ -4,6 +4,7 @@ import Breadcrumbs from "@/components/Breadcrumbs";
 import FaqList from "@/components/FaqList";
 import JsonLd from "@/components/JsonLd";
 import { ProviderFacts, FairUseNotes } from "@/components/FactsTable";
+import Byline from "@/components/Byline";
 import { getProviderOverview, providersWithData, getAlternatives } from "@/lib/data";
 import { fullDate, money, plural } from "@/lib/format";
 import { outbound, providerName, pairSlug, PAIRS } from "@/lib/providers";
@@ -94,6 +95,7 @@ export default async function ProviderPage({ params }) {
         {name} eSIM review: prices across {plural(o.destinations, "destination")}
       </h1>
       {date ? <p className="mt-2 text-sm text-stone-500">Prices checked {date}.</p> : null}
+      <Byline className="mt-1" />
       <p className="mt-4 max-w-3xl text-base text-pretty text-stone-800 sm:text-lg">{answerText(name, o)}</p>
 
       {cta.affiliate ? (
