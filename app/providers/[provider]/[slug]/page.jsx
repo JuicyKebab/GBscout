@@ -10,7 +10,7 @@ import { DestinationProviderFacts, FairUseNotes } from "@/components/FactsTable"
 import { getDestination, forName } from "@/lib/destinations";
 import { getProviderDestination, getProviderOverview, providerDestinationPairs, providersWithData, validPairs } from "@/lib/data";
 import { fullDate, money, plural } from "@/lib/format";
-import { outbound, providerName, pairSlug } from "@/lib/providers";
+import { outbound, providerName, providerPromo, pairSlug } from "@/lib/providers";
 import { breadcrumbJsonLd, itemListJsonLd } from "@/lib/schema";
 
 export const dynamicParams = false;
@@ -103,6 +103,7 @@ export default async function ProviderDestinationPage({ params }) {
   ];
   const subid = `combo-${provider}-${slug}`;
   const cta = outbound(provider, { subid });
+  const promo = providerPromo(provider);
   const nets = networksFor(pd);
   const pair = relevantPair(provider, pd);
   const text = answerText(name, d, pd);
@@ -143,6 +144,13 @@ export default async function ProviderDestinationPage({ params }) {
             Visit {name}
           </a>
           <span className="ml-3 text-sm text-stone-500">Affiliate link. It does not change our price-only ranking.</span>
+        </p>
+      ) : null}
+
+      {/* Promo-regel: alleen tonen als er een ECHTE, via env gezette code is (zie lib/providers.js). */}
+      {promo ? (
+        <p className="mt-2 text-sm text-stone-700">
+          Use code <span className="font-semibold text-stone-900">{promo}</span> at {name}.
         </p>
       ) : null}
 
