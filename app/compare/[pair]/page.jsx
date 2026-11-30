@@ -5,15 +5,17 @@ import FactsTable, { FairUseNotes } from "@/components/FactsTable";
 import FaqList from "@/components/FaqList";
 import JsonLd from "@/components/JsonLd";
 import { planLabel } from "@/components/PlanTable";
-import { getComparison, providersWithData } from "@/lib/data";
+import { getComparison, providersWithData, validPairs } from "@/lib/data";
 import { fullDate, money } from "@/lib/format";
-import { PAIRS, pairSlug, parsePair, providerName } from "@/lib/providers";
+import { pairSlug, parsePair, providerName } from "@/lib/providers";
 import { breadcrumbJsonLd } from "@/lib/schema";
 
 export const dynamicParams = false;
 
 export function generateStaticParams() {
-  return PAIRS.map((p) => ({ pair: pairSlug(p) }));
+  // Only pairs where both providers have price data — raw PAIRS includes
+  // providers without data (saily/nomad/jetpac) and would emit soft-404s.
+  return validPairs().map((p) => ({ pair: pairSlug(p) }));
 }
 
 const METRIC = {
@@ -140,7 +142,7 @@ export default async function ComparePage({ params }) {
               </Link>
             </li>
           ))}
-          {PAIRS.filter((q) => pairSlug(q) !== pair).map((q) => (
+          {validPairs().filter((q) => pairSlug(q) !== pair).map((q) => (
             <li key={pairSlug(q)}>
               <Link href={`/compare/${pairSlug(q)}`} className="inline-block rounded-lg border border-stone-200 bg-white px-3 py-1.5 text-sm hover:border-teal-700">
                 {providerName(q[0])} vs {providerName(q[1])}

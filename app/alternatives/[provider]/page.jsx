@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import FaqList from "@/components/FaqList";
 import JsonLd from "@/components/JsonLd";
-import { getAlternatives } from "@/lib/data";
+import { getAlternatives, providersWithAlternatives } from "@/lib/data";
 import { fullDate } from "@/lib/format";
 import { PAIRS, PROVIDER_SLUGS, pairSlug, providerName } from "@/lib/providers";
 import { breadcrumbJsonLd } from "@/lib/schema";
@@ -11,7 +11,10 @@ import { breadcrumbJsonLd } from "@/lib/schema";
 export const dynamicParams = false;
 
 export function generateStaticParams() {
-  return PROVIDER_SLUGS.map((provider) => ({ provider }));
+  // Only providers that actually have alternatives (shared-destination price data).
+  // Raw PROVIDER_SLUGS includes dataless providers (saily/nomad/jetpac) whose page
+  // would notFound() into a 200 soft-404.
+  return providersWithAlternatives().map((provider) => ({ provider }));
 }
 
 function comparePath(x, y) {

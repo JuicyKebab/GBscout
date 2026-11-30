@@ -5,9 +5,9 @@ import FaqList from "@/components/FaqList";
 import JsonLd from "@/components/JsonLd";
 import PlanTable, { planLabel } from "@/components/PlanTable";
 import { getDestination, forName } from "@/lib/destinations";
-import { getProviderDestination, providerDestinationPairs, providersWithData } from "@/lib/data";
+import { getProviderDestination, providerDestinationPairs, providersWithData, validPairs } from "@/lib/data";
 import { fullDate, money, plural } from "@/lib/format";
-import { outbound, providerName, PAIRS, pairSlug } from "@/lib/providers";
+import { outbound, providerName, pairSlug } from "@/lib/providers";
 import { breadcrumbJsonLd, itemListJsonLd } from "@/lib/schema";
 
 export const dynamicParams = false;
@@ -16,12 +16,14 @@ export function generateStaticParams() {
   return providerDestinationPairs().map(({ provider, slug }) => ({ provider, slug }));
 }
 
-// De meest relevante vergelijking: een gepubliceerd paar dat deze provider bevat en, als dat kan,
-// de goedkoopste rivaal voor deze bestemming. Geen verzonnen paren; alleen uit PAIRS.
+// De meest relevante vergelijking: een gepubliceerd paar (beide providers hebben data) dat deze
+// provider bevat en, als dat kan, de goedkoopste rivaal voor deze bestemming. validPairs() filtert
+// data-loze paren (saily/nomad/jetpac) weg, zodat we nooit naar een soft-404 compare-pagina linken.
 function relevantPair(provider, pd) {
+  const pairs = validPairs();
   const rivalBest = pd.ladder.find((x) => x.provider !== provider)?.provider;
-  const has = (a, b) => PAIRS.find((p) => (p[0] === a && p[1] === b) || (p[0] === b && p[1] === a));
-  return (rivalBest && has(provider, rivalBest)) || PAIRS.find((p) => p[0] === provider || p[1] === provider) || null;
+  const has = (a, b) => pairs.find((p) => (p[0] === a && p[1] === b) || (p[0] === b && p[1] === a));
+  return (rivalBest && has(provider, rivalBest)) || pairs.find((p) => p[0] === provider || p[1] === provider) || null;
 }
 
 function networksFor(pd) {
