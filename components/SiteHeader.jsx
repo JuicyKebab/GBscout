@@ -9,7 +9,7 @@ export default function SiteHeader() {
           {SITE.name}
         </Link>
         <nav aria-label="Main" className="flex items-center gap-4 text-sm text-stone-600 sm:gap-5">
-          <Link href="/#destinations" className="hidden hover:text-stone-900 sm:inline">Destinations</Link>
+          <Link href="/esim" className="hidden hover:text-stone-900 sm:inline">Destinations</Link>
           <Link href="/#compare" className="hidden hover:text-stone-900 sm:inline">Compare</Link>
           <Link href="/methodology" className="hover:text-stone-900">Methodology</Link>
         </nav>

@@ -59,6 +59,11 @@ export default function HomePage() {
             </li>
           ))}
         </ul>
+        <p className="mt-5">
+          <Link href="/esim" className="font-medium text-teal-700 underline underline-offset-2 hover:text-teal-800">
+            All {withData.length} destinations &rarr;
+          </Link>
+        </p>
       </section>
 
       <section aria-labelledby="how" className="mt-14">
@@ -99,6 +104,19 @@ export default function HomePage() {
                   className="block rounded-xl border border-stone-200 bg-white p-4 font-medium text-stone-900 hover:border-teal-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-700"
                 >
                   {providerName(p[0])} vs {providerName(p[1])}
+                </Link>
+              </li>
+            ))}
+          </ul>
+          <h3 className="mt-8 text-lg font-semibold text-stone-900">Provider reviews</h3>
+          <ul className="mt-4 flex flex-wrap gap-2">
+            {[...providers].sort().map((p) => (
+              <li key={p}>
+                <Link
+                  href={`/providers/${p}`}
+                  className="inline-block rounded-lg border border-stone-200 bg-white px-3 py-1.5 text-sm hover:border-teal-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-700"
+                >
+                  {providerName(p)} eSIM review
                 </Link>
               </li>
             ))}
