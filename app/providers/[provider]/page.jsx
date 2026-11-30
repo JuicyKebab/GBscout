@@ -145,6 +145,22 @@ export default async function ProviderPage({ params }) {
         </section>
       ) : null}
 
+      {o.rows.length ? (
+        <section aria-labelledby="all-destinations" className="mt-12">
+          <h2 id="all-destinations" className="text-lg font-semibold text-stone-900">All {name} destinations</h2>
+          <p className="mt-2 text-sm text-stone-600">Every destination where we have verified {name} prices.</p>
+          <ul className="mt-3 flex flex-wrap gap-2">
+            {o.rows.map((r) => (
+              <li key={r.slug}>
+                <Link href={`/providers/${provider}/${r.slug}`} className="inline-block rounded-lg border border-stone-200 bg-white px-3 py-1.5 text-sm hover:border-teal-700">
+                  {name} eSIM for {r.name}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ) : null}
+
       <ProviderFacts provider={provider} />
 
       {o.hasUnlimited ? <FairUseNotes providers={[provider]} /> : null}
