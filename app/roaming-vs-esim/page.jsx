@@ -194,7 +194,7 @@ export default function RoamingVsEsim() {
 
       <p className="mt-10 text-sm text-stone-600 text-pretty">
         Ready to price your trip? Browse{" "}
-        <Link href="/esim" className="underline underline-offset-2 hover:text-stone-900">all destinations</Link>, or see the{" "}
+        <Link href="/esim" className="underline underline-offset-2 hover:text-stone-900">all eSIM destinations</Link>, or see the{" "}
         <Link href="/esim-price-index" className="underline underline-offset-2 hover:text-stone-900">eSIM price index</Link>{" "}
         for the cost per GB by country.
       </p>

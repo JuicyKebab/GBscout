@@ -252,13 +252,13 @@ export default async function DestinationPage({ params }) {
           {others.map((x) => (
             <li key={x.slug}>
               <Link href={`/esim/${x.slug}`} className="inline-block rounded-lg border border-stone-200 bg-white px-3 py-1.5 text-sm hover:border-teal-700">
-                {x.name}
+                {x.name} eSIM plans
               </Link>
             </li>
           ))}
           <li>
             <Link href="/esim" className="inline-block rounded-lg border border-stone-300 bg-stone-100 px-3 py-1.5 text-sm font-medium text-stone-900 hover:border-teal-700">
-              All destinations →
+              Browse all eSIM destinations →
             </Link>
           </li>
         </ul>

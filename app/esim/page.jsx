@@ -31,7 +31,7 @@ export default function AllDestinationsPage() {
         href={`/esim/${d.slug}`}
         className="flex items-center justify-between gap-2 rounded-lg border border-stone-200 bg-white px-3 py-2 text-sm hover:border-teal-700"
       >
-        <span className="text-stone-900">{d.name}</span>
+        <span className="text-stone-900">best eSIM for {d.name}</span>
         {d.from ? <span className="tabular-nums text-stone-500">{money(d.from.perGb, d.currency)}/GB</span> : null}
       </Link>
     </li>
