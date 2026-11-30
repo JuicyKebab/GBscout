@@ -45,9 +45,12 @@ function summary(c) {
   const date = fullDate(c.fetchedAt);
   const lead = wins[a] === wins[b] ? null : wins[a] > wins[b] ? a : b;
   const trail = lead ? (lead === a ? b : a) : null;
-  const sentence = lead
-    ? `${providerName(lead)} has ${m.lower} in ${wins[lead]} of the ${n} destinations that both ${providerName(a)} and ${providerName(b)} cover; ${providerName(trail)} is cheaper in ${wins[trail]}${ties ? ` and ${ties} ${ties === 1 ? "is" : "are"} level` : ""}.`
-    : `${providerName(a)} and ${providerName(b)} each have ${m.lower} in ${wins[a]} of the ${n} destinations they both cover${ties ? `, with ${ties} level` : ""}.`;
+  const tieTail = ties ? `, and ${ties} ${ties === 1 ? "is" : "are"} level` : "";
+  const sentence = !lead
+    ? `${providerName(a)} and ${providerName(b)} each have ${m.lower} in ${wins[a]} of the ${n} destinations they both cover${ties ? `, with ${ties} level` : ""}.`
+    : wins[trail] === 0
+      ? `${providerName(lead)} has ${m.lower} in ${wins[lead]} of the ${n} destinations that both ${providerName(a)} and ${providerName(b)} cover; ${providerName(trail)} isn't cheaper in any of them${tieTail}.`
+      : `${providerName(lead)} has ${m.lower} in ${wins[lead]} of the ${n} destinations that both ${providerName(a)} and ${providerName(b)} cover; ${providerName(trail)} is cheaper in ${wins[trail]}${tieTail}.`;
   return `${date ? `As of ${date}: ` : ""}${sentence}${m.note} Price is only one part of the choice: this comparison does not measure network quality or speed.`;
 }
 
