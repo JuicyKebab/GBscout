@@ -1,6 +1,6 @@
 import { absoluteUrl } from "@/lib/site";
 import { DESTINATIONS } from "@/lib/destinations";
-import { getDatasetMeta, getOffers, providersWithAlternatives, providersWithData, validPairs } from "@/lib/data";
+import { getDatasetMeta, getOffers, indexableProviderDestinations, providersWithAlternatives, providersWithData, validPairs } from "@/lib/data";
 import { pairSlug } from "@/lib/providers";
 
 // Vereist voor `output: "export"` (statische build).
@@ -34,6 +34,14 @@ export default function sitemap() {
     changeFrequency: "weekly",
     priority: 0.7,
   }));
+  // Provider x bestemming: alleen substantiele combinaties (>=2 plannen, bestemming gepubliceerd).
+  // Dunne combinaties renderen wel maar staan op noindex en horen niet in de sitemap.
+  const providerDestinations = indexableProviderDestinations().map(({ provider, slug }) => ({
+    url: absoluteUrl(`/providers/${provider}/${slug}`),
+    lastModified,
+    changeFrequency: "weekly",
+    priority: 0.6,
+  }));
   return [
     { url: absoluteUrl("/"), lastModified, changeFrequency: "weekly", priority: 1 },
     { url: absoluteUrl("/esim"), lastModified, changeFrequency: "weekly", priority: 0.7 },
@@ -41,6 +49,7 @@ export default function sitemap() {
     { url: absoluteUrl("/embed"), lastModified, changeFrequency: "monthly", priority: 0.4 },
     ...destinations,
     ...providers,
+    ...providerDestinations,
     ...pairs,
     ...alternatives,
     { url: absoluteUrl("/methodology"), changeFrequency: "yearly", priority: 0.3 },

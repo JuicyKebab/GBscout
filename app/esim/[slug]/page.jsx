@@ -187,6 +187,20 @@ export default async function DestinationPage({ params }) {
 
       <FaqList faqs={faqs} />
 
+      <section aria-labelledby="by-provider" className="mt-12">
+        <h2 id="by-provider" className="text-lg font-semibold text-stone-900">{forName(d)} eSIM, by provider</h2>
+        <p className="mt-2 text-sm text-stone-600">Every plan from a single provider for {forName(d)}, with its price per GB and how it ranks.</p>
+        <ul className="mt-3 flex flex-wrap gap-2">
+          {o.providers.map((p) => (
+            <li key={p}>
+              <Link href={`/providers/${p}/${slug}`} className="inline-block rounded-lg border border-stone-200 bg-white px-3 py-1.5 text-sm hover:border-teal-700">
+                {providerName(p)} eSIM for {forName(d)}
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </section>
+
       {providerPages.length ? (
         <section aria-labelledby="reviews" className="mt-12">
           <h2 id="reviews" className="text-lg font-semibold text-stone-900">Provider reviews</h2>
