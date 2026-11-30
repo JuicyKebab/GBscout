@@ -20,15 +20,28 @@
 //
 //   node scripts/providers/saily.mjs japan [italy ...]
 import { pathToFileURL } from 'node:url';
-import { execFile } from 'node:child_process';
-import { promisify } from 'node:util';
-
-const execFileP = promisify(execFile);
+import { chromium } from 'playwright-core';
 
 const SITE = 'https://saily.com';
-const UA =
-  'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0 Safari/537.36';
 const MIN_INTERVAL_MS = 1500;
+
+// Cloudflare blokkeert Node's undici EN system-curl op TLS-fingerprint (HTTP 403, sinds ~nov 2026).
+// Alleen een echte browser passeert de managed challenge. We gebruiken de systeem-Chrome via
+// playwright-core (channel:'chrome', geen browser-download) HEADFUL (headless wordt wél geblokt).
+// De currency-cookie dwingt USD af. Browser wordt lazy gestart en via teardown() gesloten.
+let _browser = null;
+let _page = null;
+async function getPage() {
+  if (_page) return _page;
+  _browser = await chromium.launch({ channel: 'chrome', headless: false });
+  const ctx = await _browser.newContext({ locale: 'en-US' });
+  await ctx.addCookies([{ name: 'currency', value: 'USD', domain: '.saily.com', path: '/' }]);
+  _page = await ctx.newPage();
+  return _page;
+}
+export async function teardown() {
+  if (_browser) { await _browser.close().catch(() => {}); _browser = null; _page = null; }
+}
 
 // Onze slug -> ISO2 (covered_countries gebruikt ISO2). Regio's (europe/asia/global) staan er NIET in:
 // Saily-regioplannen zijn niet vergelijkbaar met de landgebaseerde ranking, dus die bestemmingen
@@ -52,25 +65,34 @@ const ISO2 = {
 const PAGE_SLUG = { uae: 'united-arab-emirates' };
 
 let lastRequest = 0;
-// Haalt de pagina via curl op. Geeft { status, body } terug (body leeg bij non-200).
+// Haalt de pagina via headful Chrome op. Geeft { status, body } terug. Wacht tot de plan-catalogus
+// (RSC-flight) in de DOM staat of tot een 404-signaal; de CF-challenge lost zichzelf op in een
+// echte browser binnen enkele seconden.
 async function politeFetch(url) {
   const wait = lastRequest + MIN_INTERVAL_MS - Date.now();
   if (wait > 0) await new Promise((r) => setTimeout(r, wait));
   lastRequest = Date.now();
-  const MARK = '\n__HTTP_STATUS__:';
-  const args = [
-    '-sS', '--compressed', '--max-time', '45',
-    '-A', UA,
-    '-H', 'Accept: text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8',
-    '-H', 'Accept-Language: en-US,en;q=0.9',
-    '-b', 'currency=USD',
-    '-w', MARK + '%{http_code}',
-    url,
-  ];
-  const { stdout } = await execFileP('curl', args, { maxBuffer: 32 * 1024 * 1024 });
-  const i = stdout.lastIndexOf(MARK);
-  if (i < 0) return { status: 0, body: stdout };
-  return { status: Number(stdout.slice(i + MARK.length).trim()), body: stdout.slice(0, i) };
+
+  const page = await getPage();
+  const resp = await page.goto(url, { waitUntil: 'domcontentloaded', timeout: 45000 });
+  const httpStatus = resp ? resp.status() : 0;
+  if (httpStatus === 404) return { status: 404, body: '' };
+
+  // Poll tot de catalogus verschijnt of de CF-challenge weg is (max ~25s).
+  let body = '';
+  for (let i = 0; i < 25; i++) {
+    body = await page.content();
+    if (body.includes('amount_with_tax') || body.includes('covered_countries')) {
+      return { status: 200, body };
+    }
+    if (/page not found|404/i.test(body) && !/cloudflare|just a moment/i.test(body)) {
+      return { status: 404, body: '' };
+    }
+    await page.waitForTimeout(1000);
+  }
+  // Geen catalogus na de wachttijd: challenge niet opgelost of markup veranderd.
+  const blocked = /just a moment|attention required|cf-mitigated|cloudflare/i.test(body);
+  return { status: blocked ? 403 : 0, body };
 }
 
 // Pak het omsluitende { } object rond positie `idx` in string `s`.
@@ -181,6 +203,8 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
     console.log(JSON.stringify(out.length === 1 ? out[0] : out, null, 2));
   } catch (e) {
     console.error(String(e.message ?? e));
-    process.exit(1);
+    process.exitCode = 1;
+  } finally {
+    await teardown();
   }
 }

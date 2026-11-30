@@ -69,7 +69,7 @@ export default function SiteFooter() {
             <li><Link href="/terms" className="hover:text-stone-900">Terms of use</Link></li>
             <li><a href="https://www.instagram.com/gbscoutr/" target="_blank" rel="me noopener" className="hover:text-stone-900">Instagram</a></li>
             <li><a href="https://www.facebook.com/profile.php?id=61595002755607" target="_blank" rel="me noopener" className="hover:text-stone-900">Facebook</a></li>
-            <li><a href="https://github.com/JuicyKebab/gbscout-mcp" target="_blank" rel="noopener" className="hover:text-stone-900">MCP server</a></li>
+            <li><a href="https://github.com/JuicyKebab/gbscout-mcp" target="_blank" rel="noopener" className="hover:text-stone-900">GitHub</a></li>
           </ul>
         </div>
       </div>
