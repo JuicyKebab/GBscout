@@ -4,6 +4,9 @@ import Breadcrumbs from "@/components/Breadcrumbs";
 import FaqList from "@/components/FaqList";
 import JsonLd from "@/components/JsonLd";
 import PlanTable, { planLabel } from "@/components/PlanTable";
+import Byline from "@/components/Byline";
+import Freshness from "@/components/Freshness";
+import { DestinationProviderFacts, FairUseNotes } from "@/components/FactsTable";
 import { getDestination, forName } from "@/lib/destinations";
 import { getProviderDestination, getProviderOverview, providerDestinationPairs, providersWithData, validPairs } from "@/lib/data";
 import { fullDate, money, plural } from "@/lib/format";
@@ -98,7 +101,6 @@ export default async function ProviderDestinationPage({ params }) {
     { name: `${name} eSIM`, path: `/providers/${provider}` },
     { name: `for ${forName(d)}`, path: `/providers/${provider}/${slug}` },
   ];
-  const date = fullDate(pd.fetchedAt);
   const subid = `combo-${provider}-${slug}`;
   const cta = outbound(provider, { subid });
   const nets = networksFor(pd);
@@ -131,7 +133,8 @@ export default async function ProviderDestinationPage({ params }) {
       <h1 className="mt-6 max-w-3xl text-3xl font-semibold text-balance text-stone-900 sm:text-4xl">
         {name} eSIM for {forName(d)}: plans &amp; prices
       </h1>
-      {date ? <p className="mt-2 text-sm text-stone-500">Prices checked {date}.</p> : null}
+      <Freshness fetchedAt={pd.fetchedAt} className="mt-2" />
+      <Byline className="mt-1" />
       <p className="mt-4 max-w-3xl text-base text-pretty text-stone-800 sm:text-lg">{text}</p>
 
       {cta.affiliate ? (
@@ -227,6 +230,10 @@ export default async function ProviderDestinationPage({ params }) {
           <p className="mt-2 text-sm text-stone-500">Network names come from {name}&rsquo;s own plan data.</p>
         </section>
       ) : null}
+
+      <DestinationProviderFacts provider={provider} slug={slug} destinationName={forName(d)} />
+
+      {pd.unlimited.length ? <FairUseNotes providers={[provider]} /> : null}
 
       <FaqList faqs={faqs} />
 

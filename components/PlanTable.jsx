@@ -35,6 +35,14 @@ function Rows({ rows, currency, mode, subid, startAt = 0, prev = null }) {
               {mode === "unlimited" ? "Cheapest" : "Lowest"}
             </span>
           ) : null}
+          {mode === "unlimited" && r.fairUseCap ? (
+            <span
+              className="ml-2 rounded-full bg-amber-100 px-2 py-0.5 text-xs font-medium text-amber-800"
+              title="The provider publishes a daily high-speed allowance; speed is throttled after it."
+            >
+              daily fair-use cap
+            </span>
+          ) : null}
         </td>
         <td className="py-3 text-right">
           <a

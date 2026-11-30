@@ -1,5 +1,6 @@
 import Link from "next/link";
 import Breadcrumbs from "@/components/Breadcrumbs";
+import Byline from "@/components/Byline";
 import { SITE } from "@/lib/site";
 
 export const metadata = {
@@ -30,6 +31,7 @@ export default function MethodologyPage() {
       <h1 className="mt-6 text-3xl font-semibold text-balance text-stone-900 sm:text-4xl">
         Methodology: how we collect and rank eSIM prices
       </h1>
+      <Byline className="mt-3" />
       <p className="mt-4 text-lg text-pretty text-stone-800">
         {SITE.name} ranks eSIM plans by price. This page explains where the prices come from, how the ranking is calculated and
         what it does not cover.
@@ -56,6 +58,13 @@ export default function MethodologyPage() {
           cheapest plan for each length is highlighted. A price per day is shown for reference. We keep common lengths (1, 3, 5, 7, 10,
           14, 15, 20, 30, 60 and 90 days) so providers can be compared like for like. Many unlimited plans slow down after a daily
           amount of data; the providers' own statements are quoted on the comparison pages.
+        </p>
+        <p>
+          <strong className="font-semibold text-stone-900">Fair-use flag.</strong> Price alone can over-reward an "unlimited" plan
+          that is heavily throttled. So we flag unlimited plans whose provider publishes a tight daily fair-use cap &mdash; a set
+          daily high-speed allowance after which speed is throttled. The flag never changes which plan is cheapest, but it means a
+          capped plan is not presented as straightforwardly best, and it breaks ties in favour of an uncapped plan. We only flag a
+          plan when the provider states such a cap itself; we do not invent any throttle figure.
         </p>
         <p>
           On a provider-versus-provider page, we take each provider's lowest price per GB in every destination both cover and count
@@ -86,6 +95,11 @@ export default function MethodologyPage() {
         <p>
           Facts such as hotspot rules, top-up options and refund terms come from each provider's own pages and are shown with a source
           link. When we could not verify a fact, the table says so instead of guessing.
+        </p>
+        <p>
+          Network partners are only shown for Japan and Europe, because those are the only destinations for which providers name the
+          local operators on their own pages. For every other destination we leave this out rather than guess which carrier a plan
+          uses.
         </p>
       </Section>
 
