@@ -250,7 +250,7 @@ export default async function ProviderDestinationPage({ params }) {
         <ul className="mt-3 flex flex-wrap gap-2">
           <li>
             <Link href={`/esim/${slug}`} className="inline-block rounded-lg border border-stone-300 bg-stone-100 px-3 py-1.5 text-sm font-medium text-stone-900 hover:border-teal-700">
-              All providers for {forName(d)}
+              Best eSIM for {forName(d)}
             </Link>
           </li>
           {providersWithData().includes(provider) ? (

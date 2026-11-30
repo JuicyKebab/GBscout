@@ -62,7 +62,7 @@ export default function HomePage() {
         </ul>
         <p className="mt-5">
           <Link href="/esim" className="font-medium text-teal-700 underline underline-offset-2 hover:text-teal-800">
-            All {withData.length} destinations &rarr;
+            All {withData.length} eSIM destinations &rarr;
           </Link>
         </p>
       </section>

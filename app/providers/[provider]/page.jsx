@@ -150,7 +150,7 @@ export default async function ProviderPage({ params }) {
             </table>
           </div>
           <p className="mt-3 text-sm text-stone-500">
-            See <Link href="/esim" className="underline underline-offset-2 hover:text-stone-900">all destinations</Link>.
+            See <Link href="/esim" className="underline underline-offset-2 hover:text-stone-900">all eSIM destinations</Link>.
           </p>
         </section>
       ) : null}
