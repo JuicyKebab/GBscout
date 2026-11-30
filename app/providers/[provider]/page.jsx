@@ -7,7 +7,7 @@ import { ProviderFacts, FairUseNotes } from "@/components/FactsTable";
 import Byline from "@/components/Byline";
 import { getProviderOverview, providersWithData, getAlternatives } from "@/lib/data";
 import { fullDate, money, plural } from "@/lib/format";
-import { outbound, providerName, pairSlug, PAIRS } from "@/lib/providers";
+import { outbound, providerName, providerPromo, pairSlug, PAIRS } from "@/lib/providers";
 import { breadcrumbJsonLd } from "@/lib/schema";
 
 export const dynamicParams = false;
@@ -64,6 +64,7 @@ export default async function ProviderPage({ params }) {
   ];
   const date = fullDate(o.fetchedAt);
   const cta = outbound(provider, { subid: `provider-${provider}` });
+  const promo = providerPromo(provider);
 
   // Top bestemmingen voor deze provider (op prijs per GB als er vaste plannen zijn, anders op
   // goedkoopste plan). Elke rij linkt de bestemmingspagina (interne links naar de long-tail).
@@ -104,6 +105,13 @@ export default async function ProviderPage({ params }) {
             Visit {name}
           </a>
           <span className="ml-3 text-sm text-stone-500">Affiliate link. It does not change our price-only ranking.</span>
+        </p>
+      ) : null}
+
+      {/* Promo-regel: alleen tonen als er een ECHTE, via env gezette code is (zie lib/providers.js). */}
+      {promo ? (
+        <p className="mt-2 text-sm text-stone-700">
+          Use code <span className="font-semibold text-stone-900">{promo}</span> at {name}.
         </p>
       ) : null}
 
