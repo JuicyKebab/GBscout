@@ -58,5 +58,6 @@ export default function sitemap() {
     { url: absoluteUrl("/privacy"), changeFrequency: "yearly", priority: 0.2 },
     { url: absoluteUrl("/terms"), changeFrequency: "yearly", priority: 0.2 },
     { url: absoluteUrl("/travel-esim-guide"), changeFrequency: "monthly", priority: 0.6 },
+    { url: absoluteUrl("/roaming-vs-esim"), lastModified, changeFrequency: "monthly", priority: 0.6 },
   ];
 }

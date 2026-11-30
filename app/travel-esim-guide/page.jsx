@@ -125,6 +125,8 @@ export default function TravelEsimGuide() {
         </p>
         <p className="mt-3">
           <Link href="/esim" className="font-medium text-teal-800 underline underline-offset-2 hover:text-stone-900">Compare eSIM prices by destination</Link>
+          , see how an eSIM stacks up against{" "}
+          <Link href="/roaming-vs-esim" className="underline underline-offset-2 hover:text-stone-900">standard roaming</Link>
           , or read the{" "}
           <Link href="/methodology" className="underline underline-offset-2 hover:text-stone-900">methodology</Link> for how {SITE.name} ranks plans.
         </p>
