@@ -37,18 +37,18 @@ export async function generateMetadata({ params }) {
 function answerText(name, o) {
   const date = fullDate(o.fetchedAt);
   const parts = [
-    `${date ? `As of ${date}, we` : "We"} track ${plural(o.destinations, "destination")} where ${name} has verified prices among the destinations we compare.`,
+    `${name} shows up in ${plural(o.destinations, "destination")} with verified prices${date ? `, last checked ${date}` : ""}.`,
   ];
   if (o.hasFixed && o.lowestPerGb) {
-    parts.push(`Its best value on fixed-data plans is ${money(o.lowestPerGb.bestPerGb, o.currency)} per GB in ${o.lowestPerGb.name}.`);
+    parts.push(`On fixed-data plans its cheapest per-GB rate is ${money(o.lowestPerGb.bestPerGb, o.currency)}, in ${o.lowestPerGb.name}.`);
   }
   if (o.cheapestUnlimited7) {
-    parts.push(`The cheapest 7-day unlimited plan we found is ${money(o.cheapestUnlimited7.price, o.currency)} in ${o.cheapestUnlimited7.destination}.`);
+    parts.push(`For unlimited data, the lowest 7-day price we found is ${money(o.cheapestUnlimited7.price, o.currency)}, in ${o.cheapestUnlimited7.destination}.`);
   }
   if (!o.hasFixed && !o.cheapestUnlimited7) {
-    parts.push(`See the destination pages for current prices.`);
+    parts.push(`The destination pages have current prices.`);
   }
-  parts.push(`We rank on price only; this is not a measure of network quality or speed.`);
+  parts.push(`Everything here is ranked on price, which says nothing about network quality or speed.`);
   return parts.join(" ");
 }
 
@@ -77,7 +77,7 @@ export default async function ProviderPage({ params }) {
     {
       q: `How much does a ${name} eSIM cost?`,
       a: o.rows.length
-        ? `Across the destinations we track, ${name} plans start at ${money(Math.min(...o.rows.map((r) => r.cheapestPrice)), o.currency)}.${o.lowestPerGb ? ` On a per-GB basis the best value is ${money(o.lowestPerGb.bestPerGb, o.currency)} per GB.` : ""} Prices change often, so check the provider's page before you buy.`
+        ? `Across the destinations we track, ${name} plans start at ${money(Math.min(...o.rows.map((r) => r.cheapestPrice)), o.currency)}.${o.lowestPerGb ? ` Per gigabyte, the lowest rate is ${money(o.lowestPerGb.bestPerGb, o.currency)}.` : ""} Prices change often, so check the provider's page before you buy.`
         : `See the destination pages for current ${name} prices.`,
     },
     {
