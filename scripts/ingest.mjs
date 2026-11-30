@@ -111,6 +111,8 @@ async function main() {
       }
       await sleep(DELAY_MS);
     }
+    // Optionele opruimhook (bv. saily sluit zijn headful browser).
+    if (typeof mod.teardown === "function") await mod.teardown();
   }
 
   const cutoff = Date.now() - pruneDays * 86400000;
