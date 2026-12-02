@@ -24,7 +24,7 @@ function Rows({ rows, currency, mode, subid, startAt = 0, prev = null }) {
         <td className="py-3 pr-4 font-medium text-stone-900">{providerName(r.provider)}</td>
         <td className="py-3 pr-4 text-stone-700">
           {r.unlimited ? "Unlimited" : gb(r.dataGb)}
-          {operatorOf(r) ? <span className="block text-xs text-stone-500">{operatorOf(r)}</span> : null}
+          {operatorOf(r) ? <span className="block text-xs text-stone-600">{operatorOf(r)}</span> : null}
         </td>
         <td className="py-3 pr-4 text-stone-700 tabular-nums">{days(r.days)}</td>
         <td className="py-3 pr-4 text-stone-900 tabular-nums">{money(r.price, currency)}</td>
@@ -49,8 +49,8 @@ function Rows({ rows, currency, mode, subid, startAt = 0, prev = null }) {
             href={link.href}
             rel={link.rel}
             target="_blank"
-            aria-label={`Buy the ${planLabel(r)} plan at ${providerName(r.provider)} (opens in a new tab)`}
-            className="inline-block rounded-lg bg-teal-700 px-3 py-1.5 text-sm font-medium text-white hover:bg-teal-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-700"
+            aria-label={`Buy on ${providerName(r.provider)}, ${planLabel(r)} plan (opens in a new tab)`}
+            className="inline-flex min-h-11 items-center rounded-lg bg-teal-700 px-3 text-sm font-medium text-white hover:bg-teal-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-700"
           >
             Buy on {providerName(r.provider)} &rarr;
           </a>
@@ -61,7 +61,7 @@ function Rows({ rows, currency, mode, subid, startAt = 0, prev = null }) {
 }
 
 export default function PlanTable({ rows, currency, mode = "fixed", subid, caption, initial = 10 }) {
-  if (!rows.length) return null;
+  if (!rows.length) return <p className="text-sm text-stone-600">No plans on file for this destination yet.</p>;
   const head = rows.slice(0, initial);
   const rest = rows.slice(initial);
   const unitLabel = mode === "unlimited" ? "Price per day" : "Price per GB";
@@ -78,6 +78,7 @@ export default function PlanTable({ rows, currency, mode = "fixed", subid, capti
     </thead>
   );
   return (
+    <>
     <div className="relative overflow-x-auto rounded-xl border border-stone-200 bg-white px-5 py-2">
       <table className="w-full min-w-[40rem] text-sm">
         <caption className="sr-only">{caption}</caption>
@@ -101,5 +102,7 @@ export default function PlanTable({ rows, currency, mode = "fixed", subid, capti
         </details>
       ) : null}
     </div>
+    <p className="mt-2 text-xs text-stone-600">Buy links are affiliate links; ranking uses price only.</p>
+    </>
   );
 }

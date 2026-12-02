@@ -117,11 +117,11 @@ export default async function ComparePage({ params }) {
                   </th>
                   <td className="py-3 pr-4 tabular-nums text-stone-800">
                     {money(m.cell(s.a), s.currency)}
-                    {c.mode === "perGb" ? <span className="block text-xs text-stone-500">{planLabel(s.a)}</span> : null}
+                    {c.mode === "perGb" ? <span className="block text-xs text-stone-600">{planLabel(s.a)}</span> : null}
                   </td>
                   <td className="py-3 pr-4 tabular-nums text-stone-800">
                     {money(m.cell(s.b), s.currency)}
-                    {c.mode === "perGb" ? <span className="block text-xs text-stone-500">{planLabel(s.b)}</span> : null}
+                    {c.mode === "perGb" ? <span className="block text-xs text-stone-600">{planLabel(s.b)}</span> : null}
                   </td>
                   <td className="py-3 font-medium text-teal-800">{s.winner ? providerName(s.winner) : "Level"}</td>
                 </tr>

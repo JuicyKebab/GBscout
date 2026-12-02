@@ -100,7 +100,7 @@ export default async function DestinationPage({ params }) {
             <ul className="mt-3 flex flex-wrap gap-2">
               {others.map((x) => (
                 <li key={x.slug}>
-                  <Link href={`/esim/${x.slug}`} className="inline-block rounded-lg border border-stone-200 bg-white px-3 py-1.5 text-sm hover:border-teal-700">
+                  <Link href={`/esim/${x.slug}`} className="inline-flex min-h-11 items-center rounded-lg border border-stone-200 bg-white px-3 text-sm hover:border-teal-700">
                     {x.name}
                   </Link>
                 </li>
@@ -223,7 +223,7 @@ export default async function DestinationPage({ params }) {
         <ul className="mt-3 flex flex-wrap gap-2">
           {o.providers.map((p) => (
             <li key={p}>
-              <Link href={`/providers/${p}/${slug}`} className="inline-block rounded-lg border border-stone-200 bg-white px-3 py-1.5 text-sm hover:border-teal-700">
+              <Link href={`/providers/${p}/${slug}`} className="inline-flex min-h-11 items-center rounded-lg border border-stone-200 bg-white px-3 text-sm hover:border-teal-700">
                 {providerName(p)} eSIM for {forName(d)}
               </Link>
             </li>
@@ -237,7 +237,7 @@ export default async function DestinationPage({ params }) {
           <ul className="mt-3 flex flex-wrap gap-2">
             {providerPages.map((p) => (
               <li key={p}>
-                <Link href={`/providers/${p}`} className="inline-block rounded-lg border border-stone-200 bg-white px-3 py-1.5 text-sm hover:border-teal-700">
+                <Link href={`/providers/${p}`} className="inline-flex min-h-11 items-center rounded-lg border border-stone-200 bg-white px-3 text-sm hover:border-teal-700">
                   {providerName(p)} eSIM review
                 </Link>
               </li>
@@ -251,13 +251,13 @@ export default async function DestinationPage({ params }) {
         <ul className="mt-3 flex flex-wrap gap-2">
           {others.map((x) => (
             <li key={x.slug}>
-              <Link href={`/esim/${x.slug}`} className="inline-block rounded-lg border border-stone-200 bg-white px-3 py-1.5 text-sm hover:border-teal-700">
+              <Link href={`/esim/${x.slug}`} className="inline-flex min-h-11 items-center rounded-lg border border-stone-200 bg-white px-3 text-sm hover:border-teal-700">
                 {x.name} eSIM plans
               </Link>
             </li>
           ))}
           <li>
-            <Link href="/esim" className="inline-block rounded-lg border border-stone-300 bg-stone-100 px-3 py-1.5 text-sm font-medium text-stone-900 hover:border-teal-700">
+            <Link href="/esim" className="inline-flex min-h-11 items-center rounded-lg border border-stone-300 bg-stone-100 px-3 text-sm font-medium text-stone-900 hover:border-teal-700">
               Browse all eSIM destinations →
             </Link>
           </li>

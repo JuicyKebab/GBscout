@@ -84,18 +84,18 @@ export default function PriceIndex() {
 
       {/* Momentopname-ranglijst (toegankelijk + citeerbaar) */}
       <h2 className="mt-10 text-xl font-semibold text-stone-900">Cost per GB, ranked by destination</h2>
-      <div className="mt-3" style={{ overflowX: "auto" }}>
-        <table className="w-full border-collapse text-sm" style={{ minWidth: 560 }}>
+      <div className="mt-3 overflow-x-auto">
+        <table className="w-full min-w-[35rem] border-collapse text-sm">
           <caption className="sr-only">
             eSIM price per GB by destination: cheapest provider, average across providers, and provider count.
           </caption>
           <thead>
             <tr className="border-b-2 border-stone-200 text-left">
-              <th className="p-2">#</th>
-              <th className="p-2">Destination</th>
-              <th className="p-2">Cheapest / GB</th>
-              <th className="p-2">Average / GB</th>
-              <th className="p-2">Providers</th>
+              <th scope="col" className="p-2">#</th>
+              <th scope="col" className="p-2">Destination</th>
+              <th scope="col" className="p-2">Cheapest / GB</th>
+              <th scope="col" className="p-2">Average / GB</th>
+              <th scope="col" className="p-2">Providers</th>
             </tr>
           </thead>
           <tbody>
@@ -117,13 +117,13 @@ export default function PriceIndex() {
         </table>
       </div>
 
-      <p className="mt-6 text-xs text-stone-500">
+      <p className="mt-6 text-xs text-stone-600">
         Cheapest / GB = the single lowest price per GB on offer in that destination; Average / GB = the mean of each provider&apos;s
         own lowest price per GB, in {cur}. Fixed-data plans only (unlimited plans have no per-GB figure). Prices change often; each
         destination page carries the live figure and date.
       </p>
 
-      <p className="mt-6 text-xs text-stone-500">
+      <p className="mt-6 text-xs text-stone-600">
         Compiled by {SITE.name} from real plan prices, logged daily. Reuse with a link to this page. See the{" "}
         <Link href="/esim-price-spread" className="underline underline-offset-2 hover:text-stone-900">price spread by destination</Link>{" "}
         and the <Link href="/methodology" className="underline underline-offset-2 hover:text-stone-900">methodology</Link>.

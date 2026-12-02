@@ -162,7 +162,7 @@ export default async function ProviderPage({ params }) {
           <ul className="mt-3 flex flex-wrap gap-2">
             {o.rows.map((r) => (
               <li key={r.slug}>
-                <Link href={`/providers/${provider}/${r.slug}`} className="inline-block rounded-lg border border-stone-200 bg-white px-3 py-1.5 text-sm hover:border-teal-700">
+                <Link href={`/providers/${provider}/${r.slug}`} className="inline-flex min-h-11 items-center rounded-lg border border-stone-200 bg-white px-3 text-sm hover:border-teal-700">
                   {name} eSIM for {r.name}
                 </Link>
               </li>
@@ -180,7 +180,7 @@ export default async function ProviderPage({ params }) {
           <h2 id="compare" className="text-lg font-semibold text-stone-900">How {name} compares</h2>
           <ul className="mt-3 flex flex-wrap gap-2">
             <li>
-              <Link href={`/alternatives/${provider}`} className="inline-block rounded-lg border border-stone-300 bg-stone-100 px-3 py-1.5 text-sm font-medium text-stone-900 hover:border-teal-700">
+              <Link href={`/alternatives/${provider}`} className="inline-flex min-h-11 items-center rounded-lg border border-stone-300 bg-stone-100 px-3 text-sm font-medium text-stone-900 hover:border-teal-700">
                 {name} alternatives
               </Link>
             </li>
@@ -192,7 +192,7 @@ export default async function ProviderPage({ params }) {
                 const other = pair[0] === provider ? pair[1] : pair[0];
                 return (
                   <li key={other}>
-                    <Link href={`/compare/${pairSlug(pair)}`} className="inline-block rounded-lg border border-stone-200 bg-white px-3 py-1.5 text-sm hover:border-teal-700">
+                    <Link href={`/compare/${pairSlug(pair)}`} className="inline-flex min-h-11 items-center rounded-lg border border-stone-200 bg-white px-3 text-sm hover:border-teal-700">
                       {name} vs {providerName(other)}
                     </Link>
                   </li>
