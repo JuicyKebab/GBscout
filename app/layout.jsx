@@ -27,8 +27,9 @@ export default function RootLayout({ children }) {
       <body className="flex min-h-dvh flex-col bg-stone-50 font-sans text-stone-900 antialiased">
         {/* Impact affiliate network site verification (hoisted to <head> by React 19) */}
         <meta name="impact-site-verification" value="588019a1-cfdf-40c1-963a-227b2e7017a2" />
+        <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:left-2 focus:top-2 focus:z-50 focus:rounded focus:bg-white focus:px-3 focus:py-2 focus:text-stone-900">Skip to content</a>
         <SiteHeader />
-        <main className="flex-1">{children}</main>
+        <main id="main" className="flex-1">{children}</main>
         <SiteFooter />
         <CookieConsent />
         <JsonLd data={organizationJsonLd()} />

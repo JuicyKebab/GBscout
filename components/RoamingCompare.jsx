@@ -27,7 +27,7 @@ export default function RoamingCompare({ esim = null, days = 7, destinationName 
           <p className="mt-1 text-sm text-stone-600">
             {roam.days} {roam.days === 1 ? "day" : "days"} × {money(ROAMING_PER_DAY, roamCur)}/day
           </p>
-          <p className="mt-2 text-xs text-stone-500 text-pretty">
+          <p className="mt-2 text-xs text-stone-600 text-pretty">
             Typical standard roaming, cited from{" "}
             {ROAMING_SOURCES.map((s, i) => (
               <span key={s.carrier}>
@@ -53,7 +53,7 @@ export default function RoamingCompare({ esim = null, days = 7, destinationName 
               {esim.provider ? `${esim.provider} · ` : ""}
               {esim.label}
             </p>
-            <p className="mt-2 text-xs text-stone-500 text-pretty">
+            <p className="mt-2 text-xs text-stone-600 text-pretty">
               Real plan price from our comparison, for the whole trip — not per day.
               {esim.perGb ? ` That is ${money(esim.perGb, esim.currency)} per GB.` : ""}
             </p>

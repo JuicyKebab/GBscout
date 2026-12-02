@@ -8,10 +8,10 @@ export default function SiteHeader() {
         <Link href="/" className="shrink-0 text-lg font-semibold text-stone-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-700">
           {SITE.name}
         </Link>
-        <nav aria-label="Main" className="flex items-center gap-4 text-sm text-stone-600 sm:gap-5">
-          <Link href="/esim" className="hidden hover:text-stone-900 sm:inline">Destinations</Link>
-          <Link href="/#compare" className="hidden hover:text-stone-900 sm:inline">Compare</Link>
-          <Link href="/methodology" className="hover:text-stone-900">Methodology</Link>
+        <nav aria-label="Main" className="flex flex-wrap items-center justify-end gap-x-3 text-sm text-stone-600 sm:gap-x-5">
+          <Link href="/esim" className="inline-flex min-h-11 items-center hover:text-stone-900">Destinations</Link>
+          <Link href="/#compare" className="inline-flex min-h-11 items-center hover:text-stone-900">Compare</Link>
+          <Link href="/methodology" className="inline-flex min-h-11 items-center hover:text-stone-900">Methodology</Link>
         </nav>
       </div>
     </header>

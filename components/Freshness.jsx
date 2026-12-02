@@ -7,7 +7,7 @@ export default function Freshness({ fetchedAt, className = "" }) {
   if (!date) return null;
   return (
     <p className={`text-sm text-stone-500 ${className}`}>
-      Prices checked {date}. <span className="text-stone-400">Prices verified daily.</span>
+      Prices checked {date}. <span className="text-stone-600">Prices verified daily.</span>
     </p>
   );
 }

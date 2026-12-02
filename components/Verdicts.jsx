@@ -11,7 +11,7 @@ function Card({ title, row, currency, line, note }) {
       <p className="text-sm text-stone-700">{planLabel(row)}</p>
       <p className="mt-3 text-2xl font-semibold text-teal-800 tabular-nums">{money(row.price, currency)}</p>
       <p className="mt-1 text-sm text-stone-600 tabular-nums">{line(row)}</p>
-      {note ? <p className="mt-2 text-xs text-stone-500">{note}</p> : null}
+      {note ? <p className="mt-2 text-xs text-stone-600">{note}</p> : null}
     </div>
   );
 }

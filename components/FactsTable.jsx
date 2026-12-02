@@ -29,16 +29,16 @@ function format(field) {
 
 function Cell({ field }) {
   const f = format(field);
-  if (!f) return <span className="text-stone-400">Not verified</span>;
+  if (!f) return <span className="text-stone-600">Not verified</span>;
   return (
     <>
       <span className="text-stone-800">{f.main}</span>
       {field.source ? (
-        <a href={field.source} rel="noopener nofollow" target="_blank" className="ml-1 text-xs text-stone-500 underline underline-offset-2 hover:text-stone-800">
+        <a href={field.source} rel="noopener nofollow" target="_blank" className="ml-1 text-xs text-stone-600 underline underline-offset-2 hover:text-stone-800">
           source
         </a>
       ) : null}
-      {f.detail ? <span className="mt-1 block line-clamp-3 text-xs text-stone-500">{f.detail}</span> : null}
+      {f.detail ? <span className="mt-1 block line-clamp-3 text-xs text-stone-600">{f.detail}</span> : null}
     </>
   );
 }
@@ -173,11 +173,11 @@ export function DestinationProviderFacts({ provider, slug, destinationName }) {
             <dd className="mt-1 text-sm text-stone-700 sm:mt-0">
               <span className="font-medium text-stone-900">{hs.label}</span>
               {hs.source ? (
-                <a href={hs.source} rel="noopener nofollow" target="_blank" className="ml-1 text-xs text-stone-500 underline underline-offset-2 hover:text-stone-800">
+                <a href={hs.source} rel="noopener nofollow" target="_blank" className="ml-1 text-xs text-stone-600 underline underline-offset-2 hover:text-stone-800">
                   source
                 </a>
               ) : null}
-              {hs.note ? <span className="mt-1 block text-xs text-stone-500">{hs.note}</span> : null}
+              {hs.note ? <span className="mt-1 block text-xs text-stone-600">{hs.note}</span> : null}
             </dd>
           </div>
         ) : null}
@@ -187,7 +187,7 @@ export function DestinationProviderFacts({ provider, slug, destinationName }) {
             <dd className="mt-1 text-sm text-stone-700 sm:mt-0">
               <span className="text-stone-800">{np.list}</span>
               {np.source ? (
-                <a href={np.source} rel="noopener nofollow" target="_blank" className="ml-1 text-xs text-stone-500 underline underline-offset-2 hover:text-stone-800">
+                <a href={np.source} rel="noopener nofollow" target="_blank" className="ml-1 text-xs text-stone-600 underline underline-offset-2 hover:text-stone-800">
                   source
                 </a>
               ) : null}
@@ -216,7 +216,7 @@ export function FairUseNotes({ providers }) {
             <p className="font-semibold text-stone-900">{providerName(p)}</p>
             <p className="mt-1 text-sm text-pretty text-stone-700">{f.value}</p>
             {f.source ? (
-              <a href={f.source} rel="noopener nofollow" target="_blank" className="mt-2 inline-block text-xs text-stone-500 underline underline-offset-2 hover:text-stone-800">
+              <a href={f.source} rel="noopener nofollow" target="_blank" className="mt-2 inline-block text-xs text-stone-600 underline underline-offset-2 hover:text-stone-800">
                 source
               </a>
             ) : null}

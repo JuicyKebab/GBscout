@@ -62,8 +62,8 @@ export default function PriceSpread() {
       </div>
 
       <figure className="spread mt-3">
-        <div style={{ overflowX: "auto", position: "relative" }}>
-          <svg viewBox={`0 0 ${W} ${H}`} width="100%" style={{ minWidth: 560, display: "block" }} role="img"
+        <div className="relative overflow-x-auto">
+          <svg viewBox={`0 0 ${W} ${H}`} width="100%" className="block min-w-[35rem]" role="img"
             aria-label={`Price per GB gap across ${rows.length} destinations, cheapest to most expensive provider.`}>
             {rows.map((r, i) => {
               const y = cy(i), xLo = scale(r.lo.perGb), xHi = scale(r.hi.perGb);
@@ -85,7 +85,7 @@ export default function PriceSpread() {
             })}
           </svg>
         </div>
-        <figcaption className="mt-3 text-xs text-stone-500">
+        <figcaption className="mt-3 text-xs text-stone-600">
           Price per GB = each provider&apos;s lowest fixed-plan price divided by its data allowance, in {cur}. Prices change; see each
           destination page for the live figure and date.
         </figcaption>
@@ -93,14 +93,14 @@ export default function PriceSpread() {
 
       {/* Tabelweergave (toegankelijkheid + citeerbaar) */}
       <h2 className="mt-10 text-xl font-semibold text-stone-900">The numbers</h2>
-      <div className="mt-3" style={{ overflowX: "auto" }}>
-        <table className="w-full border-collapse text-sm" style={{ minWidth: 520 }}>
+      <div className="mt-3 overflow-x-auto">
+        <table className="w-full min-w-[32.5rem] border-collapse text-sm">
           <thead>
             <tr className="border-b-2 border-stone-200 text-left">
-              <th className="p-2">Destination</th>
-              <th className="p-2">Cheapest</th>
-              <th className="p-2">Most expensive</th>
-              <th className="p-2">Gap</th>
+              <th scope="col" className="p-2">Destination</th>
+              <th scope="col" className="p-2">Cheapest</th>
+              <th scope="col" className="p-2">Most expensive</th>
+              <th scope="col" className="p-2">Gap</th>
             </tr>
           </thead>
           <tbody>
@@ -116,7 +116,7 @@ export default function PriceSpread() {
         </table>
       </div>
 
-      <p className="mt-6 text-xs text-stone-500">
+      <p className="mt-6 text-xs text-stone-600">
         Compiled by {SITE.name} from real plan prices. Reuse with a link to this page. Method on the{" "}
         <Link href="/methodology" className="underline underline-offset-2">methodology</Link> page.
       </p>
