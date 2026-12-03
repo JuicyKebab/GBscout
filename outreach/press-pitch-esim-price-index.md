@@ -354,3 +354,11 @@ No dead-link or defunct-provider evidence found; do not claim any provider shut 
 ## UPDATE 2026-12-03 (5): new page + weak targets
 New page (built, committed d6008a3 on feat/esim-price-changes, NOT deployed): /esim-price-changes. Real data 4 Oct to 29 Nov 2026: 26 destinations cheaper, 2 pricier, 47 flat; Morocco -37% ($1.56 to $0.98), Europe -17%, UAE -16%, Cyprus -16%, France -14%; US +5%; median unchanged $0.98. Use as hook for a new pitch round after deploy.
 Weak targets (forms only): Project Untethered, Mitch Glass (https://www.projectuntethered.com/contact/); Brit Brief (https://britbrief.co.uk/contacts.html); Expatica eSIM comparison (data-feed pitch, contact not checked).
+
+---
+
+## UPDATE 2026-12-03 (6): round 5 with /esim-price-changes hook (Gmail drafts, not sent; From = hello@gbscout.com)
+Live: /esim-price-changes deployed (version fd25bf06); IndexNow submitted (200).
+Drafts: The Fabryk (fabio-and-ryan@thefabryk.com), My Vegan Travels, Lucy Johnson (lucy@myvegantravels.com), WhereToNomad (contact@wheretonomad.com, "collaborate" invite), We Seek Travel, Jackson Groves (hello@weseektravel.com).
+Figures used (from data/price-history.json, 4 Oct to 29 Nov): 26 cheaper / 2 pricier / 47 flat, Morocco $1.56 to $0.98, UAE $1.65 to $1.38, Cyprus $0.70 to $0.59, median $0.98.
+Still skipped: Adventurous Kate (deletes data pitches unanswered).
