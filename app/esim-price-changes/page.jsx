@@ -4,15 +4,18 @@ import { SITE, absoluteUrl } from "@/lib/site";
 import { getPriceChanges } from "@/lib/data";
 import { fullDate } from "@/lib/format";
 
-export const metadata = {
-  title: "eSIM price changes: which countries got cheaper",
-  description:
-    "Which eSIM destinations got cheaper or pricier per GB since 4 October 2026? Real changes from prices we log daily, ranked. Free to cite.",
-  alternates: { canonical: "/esim-price-changes" },
-};
+export function generateMetadata() {
+  const c = getPriceChanges();
+  const since = c.hasData ? fullDate(c.first) : null;
+  return {
+    title: "eSIM price changes: which countries got cheaper",
+    description: `Which eSIM destinations got cheaper or pricier per GB${since ? ` since ${since}` : ""}? Real changes from prices we log daily, ranked. Free to cite.`,
+    alternates: { canonical: "/esim-price-changes" },
+  };
+}
 
 const usd = (v) => `$${v.toFixed(2)}`;
-const pct = (v) => `${v > 0 ? "+" : ""}${v.toFixed(1)}%`;
+const pct = (v) => `${v > 0 ? "+" : v < 0 ? "\u2212" : ""}${Math.abs(v).toFixed(1)}%`;
 
 function Table({ caption, rows }) {
   return (
@@ -22,7 +25,7 @@ function Table({ caption, rows }) {
         <thead>
           <tr className="border-b-2 border-stone-200 text-left">
             <th scope="col" className="p-2">Destination</th>
-            <th scope="col" className="p-2 text-right">Then / GB</th>
+            <th scope="col" className="p-2 text-right">Then<span className="sr-only"> (first logged date), price per GB</span><span aria-hidden="true"> / GB</span></th>
             <th scope="col" className="p-2 text-right">Now / GB</th>
             <th scope="col" className="p-2 text-right">Change</th>
           </tr>
@@ -46,13 +49,27 @@ function Table({ caption, rows }) {
 
 export default function PriceChanges() {
   const c = getPriceChanges();
-  if (!c.hasData) return null;
+  if (!c.hasData) {
+    return (
+      <div className="mx-auto max-w-4xl px-4 py-10">
+        <Breadcrumbs trail={[{ name: "Home", path: "/" }, { name: "Price index", path: "/esim-price-index" }, { name: "Price changes", path: "/esim-price-changes" }]} />
+        <h1 className="mt-6 text-3xl font-semibold text-balance text-stone-900 sm:text-4xl">eSIM price changes</h1>
+        <p className="mt-4 max-w-2xl text-pretty text-stone-700">
+          We log the lowest eSIM price per GB for every destination once a day, but we do not have enough history yet to show
+          a change. This page fills in as soon as there are at least two logged days.
+        </p>
+        <p className="mt-4 text-sm text-stone-600">
+          Meanwhile, see today&apos;s <Link href="/esim-price-index" className="underline underline-offset-2">price index by country</Link>.
+        </p>
+      </div>
+    );
+  }
   const biggestDown = c.down[0];
   const url = absoluteUrl("/esim-price-changes");
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "Dataset",
-    name: "eSIM price per GB: change by destination since 4 October 2026",
+    name: `eSIM price per GB: change by destination since ${fullDate(c.first)}`,
     description: "Change in the lowest eSIM price per GB for each destination between the first and latest daily log.",
     creator: { "@type": "Organization", name: SITE.name, url: SITE.url },
     url,
