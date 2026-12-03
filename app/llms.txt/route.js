@@ -1,6 +1,6 @@
 import { SITE, absoluteUrl } from "@/lib/site";
 import { DESTINATIONS, forName } from "@/lib/destinations";
-import { getOffers, validPairs, getDatasetMeta, providersWithData } from "@/lib/data";
+import { getOffers, validPairs, getDatasetMeta, providersWithData, getPriceChanges } from "@/lib/data";
 import { providerName, pairSlug } from "@/lib/providers";
 import { money, fullDate } from "@/lib/format";
 
@@ -12,6 +12,8 @@ export const dynamic = "force-static";
 export function GET() {
   const meta = getDatasetMeta();
   const generated = fullDate(meta.generatedAt);
+  const pc = getPriceChanges();
+  const sinceDate = pc.hasData ? fullDate(pc.first) : null;
 
   const lines = [];
   lines.push(`# ${SITE.name}`);
@@ -57,7 +59,7 @@ export function GET() {
 
   lines.push("## Data");
   lines.push(`- [eSIM price index](${absoluteUrl("/esim-price-index")}): average and cheapest price per GB by country, with a daily-logged trend (free to cite).`);
-  lines.push(`- [eSIM price changes](${absoluteUrl("/esim-price-changes")}): which destinations got cheaper or pricier per GB since 4 October 2026, from daily-logged prices (free to cite).`);
+  lines.push(`- [eSIM price changes](${absoluteUrl("/esim-price-changes")}): which destinations got cheaper or pricier per GB${sinceDate ? ` since ${sinceDate}` : ""}, from daily-logged prices (free to cite).`);
   lines.push(`- [eSIM price spread by destination](${absoluteUrl("/esim-price-spread")}): cheapest vs most expensive provider per GB, same destination (free to cite).`);
   lines.push(`- [Roaming vs eSIM](${absoluteUrl("/roaming-vs-esim")}): what standard carrier roaming typically costs versus a travel eSIM.`);
   lines.push("");
