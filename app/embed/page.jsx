@@ -36,7 +36,8 @@ function snippetFor(tool) {
     `<script>window.addEventListener("message",function(e){` +
     `if(e.data&&e.data.gbscoutWidget==="${tool.id}"){` +
     `var f=document.querySelector('iframe[src*="/embed/${tool.file}"]');` +
-    `if(f&&e.data.height)f.style.height=e.data.height+"px";}});<\/script>`
+    `var h=Number(e.data.height);` +
+    `if(f&&e.source===f.contentWindow&&h)f.style.height=Math.min(1200,Math.max(300,h))+"px";}});<\/script>`
   );
 }
 
@@ -146,7 +147,8 @@ export default function EmbedPage() {
         dangerouslySetInnerHTML={{
           __html:
             'window.addEventListener("message",function(e){var d=e&&e.data;if(!d||!d.gbscoutWidget)return;' +
-            'var f=document.getElementById("preview-"+d.gbscoutWidget);if(f&&d.height)f.style.height=d.height+"px";});' +
+            'var f=document.getElementById("preview-"+d.gbscoutWidget);var h=Number(d.height);' +
+            'if(f&&e.source===f.contentWindow&&h)f.style.height=Math.min(1200,Math.max(300,h))+"px";});' +
             'document.addEventListener("DOMContentLoaded",function(){' +
             'document.querySelectorAll(".embed-snippet").forEach(function(t){' +
             't.addEventListener("focus",function(){t.select();});' +
