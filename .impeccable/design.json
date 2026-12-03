@@ -1,0 +1,73 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-03T00:00:00Z",
+  "title": "Design System: GBScout",
+  "extensions": {
+    "colorMeta": {
+      "brand-teal": { "role": "primary", "displayName": "Ledger Teal", "canonical": "#0f766e", "tonalRamp": ["#042f2e", "#134e4a", "#115e59", "#0f766e", "#0d9488", "#14b8a6", "#99f6e4", "#f0fdfa"] },
+      "paper": { "role": "neutral", "displayName": "Paper", "canonical": "#fafaf9", "tonalRamp": ["#1c1917", "#292524", "#44403c", "#57534e", "#78716c", "#d6d3d1", "#e7e5e4", "#fafaf9"] },
+      "caution-bg": { "role": "tertiary", "displayName": "Caution Amber", "canonical": "#fef3c7", "tonalRamp": ["#451a03", "#78350f", "#92400e", "#b45309", "#d97706", "#fbbf24", "#fde68a", "#fef3c7"] }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display", "purpose": "Home H1 only." },
+      "body": { "displayName": "Body", "purpose": "Prose and table text." }
+    },
+    "shadows": [
+      { "name": "dropdown", "value": "shadow-md (Tailwind default)", "purpose": "Search suggestions list." },
+      { "name": "floating-pill", "value": "0 2px 8px rgba(0,0,0,0.18)", "purpose": "Cookie preferences button." }
+    ],
+    "motion": [],
+    "breakpoints": [{ "name": "sm", "value": "640px" }]
+  },
+  "components": [
+    {
+      "name": "Buy Button", "kind": "button", "refersTo": "button-buy",
+      "description": "Primary outbound action in each plan row.",
+      "html": "<a class=\"ds-buy\" href=\"#\">Buy on Airalo &rarr;</a>",
+      "css": ".ds-buy{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;border-radius:8px;background:#0f766e;color:#fff;font-size:14px;font-weight:500;text-decoration:none}.ds-buy:hover{background:#115e59}.ds-buy:focus-visible{outline:2px solid #0f766e;outline-offset:2px}"
+    },
+    {
+      "name": "Best Badge", "kind": "chip", "refersTo": "badge-best",
+      "description": "Marks the cheapest row.",
+      "html": "<span class=\"ds-badge\">Lowest</span>",
+      "css": ".ds-badge{display:inline-block;border-radius:9999px;background:#0f766e;color:#fff;padding:2px 8px;font-size:12px;font-weight:500}"
+    },
+    {
+      "name": "Caution Badge", "kind": "chip", "refersTo": "badge-caution",
+      "description": "Fair-use cap flag on unlimited plans.",
+      "html": "<span class=\"ds-caution\">daily fair-use cap</span>",
+      "css": ".ds-caution{display:inline-block;border-radius:9999px;background:#fef3c7;color:#92400e;padding:2px 8px;font-size:12px;font-weight:500}"
+    },
+    {
+      "name": "Search Input", "kind": "input", "refersTo": "input-search",
+      "description": "Destination search on the home page.",
+      "html": "<input class=\"ds-input\" type=\"search\" placeholder=\"Where are you going? e.g. Japan\">",
+      "css": ".ds-input{width:100%;max-width:36rem;box-sizing:border-box;border:1px solid #d6d3d1;border-radius:12px;background:#fff;color:#1c1917;padding:12px 16px;font-size:16px}.ds-input::placeholder{color:#78716c}.ds-input:focus-visible{outline:2px solid #0f766e;outline-offset:2px}"
+    },
+    {
+      "name": "Destination Card", "kind": "card", "refersTo": "card-link",
+      "description": "Linked destination tile with from-price.",
+      "html": "<a class=\"ds-card\" href=\"#\"><span class=\"ds-card-t\">eSIM for Japan</span><span class=\"ds-card-s\">From $1.20 per GB</span></a>",
+      "css": ".ds-card{display:block;border:1px solid #e7e5e4;border-radius:12px;background:#fff;padding:16px;text-decoration:none}.ds-card:hover{border-color:#0f766e}.ds-card-t{font-weight:600;color:#1c1917}.ds-card-s{display:block;margin-top:4px;font-size:14px;color:#57534e;font-variant-numeric:tabular-nums}"
+    },
+    {
+      "name": "Plan Table Row", "kind": "custom", "refersTo": "table-wrap",
+      "description": "Signature comparison table with highlighted best row.",
+      "html": "<div class=\"ds-tw\"><table class=\"ds-t\"><thead><tr><th>Provider</th><th>Data</th><th>Price</th></tr></thead><tbody><tr class=\"best\"><td>Airalo</td><td>5 GB</td><td>$9.00</td></tr><tr><td>Holafly</td><td>10 GB</td><td>$24.00</td></tr></tbody></table></div>",
+      "css": ".ds-tw{border:1px solid #e7e5e4;border-radius:12px;background:#fff;padding:8px 20px}.ds-t{width:100%;font-size:14px;border-collapse:collapse}.ds-t th{text-align:left;padding:8px 16px 8px 0;font-weight:500;color:#57534e}.ds-t td{padding:12px 16px 12px 0;border-top:1px solid #f5f5f4;color:#44403c;font-variant-numeric:tabular-nums}.ds-t tr.best{background:#f0fdfa}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Price Ledger",
+    "overview": "GBScout is a plain, document-like comparison tool. Warm stone greys carry the page, white surfaces hold the data, and a single teal does all signalling. No custom typeface, imagery, gradients, and almost no shadow.",
+    "keyCharacteristics": ["Neutral stone page with white surfaces and 1px hairline borders", "One accent, teal, for action, best value, links and focus", "System sans-serif only", "Flat at rest; one shadow on the search dropdown", "44px minimum tap targets"],
+    "rules": [
+      { "name": "The One Voice Rule", "body": "Teal is the only chromatic accent. Amber is reserved for a single caution badge.", "section": "colors" },
+      { "name": "The Best-Row Rule", "body": "The cheapest option is marked by teal tint plus a teal pill, never by color alone.", "section": "colors" },
+      { "name": "The Tabular Rule", "body": "Every price, per-GB figure and count uses tabular-nums.", "section": "typography" },
+      { "name": "The Flat-By-Default Rule", "body": "Cards and tables never carry a shadow; hover changes the border color to teal.", "section": "elevation" }
+    ],
+    "dos": ["Do keep teal (#0f766e) as the only accent.", "Do put data in bordered white tables or cards on the stone-50 page.", "Do use tabular-nums for every price and count.", "Do keep tap targets at least 44px and the 2px teal focus outline.", "Do show freshness (checked dates) near prices."],
+    "donts": ["Don't add shadows to cards or tables.", "Don't add a webfont, imagery, gradients or illustration.", "Don't use amber or any second hue beyond the fair-use badge.", "Don't rely on color alone to mark the best option."]
+  }
+}
