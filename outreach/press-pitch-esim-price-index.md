@@ -362,3 +362,11 @@ Live: /esim-price-changes deployed (version fd25bf06); IndexNow submitted (200).
 Drafts: The Fabryk (fabio-and-ryan@thefabryk.com), My Vegan Travels, Lucy Johnson (lucy@myvegantravels.com), WhereToNomad (contact@wheretonomad.com, "collaborate" invite), We Seek Travel, Jackson Groves (hello@weseektravel.com).
 Figures used (from data/price-history.json, 4 Oct to 29 Nov): 26 cheaper / 2 pricier / 47 flat, Morocco $1.56 to $0.98, UAE $1.65 to $1.38, Cyprus $0.70 to $0.59, median $0.98.
 Still skipped: Adventurous Kate (deletes data pitches unanswered).
+
+---
+
+## CORRECTION 2026-12-03 (verified in Gmail Sent folder)
+Earlier notes saying "nothing sent" are outdated. ALREADY SENT (from hello@gbscout.com, 2-3 Dec 2026): teltarif.de (ruecker@), Arbeiterkammer Wien (konsumentenpolitik@), WhereToNomad, My Vegan Travels (Lucy), The Fabryk, We Seek Travel, Finding the Universe (laurence@findingtheuniverse.com).
+The round-5 drafts to Fabryk, My Vegan Travels, WhereToNomad, We Seek Travel were DELETED as duplicates.
+Follow-up idea: after about 7 days without reply, send ONE short follow-up to those with the /esim-price-changes link (Morocco -37%, 26 cheaper / 2 pricier / 47 flat).
+Still unsent drafts (updated with /esim-price-changes link): Bel Around The World, Pommie Travels, Finding Alexx, The Professional Hobo, Dream Big Travel Far, Girl on a Zebra, Closer Lives, Expert World Travel.
