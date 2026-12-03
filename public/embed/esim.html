@@ -8,7 +8,7 @@
 <style>
   :root{
     --ink:#1c1917; --muted:#57534e; --line:#e7e5e4; --soft:#f5f5f4;
-    --teal:#0f766e; --teal-dark:#115e59; --card:#ffffff;
+    --ctl:#78716c; --teal:#0f766e; --teal-dark:#115e59; --card:#ffffff;
   }
   *{box-sizing:border-box}
   html,body{margin:0}
@@ -27,7 +27,7 @@
   .sub{font-size:13px;color:var(--muted);margin:0}
   label{display:block;font-size:13px;font-weight:600;margin:16px 0 6px}
   select{
-    width:100%;font-size:16px;padding:11px 12px;border:1px solid var(--line);
+    width:100%;font-size:16px;padding:11px 12px;border:1px solid var(--ctl);
     border-radius:10px;background:#fff;color:var(--ink);appearance:none;
     background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%2357534e' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
     background-repeat:no-repeat;background-position:right 10px center;cursor:pointer;
@@ -48,7 +48,7 @@
   }
   .cta:hover{background:var(--teal-dark)}
   .empty{font-size:14px;color:var(--muted);margin-top:14px}
-  .attrib{font-size:11px;color:var(--muted);text-align:center;margin:10px 0 0}
+  .attrib{font-size:12px;color:var(--muted);text-align:center;margin:14px 0 0}
   .attrib a{color:var(--muted);font-weight:600;text-decoration:none}
   .attrib a:hover{color:var(--teal)}
 </style>
@@ -66,8 +66,8 @@
     <div class="results" id="results" aria-live="polite"></div>
     <p class="checked" id="checked"></p>
     <a class="cta" id="cta" href="https://gbscout.com/esim" target="_blank" rel="noopener">Compare all plans on GBScout →</a>
+    <p class="attrib">Data from <a href="https://gbscout.com" target="_blank" rel="noopener">GBScout</a> · prices change often — check the provider before buying</p>
   </div>
-  <p class="attrib">Data from <a href="https://gbscout.com" target="_blank" rel="noopener">GBScout</a> · prices change often — check the provider before buying</p>
 </div>
 
 <script>
@@ -82,7 +82,8 @@
   function money(n){ if(typeof n!=="number"||!isFinite(n)) return "n/a";
     return "$"+n.toFixed(2); }
   function money3(n){ return "$"+n.toFixed(2); }
-  function prov(p){ return NAMES[p]||p; }
+  function prov(p){ return esc(NAMES[p]||p); }
+  function esc(v){ return String(v==null?"":v).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c];}); }
   function fmtDate(iso){ if(!iso) return null;
     var d=new Date(iso+"T00:00:00Z"); if(isNaN(d)) return null;
     return d.toLocaleDateString("en-GB",{day:"numeric",month:"long",year:"numeric",timeZone:"UTC"}); }
@@ -101,13 +102,13 @@
     if(g){
       html+='<div class="tile best"><div class="kind">Best value · data plan</div>'+
         '<p class="big">'+money3(g.perGb)+' <span class="unit">/ GB</span></p>'+
-        '<p class="meta"><b>'+prov(g.provider)+'</b> — '+g.dataGb+' GB for '+g.days+' days at '+money(g.price)+
-        (g.network?(' · '+g.network):'')+'</p></div>';
+        '<p class="meta"><b>'+prov(g.provider)+'</b> — '+esc(g.dataGb)+' GB for '+esc(g.days)+' days at '+money(g.price)+
+        (g.network?(' · '+esc(g.network)):'')+'</p></div>';
     }
     if(u){
       html+='<div class="tile"><div class="kind">Cheapest unlimited</div>'+
         '<p class="big">'+money3(u.perDay)+' <span class="unit">/ day</span></p>'+
-        '<p class="meta"><b>'+prov(u.provider)+'</b> — unlimited for '+u.days+' days at '+money(u.price)+'</p></div>';
+        '<p class="meta"><b>'+prov(u.provider)+'</b> — unlimited for '+esc(u.days)+' days at '+money(u.price)+'</p></div>';
     }
     if(!g&&!u){ html='<p class="empty">No ranked plans for this destination yet.</p>'; }
     elResults.innerHTML=html;
