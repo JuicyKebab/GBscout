@@ -348,3 +348,9 @@ Stale pages: /best-esim-providers/ (last updated May 2023: 3 GB for $138/30 days
 Other stale: Nomad Deals Info (Jan 2025 update, slug 2024, plan-start prices; no contact page found), Gamintraveler (refreshed 2026, weak; hello@gamintraveler.com, Ruben Arribas).
 Weak backups (updated 2026): thebrokebackpacker (press@), dreambigtravelfarblog Europe post, paulinaontheroad (form).
 No dead-link or defunct-provider evidence found; do not claim any provider shut down.
+
+---
+
+## UPDATE 2026-12-03 (5): new page + weak targets
+New page (built, committed d6008a3 on feat/esim-price-changes, NOT deployed): /esim-price-changes. Real data 4 Oct to 29 Nov 2026: 26 destinations cheaper, 2 pricier, 47 flat; Morocco -37% ($1.56 to $0.98), Europe -17%, UAE -16%, Cyprus -16%, France -14%; US +5%; median unchanged $0.98. Use as hook for a new pitch round after deploy.
+Weak targets (forms only): Project Untethered, Mitch Glass (https://www.projectuntethered.com/contact/); Brit Brief (https://britbrief.co.uk/contacts.html); Expatica eSIM comparison (data-feed pitch, contact not checked).
