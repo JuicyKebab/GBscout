@@ -338,3 +338,13 @@ Country figures used (live /esim-price-index, 30 Nov 2026): Thailand $0.55 #2, I
 Indonesia $0.98 #41, Japan $1.10 #51, Costa Rica $1.16 #53.
 Form only / skipped: Unusual Nomad (form), Expert World Travel (form; .net/.com mismatch), TravelTomTom (info@, monetised), Motherhood The Real Deal (weak fit), The Broke Backpacker (large commercial: hello@ / press@).
 Blocked or unread: ISPreview, Milesopedia (contact 404), Phone Travel Wiz.
+
+---
+
+## UPDATE 2026-12-03 (3): stale-content replacement
+
+Draft (not sent; From = hello@gbscout.com): Expert World Travel, Anna and Roger Timbrook (anna@expertworldtravel.net, written as anna(at)expertworldtravel.net on the page; .net address on a .com site, form https://expertworldtravel.com/contact/ as fallback).
+Stale pages: /best-esim-providers/ (last updated May 2023: 3 GB for $138/30 days), /best-esim-international-travel/ (Dec 2024), /best-esim-europe/ (Dec 2024: Airalo 10 GB $37), /best-esim-france/ (Dec 2024: Ubigi 200 GB/30 days $99; now 360 days, about $0.50/GB).
+Other stale: Nomad Deals Info (Jan 2025 update, slug 2024, plan-start prices; no contact page found), Gamintraveler (refreshed 2026, weak; hello@gamintraveler.com, Ruben Arribas).
+Weak backups (updated 2026): thebrokebackpacker (press@), dreambigtravelfarblog Europe post, paulinaontheroad (form).
+No dead-link or defunct-provider evidence found; do not claim any provider shut down.
