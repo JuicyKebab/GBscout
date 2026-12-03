@@ -5,6 +5,7 @@ import DestinationGuide from "@/components/DestinationGuide";
 import FaqList from "@/components/FaqList";
 import JsonLd from "@/components/JsonLd";
 import PlanTable, { planLabel } from "@/components/PlanTable";
+import FilteredPlanTable from "@/components/FilteredPlanTable";
 import Verdicts from "@/components/Verdicts";
 import RoamingCompare from "@/components/RoamingCompare";
 import Freshness from "@/components/Freshness";
@@ -181,7 +182,7 @@ export default async function DestinationPage({ params }) {
           <h2 id="fixed" className="text-2xl font-semibold text-balance text-stone-900">Fixed-data plans, ranked by price per GB</h2>
           <p className="mt-2 text-sm text-stone-600">The highlighted row has the lowest price per GB.</p>
           <div className="mt-4">
-            <PlanTable rows={o.fixed} currency={o.currency} mode="fixed" subid={subid} caption={`eSIM plans for ${forName(d)} ranked by price per GB`} />
+            <FilteredPlanTable rows={o.fixed} currency={o.currency} subid={subid} caption={`eSIM plans for ${forName(d)} ranked by price per GB`} />
           </div>
         </section>
       ) : null}
