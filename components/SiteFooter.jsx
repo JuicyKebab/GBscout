@@ -37,6 +37,7 @@ export default function SiteFooter() {
             ))}
             <li><Link href="/esim" className="font-medium text-stone-900 hover:underline">All eSIM destinations by price →</Link></li>
             <li><Link href="/esim-price-index" className="hover:text-stone-900">eSIM price index: cost per GB</Link></li>
+            <li><Link href="/esim-price-changes" className="hover:text-stone-900">eSIM price changes since October</Link></li>
             <li><Link href="/esim-price-spread" className="hover:text-stone-900">Price spread by destination</Link></li>
           </ul>
         </div>

@@ -57,6 +57,7 @@ export function GET() {
 
   lines.push("## Data");
   lines.push(`- [eSIM price index](${absoluteUrl("/esim-price-index")}): average and cheapest price per GB by country, with a daily-logged trend (free to cite).`);
+  lines.push(`- [eSIM price changes](${absoluteUrl("/esim-price-changes")}): which destinations got cheaper or pricier per GB since 4 October 2026, from daily-logged prices (free to cite).`);
   lines.push(`- [eSIM price spread by destination](${absoluteUrl("/esim-price-spread")}): cheapest vs most expensive provider per GB, same destination (free to cite).`);
   lines.push(`- [Roaming vs eSIM](${absoluteUrl("/roaming-vs-esim")}): what standard carrier roaming typically costs versus a travel eSIM.`);
   lines.push("");
