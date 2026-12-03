@@ -155,6 +155,7 @@
   }
 
   function render(){
+    if(!DATA) return; // listeners attach before the JSON has loaded
     var days=Math.max(1,Math.min(120,parseInt(elDays.value,10)||0));
     var preset=PRESETS.filter(function(p){return p.id===chosen;})[0];
     var raw=days*preset.perDay;

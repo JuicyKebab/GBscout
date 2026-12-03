@@ -36,11 +36,15 @@ jobs:
       - name: Log price history
         run: node scripts/log-prices.mjs
 
+      # Embed-widgets lezen public/embed/esim-data.json; zonder deze stap bleef die op oktober staan.
+      - name: Rebuild embed data
+        run: node scripts/build-embed-data.mjs
+
       - name: Commit refreshed data
         run: |
           git config user.name "github-actions"
           git config user.email "github-actions@users.noreply.github.com"
-          git add data/plans.json data/price-history.json
+          git add data/plans.json data/price-history.json public/embed/esim-data.json
           git diff --staged --quiet && echo "no data changes" && exit 0
           git commit -m "data: refresh prices + history"
           git pull --rebase --autostash -X ours origin main
