@@ -305,3 +305,23 @@ read it off the page before drafting; no address is guessed or constructed.
   press, excluded (same reason as round 1).
 - 9to5Google / Cybernews digital-nomad-toolkit / Wise: large outlets but no verifiable individual byline
   or data-pitch contact path found via public search this round, not added rather than guess a contact.
+
+---
+
+## UPDATE 2026-12-03: round 3 targets (verified by search, nothing sent)
+
+Gmail drafts created (not sent; set From to hello@gbscout.com first):
+- teltarif.de, Julian Ruecker (ruecker@teltarif.de, shown on https://www.teltarif.de/roaming/esim/, updated 10 Jul 2026). German draft, France $0.49/GB angle.
+- Arbeiterkammer Wien (konsumentenpolitik@akwien.at, the only readable address in their 2026 roaming survey PDF; no named author). German draft, daily series vs their one-off survey.
+
+Form or phone only (do by hand):
+- Test-Aankoop / Testachats, Kristof Van Ostaede (eSIM dossier, 24 Jul 2025): https://www.test-aankoop.be/pers/presscontactform
+- Which? Faye Dixon, Market Analyst (eSIM roaming article, 15 Jul 2026): no contact found. Lead with daily series vs their 1 July snapshot.
+- Consumer NZ, Nick Gelling (24 Oct 2025): https://consumer.org.nz/about-us/contact-us
+- Frommer's, Tamara Hinson (11 Sep 2025): https://www.frommers.com/about/press-room
+- heise Download, Florian Papenfuss (18 Mar 2026): software@heise.de is a feedback address for the Download team, not a press desk; Kontakt page instead.
+- netzwelt.de, Dirk Hottes (25 Nov 2026): no email on page; Team page unopened.
+- WhistleOut AU, Alex Choros (30 Jul 2025): contact page 404.
+- ISPreview (Mark Jackson, per search text only): site blocked the check, address unverified.
+
+Dropped: IBTimes UK, Jerusalem Post, Rough Guides, TPG eSIM item (sponsored/paid content), Travel Tomtom (monetised review site), PCTechMag (affiliate).
