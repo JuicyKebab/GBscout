@@ -325,3 +325,16 @@ Form or phone only (do by hand):
 - ISPreview (Mark Jackson, per search text only): site blocked the check, address unverified.
 
 Dropped: IBTimes UK, Jerusalem Post, Rough Guides, TPG eSIM item (sponsored/paid content), Travel Tomtom (monetised review site), PCTechMag (affiliate).
+
+---
+
+## UPDATE 2026-12-03 (2): independent blogs, round 4 (Gmail drafts, not sent)
+
+Drafts (set From to hello@gbscout.com): Finding Alexx (hello@findingalexx.com, decoded from Cloudflare-obscured links; takes paid placement),
+Bel Around The World (biz@belaroundtheworld.com, from the work-with-me page; info@ is reader-only),
+Pommie Travels (victoria@pommietravels.com), The Professional Hobo (nora@theprofessionalhobo.com, "no unsolicited article ideas", pitched as a data tip),
+Dream Big Travel Far (cazzy@dreambigtravelfarblog.com; page also links admin@, mismatch), Girl on a Zebra (contact@girlonazebra.com), Closer Lives (contactus@closerlives.com).
+Country figures used (live /esim-price-index, 30 Nov 2026): Thailand $0.55 #2, Italy $0.58 #3, Spain $0.68 #9, Turkey $0.69 #12, US $0.84 #28, Europe $0.90, Mexico $0.90 #35 (avg $1.74),
+Indonesia $0.98 #41, Japan $1.10 #51, Costa Rica $1.16 #53.
+Form only / skipped: Unusual Nomad (form), Expert World Travel (form; .net/.com mismatch), TravelTomTom (info@, monetised), Motherhood The Real Deal (weak fit), The Broke Backpacker (large commercial: hello@ / press@).
+Blocked or unread: ISPreview, Milesopedia (contact 404), Phone Travel Wiz.
