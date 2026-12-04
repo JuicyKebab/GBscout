@@ -158,19 +158,6 @@ export default async function DestinationPage({ params }) {
 
       <Verdicts offers={o} />
 
-      {roamEsim ? (
-        <section aria-labelledby="roaming" className="mt-8">
-          <h2 id="roaming" className="sr-only">Roaming versus this eSIM</h2>
-          <RoamingCompare esim={roamEsim} destinationName={forName(d)} />
-          <p className="mt-2 text-sm text-stone-500">
-            More on this:{" "}
-            <Link href="/roaming-vs-esim" className="underline underline-offset-2 hover:text-stone-900">
-              roaming vs eSIM — what travel data really costs
-            </Link>.
-          </p>
-        </section>
-      ) : null}
-
       <p className="mt-6 rounded-xl border border-stone-200 bg-stone-50 px-4 py-3 text-sm text-pretty text-stone-700">
         Works on any unlocked, eSIM-capable phone (iPhone XS or newer, most Pixel and Galaxy from 2019 on). You install
         it by scanning a QR code emailed right after purchase, so there is no SIM swap and no store visit, and you can set
@@ -198,6 +185,19 @@ export default async function DestinationPage({ params }) {
             <PlanTable rows={o.unlimited} currency={o.currency} mode="unlimited" subid={subid} caption={`Unlimited eSIM plans for ${forName(d)} by trip length`} />
           </div>
           <FairUseNotes providers={o.providers} />
+        </section>
+      ) : null}
+
+      {roamEsim ? (
+        <section aria-labelledby="roaming" className="mt-12">
+          <h2 id="roaming" className="sr-only">Roaming versus this eSIM</h2>
+          <RoamingCompare esim={roamEsim} destinationName={forName(d)} />
+          <p className="mt-2 text-sm text-stone-500">
+            More on this:{" "}
+            <Link href="/roaming-vs-esim" className="underline underline-offset-2 hover:text-stone-900">
+              roaming vs eSIM — what travel data really costs
+            </Link>.
+          </p>
         </section>
       ) : null}
 
