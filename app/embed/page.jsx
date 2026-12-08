@@ -31,7 +31,7 @@ const TOOLS = [
 function snippetFor(tool) {
   const url = `${SITE.url}/embed/${tool.file}`;
   return (
-    `<iframe src="${url}" title="${tool.title} — GBScout" width="100%" height="${tool.height}" ` +
+    `<iframe src="${url}" title="${tool.title} | GBScout" width="100%" height="${tool.height}" ` +
     `style="border:0;max-width:520px;width:100%" loading="lazy"></iframe>\n` +
     `<script>window.addEventListener("message",function(e){` +
     `if(e.data&&e.data.gbscoutWidget==="${tool.id}"){` +
@@ -76,21 +76,23 @@ export default function EmbedPage() {
 
               <div className="mt-6 grid gap-6 lg:grid-cols-2">
                 <div>
-                  <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-stone-500">Live preview</p>
+                  <p className="mb-2 text-sm font-medium text-stone-500">Live preview</p>
                   <div className="rounded-2xl border border-stone-200 bg-white p-3">
                     <iframe
                       id={`preview-${tool.id}`}
                       src={`/embed/${tool.file}`}
-                      title={`${tool.title} — live preview`}
+                      title={`${tool.title}, live preview`}
                       className="w-full"
                       style={{ border: 0, height: tool.height, maxWidth: 520 }}
                       loading="lazy"
+                      // The inline script below resizes the preview to the widget's height before React hydrates.
+                      suppressHydrationWarning
                     />
                   </div>
                 </div>
 
                 <div>
-                  <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-stone-500">
+                  <p className="mb-2 text-sm font-medium text-stone-500">
                     Embed code (click to select, then copy)
                   </p>
                   <textarea
@@ -101,9 +103,10 @@ export default function EmbedPage() {
                   />
                   <p className="mt-2 text-sm text-stone-500">
                     Prefer a clean link? Point any iframe at{" "}
-                    <Link href={`/embed/${tool.file}`} className="underline underline-offset-2 hover:text-stone-900">
+                    {/* A plain <a>: the widget is a static file, not a Next route, so next/link must not prefetch it. */}
+                    <a href={`/embed/${tool.file}`} className="underline underline-offset-2 hover:text-stone-900">
                       {SITE.url.replace(/^https?:\/\//, "")}/embed/{tool.file}
-                    </Link>
+                    </a>
                     .
                   </p>
                 </div>
@@ -113,7 +116,7 @@ export default function EmbedPage() {
                 data={{
                   "@context": "https://schema.org",
                   "@type": "WebApplication",
-                  name: `${tool.title} — GBScout widget`,
+                  name: `${tool.title}: GBScout widget`,
                   description: tool.tagline,
                   url: absoluteUrl(`/embed/${tool.file}`),
                   applicationCategory: "TravelApplication",

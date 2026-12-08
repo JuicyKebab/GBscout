@@ -79,7 +79,7 @@ export default function RoamingVsEsim() {
 
       <p className="mt-4 text-lg text-pretty text-stone-800">
         Switch your phone on abroad and you pay one of two ways. Your home carrier bills you to
-        &ldquo;roam&rdquo; — usually a flat daily fee or steep out-of-bundle rates. A travel eSIM is a
+        &ldquo;roam&rdquo;, usually with a flat daily fee or steep out-of-bundle rates. A travel eSIM is a
         separate data plan you buy once for the trip. The difference on a week away is rarely small.
       </p>
 
@@ -97,7 +97,7 @@ export default function RoamingVsEsim() {
             <strong>{money(ROAMING_PER_DAY, ROAMING_CURRENCY)} per day</strong>. Verizon&apos;s
             TravelPass and AT&amp;T&apos;s International Day Pass each charge that for a day of talk,
             text and data in 210+ destinations. Seven days of it is about{" "}
-            <strong>{money(roam7.total, ROAMING_CURRENCY)}</strong> — and that is before you count a
+            <strong>{money(roam7.total, ROAMING_CURRENCY)}</strong>, and that is before you count a
             long trip (AT&amp;T caps the fee at {ROAMING_CAP_DAYS} days per bill period; Verizon does
             not cap).
           </p>
@@ -108,15 +108,15 @@ export default function RoamingVsEsim() {
               <strong>{money(median, cur)} per GB</strong>
               {cheapest && priciest ? (
                 <>
-                  {" "}
-                  — from <strong>{money(cheapest.cheapest.perGb, cur)}</strong> per GB in{" "}
+                  {", "}
+                  from <strong>{money(cheapest.cheapest.perGb, cur)}</strong> per GB in{" "}
                   <Link href={`/esim/${cheapest.slug}`} className="underline underline-offset-2 hover:text-stone-900">{cheapest.name}</Link>{" "}
                   to <strong>{money(priciest.cheapest.perGb, cur)}</strong> in{" "}
                   <Link href={`/esim/${priciest.slug}`} className="underline underline-offset-2 hover:text-stone-900">{priciest.name}</Link>
                 </>
               ) : null}
               . At that median rate, {weekGb} GB for a week works out to roughly{" "}
-              <strong>{money(esimWeekEstimate, cur)}</strong> — a transparent{" "}
+              <strong>{money(esimWeekEstimate, cur)}</strong>: a transparent{" "}
               {weekGb} GB × {money(median, cur)} example, not a specific plan. On most destination
               pages the real cheapest plan is cheaper still.
             </p>
@@ -141,14 +141,14 @@ export default function RoamingVsEsim() {
         </h2>
         <p className="mt-3 text-pretty text-stone-700">
           We do not hold carrier roaming rates in our data, and they differ by carrier, plan and
-          country — so we never invent a per-country roaming price. These are the published daily
+          country, so we never invent a per-country roaming price. These are the published daily
           passes from two major carriers, read from their own pages on {fullDate("2026-11-30")}:
         </p>
         <ul className="mt-4 space-y-3">
           {ROAMING_SOURCES.map((s) => (
             <li key={s.carrier} className="rounded-lg border border-stone-200 bg-white p-4 text-sm">
               <p className="font-semibold text-stone-900">
-                {s.carrier} {s.plan} — {money(s.perDay, s.currency)}/day
+                {s.carrier} {s.plan}: {money(s.perDay, s.currency)}/day
               </p>
               <p className="mt-1 text-stone-700 text-pretty">{s.note}</p>
               <a href={s.url} target="_blank" rel="noopener" className="mt-1 inline-block text-stone-500 underline underline-offset-2 hover:text-stone-900 break-words">
@@ -168,7 +168,7 @@ export default function RoamingVsEsim() {
             An eSIM is not a drop-in for everything. Most eSIM plans are data-only, so they do not
             keep your own number live for calls and texts over the normal network, and they need an
             unlocked, eSIM-capable phone. If you must stay reachable on your home number, a roaming
-            pass can be worth its fee. For trip data — maps, messaging, the occasional stream — an
+            pass can be worth its fee. For trip data (maps, messaging, the occasional stream) an
             eSIM is usually the cheaper half of this page.
           </p>
           <p>

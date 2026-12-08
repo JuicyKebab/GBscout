@@ -73,6 +73,10 @@ html, body { overflow-x: clip; }
 .rm-foot p a { text-decoration: underline; text-decoration-color: var(--color-rule); }
 .rm-foot a:hover { color: var(--color-ink); text-decoration: underline; text-decoration-color: var(--color-accent-2); }
 
+/* Widget previews on /embed: the widget documents use the light colour scheme (as on most partner pages).
+   Matching it on the iframe element keeps the frame transparent instead of a white backdrop on dark paper. */
+iframe[id^="preview-"] { color-scheme: light; }
+
 /* The search field (components/DestinationSearch.jsx keeps its classes; Rim takes over through the remap). */
 form[role="search"] input { border-color: var(--color-muted); background: var(--color-paper); }
 form[role="search"] input::placeholder { color: var(--color-muted); }

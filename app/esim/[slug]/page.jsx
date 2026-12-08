@@ -46,7 +46,7 @@ function answerText(d, o) {
   const parts = [
     `${date ? `As of ${date}, we` : "We"} list ${o.rows.length} plans from ${plural(o.providers.length, "provider")} for ${forName(d)}, ranked on price per GB.`,
   ];
-  if (l) parts.push(`The lowest is ${providerName(l.provider)} at ${money(l.perGb, o.currency)} per GB — its ${planLabel(l)} for ${money(l.price, o.currency)}.`);
+  if (l) parts.push(`The lowest is ${providerName(l.provider)} at ${money(l.perGb, o.currency)} per GB: its ${planLabel(l)} for ${money(l.price, o.currency)}.`);
   if (c5) parts.push(`For a bit more headroom, the cheapest plan with 5 GB or more and at least 7 days of validity is ${providerName(c5.provider)}, ${planLabel(c5)} at ${money(c5.price, o.currency)}.`);
   if (cu) parts.push(`The cheapest unlimited plan of 7 days or longer is ${providerName(cu.provider)} at ${money(cu.price, o.currency)} for ${days(cu.days)}.`);
   parts.push("Prices move often, so check the provider's page before you buy.");
@@ -195,7 +195,7 @@ export default async function DestinationPage({ params }) {
           <p className="mt-2 text-sm text-stone-500">
             More on this:{" "}
             <Link href="/roaming-vs-esim" className="underline underline-offset-2 hover:text-stone-900">
-              roaming vs eSIM — what travel data really costs
+              roaming vs eSIM: what travel data really costs
             </Link>.
           </p>
         </section>

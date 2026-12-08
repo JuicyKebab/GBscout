@@ -42,8 +42,8 @@ export default function RoamingCompare({ esim = null, days = 7, destinationName 
                   {s.carrier} {s.plan}
                 </a>
               </span>
-            ))}{" "}
-            — both {money(ROAMING_PER_DAY, roamCur)}/day. Not our data; day passes vary by carrier. You are
+            ))}{", "}
+            both {money(ROAMING_PER_DAY, roamCur)}/day. Not our data; day passes vary by carrier. You are
             charged only on days you use the phone, and a pass includes data for that day (Verizon: 5 GB at
             full speed), so it is not the same product as a fixed-data eSIM.
             {roam.capped ? ` AT&T caps at ${ROAMING_CAP_DAYS} daily fees, Verizon does not, hence the range.` : ""}
@@ -61,7 +61,7 @@ export default function RoamingCompare({ esim = null, days = 7, destinationName 
               {esim.label}
             </p>
             <p className="mt-2 text-xs text-stone-600 text-pretty">
-              Real plan price from our comparison, for the whole trip — not per day.
+              Real plan price from our comparison, for the whole trip, not per day.
               {esim.perGb ? ` That is ${money(esim.perGb, esim.currency)} per GB.` : ""}
             </p>
           </div>
@@ -71,7 +71,7 @@ export default function RoamingCompare({ esim = null, days = 7, destinationName 
             <p className="mt-2 text-sm text-stone-700 text-pretty">
               A travel eSIM is a one-off plan for your trip, priced for the whole trip rather than per
               day. Across the destinations we track, a week of data is usually a single-digit to low
-              double-digit figure — far below a stack of daily roaming fees.
+              double-digit figure, far below a stack of daily roaming fees.
             </p>
           </div>
         )}

@@ -53,7 +53,7 @@ export default function PriceIndex() {
         median cheapest rate is <strong>{money(index.median, cur)} per GB</strong>
         {cheapest && priciest ? (
           <>
-            {" "}— from <strong>{money(cheapest.cheapest.perGb, cur)}</strong> in {cheapest.name} to{" "}
+            {", "}from <strong>{money(cheapest.cheapest.perGb, cur)}</strong> in {cheapest.name} to{" "}
             <strong>{money(priciest.cheapest.perGb, cur)}</strong> in {priciest.name}
           </>
         ) : null}
@@ -69,7 +69,7 @@ export default function PriceIndex() {
             destination once a day. Across the {trend.tracked} destinations tracked on both ends, the median moved from{" "}
             <strong>{money(trend.medianFirst, cur)}</strong> on {fullDate(trend.firstDate)} to{" "}
             <strong>{money(trend.medianLast, cur)}</strong> on {fullDate(trend.lastDate)}
-            {Math.abs(trend.medianLast - trend.medianFirst) < 0.005 ? " — essentially flat" : ""}. Over that window{" "}
+            {Math.abs(trend.medianLast - trend.medianFirst) < 0.005 ? ", essentially flat" : ""}. Over that window{" "}
             {trend.down} destinations got cheaper, {trend.up} got pricier, and {trend.flat} held steady.
           </p>
         ) : (

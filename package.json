@@ -4,12 +4,12 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "next build",
+    "build": "next build && node scripts/fix-export-segments.mjs",
     "ingest": "node scripts/ingest.mjs",
     "log-prices": "node scripts/log-prices.mjs",
     "build-embed-data": "node scripts/build-embed-data.mjs",
-    "deploy": "next build && wrangler deploy",
-    "preview": "next build && wrangler dev"
+    "deploy": "npm run build && wrangler deploy",
+    "preview": "npm run build && wrangler dev"
   },
   "dependencies": {
     "next": "16.2.0",

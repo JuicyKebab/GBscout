@@ -53,7 +53,7 @@ export function GET() {
     for (const p of provs) {
       lines.push(`- [${providerName(p)} eSIM review](${absoluteUrl(`/providers/${p}`)})`);
     }
-    lines.push(`- Per provider per destination (that provider's plans for one country): ${absoluteUrl("/providers/<provider>/<destination>")} — e.g. ${absoluteUrl("/providers/airalo/japan")}.`);
+    lines.push(`- Per provider per destination (that provider's plans for one country): ${absoluteUrl("/providers/<provider>/<destination>")} (e.g. ${absoluteUrl("/providers/airalo/japan")}).`);
     lines.push("");
   }
 

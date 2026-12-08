@@ -62,11 +62,11 @@ export default function MethodologyPage() {
         <p>
           The providers we track sell two plan shapes only: a fixed pool of data for a number of days, or unlimited data for a
           number of days. We do not list any &ldquo;per-day allowance&rdquo; plan (for example a set amount of data that refreshes
-          each day), so there is no separate ranking for one &mdash; and the unlimited lane is already ordered by price per day.
+          each day), so there is no separate ranking for one, and the unlimited lane is already ordered by price per day.
         </p>
         <p>
           <strong className="font-semibold text-stone-900">Fair-use flag.</strong> Price alone can over-reward an "unlimited" plan
-          that is heavily throttled. So we flag unlimited plans whose provider publishes a tight daily fair-use cap &mdash; a set
+          that is heavily throttled. So we flag unlimited plans whose provider publishes a tight daily fair-use cap: a set
           daily high-speed allowance after which speed is throttled. The flag never changes which plan is cheapest, but it means a
           capped plan is not presented as straightforwardly best, and it breaks ties in favour of an uncapped plan. We only flag a
           plan when the provider states such a cap itself; we do not invent any throttle figure.

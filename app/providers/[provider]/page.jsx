@@ -137,7 +137,7 @@ export default async function ProviderPage({ params }) {
                     <th scope="row" className="py-3 pr-4 text-left font-medium text-stone-900">
                       <Link href={`/esim/${r.slug}`} className="underline-offset-2 hover:underline">{r.name}</Link>
                     </th>
-                    {o.hasFixed ? <td className="py-3 pr-4 tabular-nums text-stone-700">{r.bestPerGb != null ? `${money(r.bestPerGb, o.currency)}/GB` : "—"}</td> : null}
+                    {o.hasFixed ? <td className="py-3 pr-4 tabular-nums text-stone-700">{r.bestPerGb != null ? `${money(r.bestPerGb, o.currency)}/GB` : "n/a"}</td> : null}
                     <td className="py-3 pr-4 tabular-nums text-stone-700">{money(r.cheapestPrice, o.currency)}</td>
                     <td className="py-3 text-right">
                       <Link href={`/providers/${provider}/${r.slug}`} className="text-sm font-medium text-teal-800 underline-offset-2 hover:underline">

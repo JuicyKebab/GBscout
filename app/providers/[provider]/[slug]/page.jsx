@@ -66,7 +66,7 @@ function answerText(name, d, pd) {
     `${name} has ${plural(pd.plans, "verified plan")} for ${forName(d)}, priced in ${pd.currency}${date ? ` (checked ${date})` : ""}.`,
   ];
   if (pd.cheapestPerGb) {
-    parts.push(`The cheapest works out to ${money(pd.cheapestPerGb.perGb, pd.currency)} per GB — its ${planLabel(pd.cheapestPerGb)} at ${money(pd.cheapestPerGb.price, pd.currency)}.`);
+    parts.push(`The cheapest works out to ${money(pd.cheapestPerGb.perGb, pd.currency)} per GB: its ${planLabel(pd.cheapestPerGb)} at ${money(pd.cheapestPerGb.price, pd.currency)}.`);
   }
   if (pd.cheapestUnlimited7) {
     parts.push(`Its cheapest 7-day unlimited plan is ${money(pd.cheapestUnlimited7.price, pd.currency)}.`);

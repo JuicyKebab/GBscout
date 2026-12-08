@@ -14,7 +14,7 @@ const TOOLS = [
 
 export async function generateMetadata() {
   return {
-    title: "GBScout MCP server — AI access to eSIM price comparison",
+    title: "GBScout MCP server: AI access to eSIM price comparison",
     description: "Free MCP server (Streamable HTTP) for live eSIM price comparison across providers and destinations, with price history. Tools: compare_esim, list_destinations, list_providers, get_price_history.",
     alternates: { canonical: `${SITE}/mcp-server` },
   };

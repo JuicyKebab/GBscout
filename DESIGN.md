@@ -1,206 +1,118 @@
 ---
 name: GBScout
-description: Utility-first eSIM price comparison; stone neutrals, one teal accent, tables over decoration.
+description: Rim (Hallmark theme): an instrument at night. Warm black paper, warm off-white ink, square hairline surfaces, one orange signal and a sky-blue second; every price, time and duration in mono.
+source: app/_rim/tokens.css, app/_rim/site.css, app/_rim/home.css, app/layout.jsx
 colors:
-  brand-teal: "#0f766e"
-  teal-deep: "#115e59"
-  teal-tint: "#f0fdfa"
-  teal-border: "#99f6e4"
-  paper: "#fafaf9"
-  surface: "#ffffff"
-  stone-wash: "#f5f5f4"
-  hairline: "#e7e5e4"
-  input-border: "#d6d3d1"
-  ink: "#1c1917"
-  ink-strong: "#292524"
-  ink-body: "#44403c"
-  ink-muted: "#57534e"
-  ink-faint: "#78716c"
-  caution-bg: "#fef3c7"
-  caution-text: "#92400e"
+  paper: "oklch(9% 0.008 75)"
+  paper-2: "oklch(12.5% 0.009 75)"
+  paper-3: "oklch(6.5% 0.007 75)"
+  ink: "oklch(94% 0.010 80)"
+  ink-2: "oklch(84% 0.011 80)"
+  muted: "oklch(68% 0.012 80)"
+  muted-2: "oklch(50% 0.010 80)"
+  rule: "oklch(25% 0.010 78)"
+  rule-2: "oklch(16% 0.009 78)"
+  accent: "oklch(72% 0.17 45)"
+  accent-ink: "oklch(10% 0.02 45)"
+  accent-2: "oklch(74% 0.12 250)"
+  focus: "oklch(78% 0.15 45)"
+  caution: "oklch(22% 0.045 75)"
+  caution-ink: "oklch(86% 0.11 80)"
 typography:
-  display:
-    fontFamily: "system sans-serif stack (Tailwind font-sans)"
-    fontSize: "2.25rem (3rem from 640px)"
-    fontWeight: 600
-    lineHeight: "Tailwind default for size"
-  headline:
-    fontFamily: "system sans-serif stack"
-    fontSize: "1.5rem to 1.875rem"
-    fontWeight: 600
-  title:
-    fontFamily: "system sans-serif stack"
-    fontSize: "1.125rem"
-    fontWeight: 600
-  body:
-    fontFamily: "system sans-serif stack"
-    fontSize: "0.875rem to 1.125rem"
-    fontWeight: 400
-  label:
-    fontFamily: "system sans-serif stack"
-    fontSize: "0.75rem"
-    fontWeight: 500
+  display: "Instrument Sans 500, tracking -0.04em (hero) / -0.03em (sections), line-height 1.02 to 1.04"
+  body: "Instrument Sans 400, 16px+, line-height 1.55"
+  measure: "Geist Mono 400, tabular figures: prices, per-GB, times (always with UTC), dates, counts"
 rounded:
-  sm: "4px"
-  lg: "8px"
-  xl: "12px"
-  pill: "9999px"
-spacing:
-  sm: "8px"
-  md: "16px"
-  lg: "24px"
-  section: "56px"
-components:
-  button-buy:
-    backgroundColor: "{colors.brand-teal}"
-    textColor: "{colors.surface}"
-    rounded: "{rounded.lg}"
-    padding: "0 12px"
-    height: "44px"
-  button-buy-hover:
-    backgroundColor: "{colors.teal-deep}"
-  badge-best:
-    backgroundColor: "{colors.brand-teal}"
-    textColor: "{colors.surface}"
-    rounded: "{rounded.pill}"
-    padding: "2px 8px"
-  badge-caution:
-    backgroundColor: "{colors.caution-bg}"
-    textColor: "{colors.caution-text}"
-    rounded: "{rounded.pill}"
-    padding: "2px 8px"
-  input-search:
-    backgroundColor: "{colors.surface}"
-    textColor: "{colors.ink}"
-    rounded: "{rounded.xl}"
-    padding: "12px 16px"
-  card-link:
-    backgroundColor: "{colors.surface}"
-    rounded: "{rounded.xl}"
-    padding: "16px"
-  table-wrap:
-    backgroundColor: "{colors.surface}"
-    rounded: "{rounded.xl}"
-    padding: "8px 20px"
+  everything: "0"
+spacing: "--space-3xs 2px, 2xs 4, xs 8, sm 12, md 16, lg 24, xl 40, 2xl 64, 3xl 96, 4xl 144"
+container: "--container 1200px, --gutter 64px (24px under 60rem, 16px under 40rem)"
 ---
 
-# Design System: GBScout
+# Design System: GBScout (Rim)
 
 ## Overview
 
-**Creative North Star: "The Price Ledger"**
+GBScout reads as a ground-station readout for travel data: what a gigabyte costs, on which network, for how many days, and exactly when we read it. The theme is **Rim** from the Hallmark skill (colourway `night`), applied to the whole site in December 2026.
 
-GBScout is a plain, document-like comparison tool. Warm stone greys carry the page, white surfaces hold the data, and a single teal does all signalling: the cheapest row, the buy action, links, focus. There is no custom typeface, no imagery, no gradients and almost no shadow. The page reads as a ledger: tables, short headings, and visible "checked on" dates.
+- Warm black paper, warm off-white ink. Dark only; there is no light mode.
+- Square edges and 1px hairlines do the dividing. No radius, no shadow, no glow, no gradient.
+- One orange signal (the action and the current or best state) and one sky blue (a window, a second state, link hover). Nothing else is coloured.
+- Every measurement is set in Geist Mono with tabular figures. A time always carries its zone (UTC).
+- The audience is ordinary travellers: calm and legible first, contrast always passing.
 
-Density is moderate. Content sits in a centered column (max 64rem for pages, 48rem for prose) with generous section gaps and compact table rows. Decoration is absent; hierarchy comes from weight (semibold vs. medium vs. regular) and a stepped stone text ramp.
+## Where it lives
 
-**Key Characteristics:**
-- Neutral stone page (paper) with white surfaces and 1px hairline borders
-- One accent, teal, used for action, best-value highlight, links and focus
-- System sans-serif only; hierarchy by size and weight
-- Flat at rest; one soft shadow, only on the search dropdown
-- 44px minimum tap targets on interactive controls
+| File | Role |
+| --- | --- |
+| `app/_rim/tokens.css` | All tokens on `:root` (unlayered, so they beat Tailwind's `@layer theme`). Also remaps the Tailwind palette the pages use onto Rim, and themes the cookie banner (`#cc-main` variables). |
+| `app/_rim/site.css` | Loaded in the root layout after `globals.css`. Element defaults in `@layer base`, small utility overrides in `@layer utilities`, the nav, footer, buttons, search field and page-wrapper alignment. |
+| `app/_rim/home.css` | Homepage only (`.rm` wrapper): hero, the price-check console, the destination board, ranking rows, compare band. Its resets are scoped to `.rm`. |
+| `app/layout.jsx` | Loads the faces with `next/font/google` (self-hosted at build time) as `--ff-sans` and `--ff-mono` on `<html>`. |
+| `app/opengraph-image.js`, `app/icon.svg` | Share card and favicon in Rim colours (sRGB equivalents of the tokens). |
+| `public/embed/*.html` | The partner widgets: a self-contained dark Rim card with the same colours as hex, system sans and system mono. |
 
-## Colors
+Inner pages keep their Tailwind classes. `tokens.css` maps the old classes onto Rim, so `bg-white`, `text-stone-900`, `bg-teal-700` and the like render in the new design without page edits:
 
-A restrained neutral-plus-one-accent palette. Hex values are the Tailwind stone, teal and amber steps the code references; the single custom token is `--color-brand: #0f766e`.
+| Old class colour | Rim token |
+| --- | --- |
+| `white` (cards, tables) | `paper-2` |
+| `stone-50` (page) | `paper` |
+| `stone-100` (washes, dividers) | `rule-2` |
+| `stone-200` (hairlines) | `rule` |
+| `stone-300` to `stone-600` (field edges, secondary text) | `muted` |
+| `stone-700` | `ink-2` |
+| `stone-800`, `stone-900` | `ink` |
+| `teal-700` (buy buttons, badges) | `accent` (text on it is `paper-2`, which passes) |
+| `teal-800`, `text-teal-*` (links, figures) | `ink`, with an accent underline |
+| `amber-100` / `amber-800` (fair-use badge) | `caution` / `caution-ink` |
+| all `--radius-*`, `rounded-full` | `0` |
+| `font-semibold` | 500 |
 
-### Primary
-- **Ledger Teal** (#0f766e, teal-700 and `--color-brand`): buy buttons, "Lowest/Cheapest" badge, text links, focus outlines, hover border on destination cards, cookie-preferences pill.
-- **Deep Teal** (#115e59, teal-800): button hover, in-body link text and disclosure summaries.
+## Colour
 
-### Secondary
-- **Best-Row Tint** (#f0fdfa, teal-50): background of the best-value table row. Teal-200 (#99f6e4) appears as a border on highlighted callouts.
+OKLCH everywhere. The accent is a signal, not a fill: buy buttons, the "Lowest/Cheapest" badges, the focus ring, the chart pins, the best plan's edge. Sky blue (`accent-2`) marks a window (the reading window on the homepage chart), the cheapest dot in the price-spread chart and link hover underlines. Surfaces step by lightness only: `paper-2` lifts a card or well, `paper-3` sinks a band or an input.
 
-### Tertiary
-- **Caution Amber** (#fef3c7 on #92400e): only the "daily fair-use cap" badge on unlimited plans.
+Contrast: `ink` and `ink-2` on any paper are far above 7:1; `muted` (68% L) is the floor for readable text and for field edges (3:1 or better). `muted-2` is never used for text you must read.
 
-### Neutral
-- **Paper** (#fafaf9, stone-50): page background.
-- **Surface White** (#ffffff): header, tables, cards, input.
-- **Stone Wash** (#f5f5f4, stone-100): row dividers and subtle panels.
-- **Hairline** (#e7e5e4, stone-200): card, table and header borders. Input border is #d6d3d1 (stone-300).
-- **Ink** (#1c1917, stone-900): headings, primary values. Body steps down through #292524 (800), #44403c (700), #57534e (600, secondary text and nav), #78716c (500, captions, placeholders, meta).
+## Type
 
-### Named Rules
-**The One Voice Rule.** Teal is the only chromatic accent. Amber is reserved for a single caution badge. Do not introduce a second brand hue.
-
-**The Best-Row Rule.** The cheapest option is marked by teal tint plus a teal pill, never by color alone.
-
-## Typography
-
-**Display / Body / Label Font:** the Tailwind system sans-serif stack (no webfont is loaded; `font-sans` on body, antialiased).
-
-**Character:** neutral and utilitarian. Semibold headings, medium table headers and labels, regular body. Numbers use tabular figures in tables and prices.
-
-### Hierarchy
-- **Display** (600, 2.25rem, 3rem from 640px, balanced wrap): home H1 only.
-- **Headline** (600, 1.5rem to 1.875rem): page and section H1/H2.
-- **Title** (600, 1.125rem): site wordmark, card titles, lead paragraph size (lg).
-- **Body** (400, 0.875rem to 1.125rem): prose capped at max-w-2xl/3xl; tables at 0.875rem.
-- **Label** (500, 0.75rem): badges, captions, secondary line under a plan name.
-
-### Named Rules
-**The Tabular Rule.** Every price, per-GB figure and count uses `tabular-nums`.
+- **Instrument Sans** (SIL Open Font License) for display, body and labels. Display weight 500 (never bold), tight tracking, `text-wrap: balance` on heads.
+- **Geist Mono** (OFL) for measurements only: prices, per-GB figures, durations, dates, times with UTC, counts in readouts. Never for heads, labels or paragraphs.
+- Labels, captions and table heads: the body face a step smaller, sentence case, untracked. No eyebrows, no tracked capitals.
+- Weights in use: 400 and 500.
 
 ## Layout
 
-Single centered column: `max-w-5xl` page container with 16px side padding; reading text is capped at `max-w-3xl` (headings, long copy) or `max-w-2xl` (lead text). Vertical rhythm is section-based: about 56px between sections (`mt-14`), hero padding 56px mobile / 80px from 640px. Destination cards sit in a responsive grid of links. Tables set a min-width (20rem to 40rem) and scroll horizontally inside a bordered wrapper on small screens. Header is a single row: wordmark left, three-link nav right, wrapping on narrow widths. Responsive changes are few and use the `sm:` breakpoint (640px) almost exclusively.
-
-## Elevation & Depth
-
-Flat. Depth is conveyed by white surfaces on a stone-50 page with 1px hairline borders. The only shadows are a medium Tailwind shadow on the search-suggestion dropdown and a small shadow on the fixed cookie-preferences pill.
-
-### Shadow Vocabulary
-- **Dropdown** (`shadow-md`): search suggestions list.
-- **Floating pill** (`box-shadow: 0 2px 8px rgba(0,0,0,0.18)`): cookie preferences button, fixed bottom-left, z-index 40.
-
-### Named Rules
-**The Flat-By-Default Rule.** Cards and tables never carry a shadow; hover changes the border color to teal, not elevation.
-
-## Shapes
-
-Soft but not playful. Containers (tables, cards, search input) use 12px radius (`rounded-xl`); buttons use 8px (`rounded-lg`); badges and the cookie pill are fully round. Borders are always 1px. No clipping, no decorative geometry.
+- One container: `--container` 1200px with a 64px gutter, centred; gutters grow past that width.
+- Inner pages keep their own wrappers (`mx-auto max-w-5xl px-4`, `max-w-3xl` for prose). `site.css` aligns them with the nav: wide pages take the container, reading pages keep their measure flush with the wordmark.
+- Homepage: Settled hero (headline, line, search and disclosure beside the price-check console), then the board of popular destinations as a ruled table, the ranking rules as hairline rows, and the compare pairs on a sunk `paper-3` band.
 
 ## Components
 
-### Buttons
-- **Shape:** 8px radius, min height 44px, 12px horizontal padding.
-- **Primary (Buy):** teal-700 fill, white text, 14px medium, label "Buy on [Provider] arrow". Opens the provider in a new tab with a descriptive aria-label.
-- **Hover / Focus:** fill to teal-800; focus-visible is a 2px teal-700 outline with 2px offset (used on all links and controls).
-- **Secondary:** none; secondary actions are underlined teal text links (`font-medium`, underline offset 2px).
+- **Nav:** edge-aligned, the wordmark left and Destinations, Compare, Methodology right; 64px tall, a hairline under it.
+- **Footer:** the wordmark large over four index columns that hold the site's real sitemap (disclosure, destinations, compare pairs, provider reviews, about links).
+- **Buttons:** `.btn` is a square outlined secondary; `.btn--primary` is the square orange fill with `accent-ink` text, one per screen. Old `bg-teal-700` buy buttons render the same way through the remap. Minimum 44px tall.
+- **Search (`DestinationSearch`):** square field on `paper` with a `muted` edge; suggestions on `paper-2`.
+- **Price-check console (homepage):** a `paper-2` well with corner ticks; readouts (providers, destinations, last check in UTC) above a pass log that pins each provider's latest reading on a UTC day axis. Built only from `fetched_at` in `data/plans.json`.
+- **Tables:** horizontal rules only, tabular figures, the naming column one step heavier; on phones the homepage board restacks rows as blocks.
+- **Embed widgets:** a contained dark card with a 1px rule edge (reads as a card on light and dark host pages), the best result edged in orange, figures in system mono, the same behaviour, data and attribution as before.
+- **Cookie banner and revisit button:** themed through the vanilla-cookieconsent variables; square.
 
-### Chips / Badges
-- **Best:** full-round teal-700 pill, white 12px medium text ("Lowest", "Cheapest").
-- **Caution:** full-round amber-100 pill with amber-800 text ("daily fair-use cap").
+## Motion
 
-### Cards / Containers
-- **Corner Style:** 12px.
-- **Background:** white on the stone-50 page, 1px stone-200 border.
-- **Shadow Strategy:** none; hover swaps the border to teal-700.
-- **Internal Padding:** 16px for link cards; 20px horizontal and 8px vertical for table wrappers.
+Steady and exact: colour and border changes over 220ms on an ease-out curve. Nothing pulses, loops or reveals. Everything collapses under `prefers-reduced-motion`.
 
-### Inputs / Fields
-- **Style:** white fill, 1px stone-300 border, 12px radius, 16px/12px padding, 16px text, stone-500 placeholder. Max width 36rem.
-- **Focus:** 2px teal-700 outline, 2px offset.
+## Copy rules
 
-### Tables (signature)
-The core component. Bordered white wrapper, 14px text, medium-weight column headers in stone-600, rows separated by stone-100 dividers with 12px vertical padding, numeric columns tabular. Best row has teal-50 background. Extra rows are folded into a `details` disclosure with a teal-800 medium summary.
+- No em dashes in anything a visitor reads (pages, metadata, JSON-LD, OG, `llms.txt`, widgets). Use a comma, colon, full stop or parentheses. En dashes stay in numeric ranges. `scripts/ingest.mjs` turns an em dash in a provider's plan or network name into a comma.
+- No arrows glued to new link text, no middle-dot meta strings in new copy.
+- Never an invented number, quote or logo: every figure comes from `data/*.json`.
 
-### Navigation
-Header: white, bottom hairline border, wordmark in 18px semibold ink, nav links 14px stone-600 turning stone-900 on hover, each at least 44px tall. A skip-to-content link appears on focus.
+## Fonts and licences (hard rule)
 
-## Do's and Don'ts
+This repository is **public** and production is built from it by GitHub Actions (`.github/workflows/refresh.yml`). Therefore:
 
-### Do:
-- **Do** keep teal (#0f766e) as the only accent and use it for action, best value, links and focus.
-- **Do** put data in bordered white tables or cards on the stone-50 page.
-- **Do** use `tabular-nums` for every price and count.
-- **Do** keep tap targets at least 44px and keep the 2px teal focus outline.
-- **Do** show freshness (checked dates) near prices; it is part of the product's visual voice.
-
-### Don't:
-- **Don't** add shadows to cards or tables; flat with hairline borders is the system.
-- **Don't** add a webfont, imagery, gradients or illustration; none exist in the shipped design.
-- **Don't** use amber or any second hue for anything beyond the fair-use caution badge.
-- **Don't** rely on color alone to mark the best option; keep the text pill.
+- **No Fontshare / ITF fonts in this repo** (Switzer, General Sans, Satoshi and others under the ITF Free Font License). The FFL forbids making the font files available through a public repository. Rim's original display face is Switzer; GBScout uses Instrument Sans instead.
+- Web fonts come from `next/font/google` (downloaded at build time, served from gbscout.com, no runtime request to Google) and must be OFL or similarly open.
+- The OG image reads the official static TTFs in `app/_rim/og/` (Instrument Sans, from github.com/Instrument/instrument-sans, unchanged), with `OFL-Instrument-Sans.txt` beside them. Never convert or subset a Fontshare file for any purpose.
+- The embed widgets use the system sans and system mono stacks, so they load no font at all.
