@@ -20901,7 +20901,7 @@
           "validity_days": 3,
           "price": 4,
           "plan_name": "Chido: 1 GB - 3 days",
-          "network": "AT&T / Movistar / Telcel / Alt?n Redes"
+          "network": "AT&T / Movistar / Telcel / Altán Redes"
         },
         {
           "data_gb": null,
@@ -20909,7 +20909,7 @@
           "validity_days": 3,
           "price": 10.5,
           "plan_name": "Chido: Unlimited - 3 days",
-          "network": "AT&T / Movistar / Telcel / Alt?n Redes"
+          "network": "AT&T / Movistar / Telcel / Altán Redes"
         },
         {
           "data_gb": null,
@@ -20917,7 +20917,7 @@
           "validity_days": 5,
           "price": 17.5,
           "plan_name": "Chido: Unlimited - 5 days",
-          "network": "AT&T / Movistar / Telcel / Alt?n Redes"
+          "network": "AT&T / Movistar / Telcel / Altán Redes"
         },
         {
           "data_gb": null,
@@ -20925,7 +20925,7 @@
           "validity_days": 7,
           "price": 23.5,
           "plan_name": "Chido: Unlimited - 7 days",
-          "network": "AT&T / Movistar / Telcel / Alt?n Redes"
+          "network": "AT&T / Movistar / Telcel / Altán Redes"
         },
         {
           "data_gb": null,
@@ -20933,7 +20933,7 @@
           "validity_days": 15,
           "price": 43,
           "plan_name": "Chido: Unlimited - 15 days",
-          "network": "AT&T / Movistar / Telcel / Alt?n Redes"
+          "network": "AT&T / Movistar / Telcel / Altán Redes"
         },
         {
           "data_gb": null,
@@ -20941,7 +20941,7 @@
           "validity_days": 10,
           "price": 31.5,
           "plan_name": "Chido: Unlimited - 10 days",
-          "network": "AT&T / Movistar / Telcel / Alt?n Redes"
+          "network": "AT&T / Movistar / Telcel / Altán Redes"
         },
         {
           "data_gb": 3,
@@ -20949,7 +20949,7 @@
           "validity_days": 3,
           "price": 7.5,
           "plan_name": "Chido: 3 GB - 3 days",
-          "network": "AT&T / Movistar / Telcel / Alt?n Redes"
+          "network": "AT&T / Movistar / Telcel / Altán Redes"
         },
         {
           "data_gb": 5,
@@ -20957,7 +20957,7 @@
           "validity_days": 30,
           "price": 13,
           "plan_name": "Chido: 5 GB - 30 days",
-          "network": "AT&T / Movistar / Telcel / Alt?n Redes"
+          "network": "AT&T / Movistar / Telcel / Altán Redes"
         },
         {
           "data_gb": 10,
@@ -20965,7 +20965,7 @@
           "validity_days": 7,
           "price": 17,
           "plan_name": "Chido: 10 GB - 7 days",
-          "network": "AT&T / Movistar / Telcel / Alt?n Redes"
+          "network": "AT&T / Movistar / Telcel / Altán Redes"
         },
         {
           "data_gb": 3,
@@ -20973,7 +20973,7 @@
           "validity_days": 7,
           "price": 8.5,
           "plan_name": "Chido: 3 GB - 7 days",
-          "network": "AT&T / Movistar / Telcel / Alt?n Redes"
+          "network": "AT&T / Movistar / Telcel / Altán Redes"
         },
         {
           "data_gb": 5,
@@ -20981,7 +20981,7 @@
           "validity_days": 7,
           "price": 12,
           "plan_name": "Chido: 5 GB - 7 days",
-          "network": "AT&T / Movistar / Telcel / Alt?n Redes"
+          "network": "AT&T / Movistar / Telcel / Altán Redes"
         },
         {
           "data_gb": 10,
@@ -20989,7 +20989,7 @@
           "validity_days": 15,
           "price": 17.5,
           "plan_name": "Chido: 10 GB - 15 days",
-          "network": "AT&T / Movistar / Telcel / Alt?n Redes"
+          "network": "AT&T / Movistar / Telcel / Altán Redes"
         },
         {
           "data_gb": 20,
@@ -20997,7 +20997,7 @@
           "validity_days": 15,
           "price": 29.5,
           "plan_name": "Chido: 20 GB - 15 days",
-          "network": "AT&T / Movistar / Telcel / Alt?n Redes"
+          "network": "AT&T / Movistar / Telcel / Altán Redes"
         },
         {
           "data_gb": 5,
@@ -21005,7 +21005,7 @@
           "validity_days": 15,
           "price": 12.5,
           "plan_name": "Chido: 5 GB - 15 days",
-          "network": "AT&T / Movistar / Telcel / Alt?n Redes"
+          "network": "AT&T / Movistar / Telcel / Altán Redes"
         },
         {
           "data_gb": 10,
@@ -21013,7 +21013,7 @@
           "validity_days": 30,
           "price": 18.5,
           "plan_name": "Chido: 10 GB - 30 days",
-          "network": "AT&T / Movistar / Telcel / Alt?n Redes"
+          "network": "AT&T / Movistar / Telcel / Altán Redes"
         },
         {
           "data_gb": 20,
@@ -21021,7 +21021,7 @@
           "validity_days": 30,
           "price": 31,
           "plan_name": "Chido: 20 GB - 30 days",
-          "network": "AT&T / Movistar / Telcel / Alt?n Redes"
+          "network": "AT&T / Movistar / Telcel / Altán Redes"
         },
         {
           "data_gb": 50,
@@ -21029,7 +21029,7 @@
           "validity_days": 30,
           "price": 45,
           "plan_name": "Chido: 50 GB - 30 days",
-          "network": "AT&T / Movistar / Telcel / Alt?n Redes"
+          "network": "AT&T / Movistar / Telcel / Altán Redes"
         },
         {
           "data_gb": null,
@@ -21037,7 +21037,7 @@
           "validity_days": 30,
           "price": 62,
           "plan_name": "Chido: Unlimited - 30 days",
-          "network": "AT&T / Movistar / Telcel / Alt?n Redes"
+          "network": "AT&T / Movistar / Telcel / Altán Redes"
         }
       ]
     },
