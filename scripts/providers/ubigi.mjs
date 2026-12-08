@@ -1,34 +1,33 @@
 // Ubigi plan scraper (Node 24, global fetch only, no packages).
 //
-// Source: Ubigi's WooCommerce "eSIM data plans" page (server-rendered, no JS needed):
-//   https://cellulardata.ubigi.com/data-plans-and-coverage/ubigi-esim-data-plans/?wmc-currency=USD
-// (www.ubigi.com is only the marketing WordPress site; its /en/esim/<country> URLs do not exist.)
-// That ONE page contains the whole catalogue (~1100 plan rows, all destinations, ~5.8 MB) as
-//   <div class="plan row" datafld=".." data-label="JAPAN" data-countrylist="JPN"
-//        data-type="one-off|monthly|annual" data-allowance="10" data-validity="30" data-price="16.5" ..>
-// The destination filter on the page is client-side, so we fetch it once and filter by
-// country list / region label here.
+// Source: Ubigi's per-destination shop pages (server-rendered, no JS needed), e.g.
+//   https://cellulardata.ubigi.com/esim-japan/?wmc-currency=USD
+// Ubigi rebuilt its shop in late November 2026: the old single catalogue page
+// (/data-plans-and-coverage/ubigi-esim-data-plans/, ~1100 `<div class="plan row">` rows) now redirects to
+// /esim-all-destinations/, a plain list of links. Each destination page carries its plans as
+//   <button class="ubg-plan__btn" data-sku="WW_901O_STACK_ONEOFF_JPN_10GB_7D" data-plan-type="one-off"
+//           data-title="Japan" data-summary="10 GB - 7 days" data-price="US$14" data-networks="<signature>" ..>
+// and the operators in a `<div class="networks-popup" data-ubg-signature="<signature>">` block.
+// A region page can list several products (the Europe page also sells "Europe Extended", "Scandinavia
+// & Baltic", ...), so countries are selected by the ISO3 code in the SKU and regions by data-title.
 //
-// Currency: `?wmc-currency=USD` (WooCommerce Multi Currency plugin) returns the real USD price list
-// (Ubigi keeps separate fixed prices per currency, no live FX; USD and EUR happen to be numerically
-// equal today). The default currency without the param/cookie is NOT guaranteed, so we always pass it
-// and assert the displayed symbol is "US$".
+// Currency: `?wmc-currency=USD` (WooCommerce Multi Currency plugin) returns the USD price list; we assert the
+// "US$" prefix on every price and fail loudly otherwise.
 //
 // Only prepaid one-off plans are returned. Recurring "monthly" and "annual" subscriptions are skipped.
-// "Unlimited" plans are fair-use plans (e.g. FUP30 = 30 GB full speed, then 2 Mbps; verified on the
-// Japan 15-day plan page only).
-// Network operators are on the plan detail page only; we read them for single-country destinations
-// (one extra request) and leave network = null for multi-country regions or if parsing fails.
+// "Unlimited" plans are fair-use plans (e.g. FUP30 = 30 GB full speed, then 2 Mbps).
 
 import { pathToFileURL } from 'node:url';
 
 const BASE = 'https://cellulardata.ubigi.com';
-const LIST_PATH = '/data-plans-and-coverage/ubigi-esim-data-plans/';
+// Our slug -> Ubigi page slug where they differ (default: the same slug).
+const PAGE = { 'hong-kong': 'hong-kong-sar-china', uae: 'united-arab-emirates', global: 'world' };
 const UA =
   'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0.0.0 Safari/537.36';
 const MIN_INTERVAL_MS = 1500;
 
-// generic slug -> how to select rows.  { countries: exact data-countrylist } or { label: data-label }
+// generic slug -> how to select plans: { iso } = the ISO3 code in the SKU, { title } = data-title (regions).
+// (`countries` is kept as documentation of what the old catalogue grouped under the product.)
 const SLUGS = {
   japan: { countries: 'JPN', iso: 'jpn' },
   'united-states': { countries: 'USA,PRI,VIR', iso: 'usa' }, // Ubigi's "USA" product also covers PR + USVI
@@ -107,11 +106,11 @@ const SLUGS = {
   "poland": { countries: 'POL', iso: 'pol' },
   "qatar": { countries: 'QAT', iso: 'qat' },
   "netherlands": { countries: 'NLD', iso: 'nld' },
-  // regions: Ubigi sells "EUROPE" (38 countries incl. UK), "EUROPE EXTENDED" (55), "ASIA" (26),
-  // "WORLD" and "BEST ..." variants. We map to the plain-named ones.
-  europe: { label: 'EUROPE' },
-  asia: { label: 'ASIA' },
-  global: { label: 'WORLD' },
+  // regions: Ubigi sells "Europe" (38 countries incl. UK), "Europe Extended" (55), "Asia" (26),
+  // "World" and "Best ..." variants. We map to the plain-named ones.
+  europe: { title: 'Europe' },
+  asia: { title: 'Asia' },
+  global: { title: 'World' },
 };
 
 let lastRequest = 0;
@@ -135,131 +134,138 @@ async function politeFetch(url) {
   throw lastErr ?? new Error(`fetch failed: ${url}`);
 }
 
-// The catalogue page is ~5.8 MB: cache it for the lifetime of the process (5 min) so that looping over
-// many slugs costs a single download.
-let pageCache = null;
-async function getCatalogue() {
-  if (pageCache && Date.now() - pageCache.at < 300_000) return pageCache.html;
-  const url = `${BASE}${LIST_PATH}?wmc-currency=USD`;
-  const res = await politeFetch(url);
-  if (!res.ok) throw new Error(`Ubigi catalogue HTTP ${res.status} for ${url}`);
-  const html = await res.text();
-  if (!html.includes('<div class="plan row"')) {
-    throw new Error('Ubigi catalogue page has no plan rows (markup changed or bot challenge page served)');
-  }
-  pageCache = { at: Date.now(), html };
-  return html;
-}
-
+const decode = (s) =>
+  s.replace(/&amp;/g, '&').replace(/&nbsp;/g, ' ').replace(/&#0?39;/g, "'").replace(/&quot;/g, '"');
 const attr = (tag, name) => {
   const m = tag.match(new RegExp(`\\s${name}="([^"]*)"`));
-  return m ? m[1] : null;
+  return m ? decode(m[1]) : null;
 };
-const decode = (s) => s.replace(/&amp;/g, '&').replace(/&nbsp;/g, ' ');
 
-function parseRows(html) {
-  const rows = [];
-  const chunks = html.split('<div class="plan row"').slice(1);
-  for (const chunk of chunks) {
-    const tag = chunk.slice(0, chunk.indexOf('>'));
-    const body = chunk.slice(chunk.indexOf('>'));
-    const href = body.match(/<a href="([^"]+)"/)?.[1] ?? null;
-    const allowance = body.match(/class="allowance">\s*<div>([^<]*)<\/div>/)?.[1]?.trim() ?? null;
-    const tip = body.match(/class="tip">([^<]*)(?:<sup>([^<]*)<\/sup>)?/);
-    rows.push({
-      code: attr(tag, 'datafld'),
-      label: decode(attr(tag, 'data-label') ?? ''),
-      countries: attr(tag, 'data-countrylist') ?? '',
-      type: attr(tag, 'data-type'),
-      validity: Number(attr(tag, 'data-validity')),
-      dataAttrPrice: Number(attr(tag, 'data-price')),
-      allowance,
-      href,
-      tip: tip ? (tip[1] + (tip[2] ?? '')).trim() : null,
-    });
-  }
-  return rows;
+function pageUrl(slug) {
+  return `${BASE}/esim-${PAGE[slug] ?? slug}/?wmc-currency=USD`;
 }
 
-function parseAllowance(text) {
-  if (!text) return null;
-  if (/unlimited/i.test(text)) return { unlimited: true, gb: null };
-  const m = text.match(/^([\d.]+)\s*(MB|GB|TB)$/i);
+async function getPage(slug) {
+  const url = pageUrl(slug);
+  const res = await politeFetch(url);
+  if (!res.ok) throw new Error(`Ubigi page HTTP ${res.status} for ${url}`);
+  // Unknown destinations redirect to the all-destinations list instead of returning 404.
+  if (!new URL(res.url).pathname.startsWith(`/esim-${PAGE[slug] ?? slug}/`)) {
+    throw new Error(`Ubigi has no destination page for "${slug}" (redirected to ${res.url})`);
+  }
+  const html = await res.text();
+  if (!html.includes('class="ubg-plan__btn"')) {
+    throw new Error('Ubigi destination page has no plan buttons (markup changed or bot challenge page served)');
+  }
+  return { url, html };
+}
+
+function parseButtons(html) {
+  return [...html.matchAll(/<button\b[^>]*\bdata-sku="[^"]*"[^>]*>/g)].map((m) => {
+    const tag = m[0];
+    return {
+      sku: attr(tag, 'data-sku'),
+      type: attr(tag, 'data-plan-type'),
+      title: attr(tag, 'data-title') ?? '',
+      summary: attr(tag, 'data-summary') ?? '',
+      price: attr(tag, 'data-price') ?? '',
+      networks: attr(tag, 'data-networks'),
+    };
+  });
+}
+
+// "10 GB - 7 days", "500 MB - 2 days", "Unlimited - 15 days"
+function parseSummary(text) {
+  const m = text.match(/^\s*(Unlimited|([\d.]+)\s*(MB|GB|TB))\s*-\s*(\d+)\s*days?\s*$/i);
   if (!m) return null;
-  const n = Number(m[1]);
-  const unit = m[2].toUpperCase();
+  const days = Number(m[4]);
+  if (/^unlimited$/i.test(m[1])) return { unlimited: true, gb: null, days };
+  const n = Number(m[2]);
+  const unit = m[3].toUpperCase();
   const gb = unit === 'MB' ? n / 1000 : unit === 'TB' ? n * 1000 : n;
-  return { unlimited: false, gb: Math.round(gb * 1000) / 1000 };
+  return { unlimited: false, gb: Math.round(gb * 1000) / 1000, days };
 }
 
-async function readNetworks(href) {
-  try {
-    const res = await politeFetch(href.includes('?') ? href : `${href}?wmc-currency=USD`);
-    if (!res.ok) return null;
-    const html = await res.text();
-    const names = [
-      ...html.matchAll(/<span>Network<em>\(s\)<\/em>:<\/span>\s*<div class="ff-open_sanslight">([^<]+)<\/div>/g),
-    ].map((m) => decode(m[1]).trim());
-    const uniq = [...new Set(names.filter(Boolean))];
-    return uniq.length ? uniq.join(' / ') : null;
-  } catch {
-    return null;
-  }
+// Validity encoded in the SKU (`_7D`, `_6M`, `_12M`, optionally followed by `_FUP..`); months count as 30 days,
+// which is how Ubigi itself labels them ("12M" = "360 days").
+function skuDays(sku) {
+  const m = sku.match(/_(\d+)([DM])(?:_FUP\d+)?$/);
+  if (!m) return null;
+  return m[2] === 'M' ? Number(m[1]) * 30 : Number(m[1]);
+}
+
+function readNetworks(html, signature) {
+  if (!signature) return null;
+  const start = html.indexOf(`class="networks-popup" data-ubg-signature="${signature}"`);
+  if (start < 0) return null;
+  const next = html.indexOf('class="networks-popup"', start + 30);
+  const block = html.slice(start, next > 0 ? next : start + 60_000);
+  const names = [...block.matchAll(/<div class="operator[^"]*">\s*([^<]+?)\s*<\/div>/g)].map((m) => decode(m[1]).trim());
+  const uniq = [...new Set(names.filter(Boolean))];
+  return uniq.length ? uniq.join(' / ') : null;
 }
 
 export async function fetchPlans(slug) {
   const def = SLUGS[slug];
   if (!def) throw new Error(`Ubigi: no destination for slug "${slug}". Supported: ${Object.keys(SLUGS).join(', ')}`);
 
-  const html = await getCatalogue();
-  const all = parseRows(html);
-  const sel = all.filter(
-    (r) => r.type === 'one-off' && (def.countries ? r.countries === def.countries : r.label === def.label),
-  );
-  if (!sel.length) throw new Error(`Ubigi: destination "${slug}" has no one-off plans on the catalogue page`);
+  const { url, html } = await getPage(slug);
+  const iso = def.iso?.toUpperCase();
+  const oneOff = parseButtons(html).filter((b) => b.type === 'one-off');
+  // Pick the product this page is about. Regions: by data-title. Countries: the SKU codes are not consistent
+  // (`_ONEOFF_JPN_`, `_ONEOFF_USA_`, but `_ONEOFF_CHINA_`, `_ONEOFF_GERMANY_`), so take the single product on the
+  // page, or, when a page lists several, the one whose SKU carries the ISO3 code or whose title is the country.
+  const titles = [...new Set(oneOff.map((b) => b.title))];
+  let title = null;
+  if (def.title) title = titles.find((t) => t.toLowerCase() === def.title.toLowerCase()) ?? null;
+  else if (titles.length === 1) title = titles[0];
+  else {
+    const name = slug.replace(/-/g, ' ').toLowerCase();
+    title =
+      oneOff.find((b) => iso && b.sku.includes(`_ONEOFF_${iso}_`))?.title ??
+      titles.find((t) => t.toLowerCase() === name) ??
+      null;
+  }
+  const sel = title ? oneOff.filter((b) => b.title === title) : [];
+  if (!sel.length) {
+    throw new Error(`Ubigi: destination "${slug}" has no one-off plans on ${url} (products on page: ${titles.join(', ') || 'none'})`);
+  }
 
   const seen = new Set();
   const plans = [];
-  for (const r of sel) {
-    if (seen.has(r.code)) continue;
-    seen.add(r.code);
-    if (!r.tip?.startsWith('US$')) {
-      throw new Error(`Ubigi: expected USD ("US$") but plan ${r.code} shows "${r.tip}"`);
+  for (const b of sel) {
+    if (seen.has(b.sku)) continue;
+    seen.add(b.sku);
+    if (!b.price.startsWith('US$')) throw new Error(`Ubigi: expected USD ("US$") but plan ${b.sku} shows "${b.price}"`);
+    const price = Number(b.price.replace(/[^0-9.]/g, ''));
+    const a = parseSummary(b.summary);
+    if (!(price > 0) || !a || !(a.days > 0)) throw new Error(`Ubigi: unparseable plan ${b.sku} ("${b.summary}", "${b.price}")`);
+    // The page's own label and the SKU must agree on the validity; if they do not, the plan is left out
+    // rather than guessed (seen once: "100 GB - 12 days" on a 12-month SKU).
+    const fromSku = skuDays(b.sku);
+    if (fromSku && fromSku !== a.days) {
+      console.warn(`Ubigi: skipped ${b.sku}: label says ${a.days} days, SKU says ${fromSku}`);
+      continue;
     }
-    const shown = Number(r.tip.replace(/[^0-9.]/g, ''));
-    if (!(r.dataAttrPrice > 0) || Math.abs(shown - r.dataAttrPrice) > 0.011) {
-      throw new Error(`Ubigi: price mismatch for ${r.code}: data-price=${r.dataAttrPrice} vs shown "${r.tip}"`);
-    }
-    const a = parseAllowance(r.allowance);
-    if (!a || !(r.validity > 0)) throw new Error(`Ubigi: unparseable plan row ${r.code} (allowance "${r.allowance}")`);
-    const fup = r.code.match(/_FUP(\d+)$/)?.[1];
+    const fup = b.sku.match(/_FUP(\d+)$/)?.[1];
     plans.push({
       data_gb: a.gb,
       unlimited: a.unlimited,
-      validity_days: r.validity,
-      price: r.dataAttrPrice,
+      validity_days: a.days,
+      price,
       plan_name: a.unlimited ? (fup ? `Unlimited (fair use ${fup}GB)` : 'Unlimited') : null,
-      network: null,
-      _href: r.href,
+      // network: only for country destinations (regions span dozens of operators -> null)
+      network: iso ? readNetworks(html, b.networks) : null,
     });
   }
-
-  // network: only for country destinations (regions span dozens of operators -> null)
-  const network = def.countries && plans[0]._href ? await readNetworks(plans[0]._href) : null;
+  if (!plans.length) throw new Error(`Ubigi: no usable plans for "${slug}" on ${url}`);
 
   plans.sort((x, y) => (x.unlimited - y.unlimited) || ((x.data_gb ?? 0) - (y.data_gb ?? 0)) || x.validity_days - y.validity_days);
-  for (const p of plans) {
-    p.network = network;
-    delete p._href;
-  }
 
-  const sourceUrl = def.iso
-    ? `${BASE}${LIST_PATH}?destination=${def.iso}&wmc-currency=USD`
-    : `${BASE}${LIST_PATH}?wmc-currency=USD`;
   return {
     provider: 'ubigi',
     slug,
-    source_url: sourceUrl,
+    source_url: url,
     fetched_at: new Date().toISOString(),
     currency: 'USD',
     plans,

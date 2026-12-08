@@ -29,11 +29,21 @@ const MIN_INTERVAL_MS = 1500;
 // Alleen een echte browser passeert de managed challenge. We gebruiken de systeem-Chrome via
 // playwright-core (channel:'chrome', geen browser-download) HEADFUL (headless wordt wél geblokt).
 // De currency-cookie dwingt USD af. Browser wordt lazy gestart en via teardown() gesloten.
+// In CI (GitHub Actions, geen scherm) moet de ingest onder `xvfb-run` draaien, anders faalt de headful
+// start met "Missing X server" en valt Saily stil weg (zo bleef Saily op 30 november staan).
+// Mislukt de start, dan onthouden we die fout zodat niet elke bestemming opnieuw een browser probeert.
 let _browser = null;
 let _page = null;
+let _launchError = null;
 async function getPage() {
   if (_page) return _page;
-  _browser = await chromium.launch({ channel: 'chrome', headless: false });
+  if (_launchError) throw _launchError;
+  try {
+    _browser = await chromium.launch({ channel: 'chrome', headless: false });
+  } catch (e) {
+    _launchError = new Error(`Saily: could not start headful Chrome (${String(e.message ?? e).split('\n')[0]}); in CI run the ingest under xvfb-run`);
+    throw _launchError;
+  }
   const ctx = await _browser.newContext({ locale: 'en-US' });
   await ctx.addCookies([{ name: 'currency', value: 'USD', domain: '.saily.com', path: '/' }]);
   _page = await ctx.newPage();

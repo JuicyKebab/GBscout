@@ -38,6 +38,10 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 // leesbare, vergelijkbare tabel houden we alleen de gangbare duren over, voor alle providers gelijk.
 const UNLIMITED_DAYS = new Set([1, 3, 5, 7, 10, 14, 15, 20, 30, 60, 90]);
 
+// Geen em-dashes in tekst die op de site komt (huisstijl): een provider die er een in een plannaam of
+// netwerknaam zet, krijgt een komma.
+const noDash = (v) => (typeof v === "string" ? v.replace(/\s*—\s*/g, ", ").trim() : v);
+
 function cleanPlans(plans) {
   const out = [];
   for (const p of plans || []) {
@@ -54,8 +58,8 @@ function cleanPlans(plans) {
       unlimited,
       validity_days: validity,
       price,
-      plan_name: p.plan_name || null,
-      network: p.network || null,
+      plan_name: noDash(p.plan_name) || null,
+      network: noDash(p.network) || null,
     });
   }
   return out;
@@ -87,6 +91,7 @@ async function main() {
   const byKey = new Map((existing.items || []).map((i) => [`${i.provider}|${i.slug}`, i]));
   let ok = 0;
   let failed = 0;
+  let removed = 0;
 
   for (const provider of providers) {
     const mod = await import(pathToFileURL(path.join(PROVIDER_DIR, `${provider}.mjs`)).href);
@@ -94,7 +99,16 @@ async function main() {
       try {
         const res = await mod.fetchPlans(slug);
         const plans = cleanPlans(res.plans);
-        if (!plans.length) throw new Error("no valid plans parsed");
+        if (!plans.length) {
+          // De provider antwoordde wel, maar verkoopt hier geen vergelijkbaar data-plan meer (bv. Airalo
+          // Maldives: alleen nog een bundel met bellen/sms). Het oude item dan meteen weghalen in plaats van
+          // een verouderde prijs tot de prune-termijn als actueel te blijven tonen.
+          const had = byKey.delete(`${provider}|${slug}`);
+          removed += had ? 1 : 0;
+          console.log(`none   ${provider} ${slug}: no comparable data plans (${(res.plans || []).length} offered)${had ? ", old item removed" : ""}`);
+          await sleep(DELAY_MS);
+          continue;
+        }
         byKey.set(`${provider}|${slug}`, {
           provider,
           slug,
@@ -123,7 +137,7 @@ async function main() {
 
   await fs.mkdir(path.dirname(OUT), { recursive: true });
   await fs.writeFile(OUT, JSON.stringify({ generated_at: new Date().toISOString(), items }, null, 2) + "\n");
-  console.log(`\nDone: ${ok} ok, ${failed} failed, ${dropped} pruned (older than ${pruneDays} days). ${items.length} items written.`);
+  console.log(`\nDone: ${ok} ok, ${failed} failed, ${removed} removed (no comparable plans), ${dropped} pruned (older than ${pruneDays} days). ${items.length} items written.`);
   if (ok === 0 && failed > 0) process.exitCode = 1;
 }
 

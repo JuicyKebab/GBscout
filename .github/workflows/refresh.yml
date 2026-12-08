@@ -25,8 +25,10 @@ jobs:
 
       - run: npm ci
 
+      # Saily kan alleen met een echte, headful Chrome (Cloudflare blokkeert headless en curl). De runner
+      # heeft Google Chrome maar geen scherm: xvfb-run geeft een virtueel scherm.
       - name: Fetch current prices
-        run: node scripts/ingest.mjs
+        run: xvfb-run -a node scripts/ingest.mjs
 
       # Stopt de workflow als de data er dun of verouderd uitziet: dan blijft de vorige versie live.
       - name: Check the data before deploying
