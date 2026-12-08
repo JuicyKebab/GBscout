@@ -1,11 +1,11 @@
 {
-  "generated_at": "2026-12-07T17:08:49.859Z",
+  "generated_at": "2026-12-08T13:27:17.439Z",
   "items": [
     {
       "provider": "airalo",
       "slug": "albania",
       "source_url": "https://www.airalo.com/api/v4/countries/albania",
-      "fetched_at": "2026-12-07T16:57:41.583Z",
+      "fetched_at": "2026-12-08T13:12:57.911Z",
       "currency": "USD",
       "plans": [
         {
@@ -150,7 +150,7 @@
       "provider": "holafly",
       "slug": "albania",
       "source_url": "https://esim.holafly.com/esim-albania/",
-      "fetched_at": "2026-12-07T16:59:49.972Z",
+      "fetched_at": "2026-12-08T13:15:02.736Z",
       "currency": "USD",
       "plans": [
         {
@@ -231,7 +231,7 @@
       "provider": "saily",
       "slug": "albania",
       "source_url": "https://saily.com/esim-albania/",
-      "fetched_at": "2026-11-30T09:36:39.856Z",
+      "fetched_at": "2026-12-08T13:17:25.274Z",
       "currency": "USD",
       "plans": [
         {
@@ -351,8 +351,8 @@
     {
       "provider": "ubigi",
       "slug": "albania",
-      "source_url": "https://cellulardata.ubigi.com/data-plans-and-coverage/ubigi-esim-data-plans/?destination=alb&wmc-currency=USD",
-      "fetched_at": "2026-11-29T14:20:20.998Z",
+      "source_url": "https://cellulardata.ubigi.com/esim-albania/?wmc-currency=USD",
+      "fetched_at": "2026-12-08T13:26:30.096Z",
       "currency": "USD",
       "plans": [
         {
@@ -417,7 +417,7 @@
       "provider": "yesim",
       "slug": "albania",
       "source_url": "https://yesim.app/country/albania/",
-      "fetched_at": "2026-12-07T17:07:32.558Z",
+      "fetched_at": "2026-12-08T13:23:52.763Z",
       "currency": "USD",
       "plans": [
         {
@@ -538,7 +538,7 @@
       "provider": "airalo",
       "slug": "argentina",
       "source_url": "https://www.airalo.com/api/v4/countries/argentina",
-      "fetched_at": "2026-12-07T16:58:18.984Z",
+      "fetched_at": "2026-12-08T13:13:33.298Z",
       "currency": "USD",
       "plans": [
         {
@@ -667,7 +667,7 @@
       "provider": "holafly",
       "slug": "argentina",
       "source_url": "https://esim.holafly.com/esim-argentina/",
-      "fetched_at": "2026-12-07T17:00:21.392Z",
+      "fetched_at": "2026-12-08T13:15:33.570Z",
       "currency": "USD",
       "plans": [
         {
@@ -764,7 +764,7 @@
       "provider": "saily",
       "slug": "argentina",
       "source_url": "https://saily.com/esim-argentina/",
-      "fetched_at": "2026-11-30T09:37:20.493Z",
+      "fetched_at": "2026-12-08T13:18:05.697Z",
       "currency": "USD",
       "plans": [
         {
@@ -884,8 +884,8 @@
     {
       "provider": "ubigi",
       "slug": "argentina",
-      "source_url": "https://cellulardata.ubigi.com/data-plans-and-coverage/ubigi-esim-data-plans/?destination=arg&wmc-currency=USD",
-      "fetched_at": "2026-11-29T14:21:10.327Z",
+      "source_url": "https://cellulardata.ubigi.com/esim-argentina/?wmc-currency=USD",
+      "fetched_at": "2026-12-08T13:27:04.549Z",
       "currency": "USD",
       "plans": [
         {
@@ -950,7 +950,7 @@
       "provider": "yesim",
       "slug": "argentina",
       "source_url": "https://yesim.app/country/argentina/",
-      "fetched_at": "2026-12-07T17:08:28.829Z",
+      "fetched_at": "2026-12-08T13:24:39.414Z",
       "currency": "USD",
       "plans": [
         {
@@ -1071,7 +1071,7 @@
       "provider": "airalo",
       "slug": "asia",
       "source_url": "https://www.airalo.com/api/v4/regions/asia",
-      "fetched_at": "2026-12-07T16:56:39.389Z",
+      "fetched_at": "2026-12-08T13:12:00.066Z",
       "currency": "USD",
       "plans": [
         {
@@ -1200,7 +1200,7 @@
       "provider": "holafly",
       "slug": "asia",
       "source_url": "https://esim.holafly.com/esim-asia/",
-      "fetched_at": "2026-12-07T16:58:59.498Z",
+      "fetched_at": "2026-12-08T13:14:13.389Z",
       "currency": "USD",
       "plans": [
         {
@@ -1296,8 +1296,8 @@
     {
       "provider": "ubigi",
       "slug": "asia",
-      "source_url": "https://cellulardata.ubigi.com/data-plans-and-coverage/ubigi-esim-data-plans/?wmc-currency=USD",
-      "fetched_at": "2026-11-29T14:18:59.237Z",
+      "source_url": "https://cellulardata.ubigi.com/esim-asia/?wmc-currency=USD",
+      "fetched_at": "2026-12-08T13:25:36.321Z",
       "currency": "USD",
       "plans": [
         {
@@ -1338,7 +1338,7 @@
       "provider": "yesim",
       "slug": "asia",
       "source_url": "https://yesim.app/regions/asia-esim/",
-      "fetched_at": "2026-12-07T17:06:01.058Z",
+      "fetched_at": "2026-12-08T13:22:35.687Z",
       "currency": "USD",
       "plans": [
         {
@@ -1459,7 +1459,7 @@
       "provider": "airalo",
       "slug": "australia",
       "source_url": "https://www.airalo.com/api/v4/countries/australia",
-      "fetched_at": "2026-12-07T16:56:31.508Z",
+      "fetched_at": "2026-12-08T13:11:52.941Z",
       "currency": "USD",
       "plans": [
         {
@@ -1612,7 +1612,7 @@
       "provider": "holafly",
       "slug": "australia",
       "source_url": "https://esim.holafly.com/esim-australia/",
-      "fetched_at": "2026-12-07T16:58:53.446Z",
+      "fetched_at": "2026-12-08T13:14:07.278Z",
       "currency": "USD",
       "plans": [
         {
@@ -1709,7 +1709,7 @@
       "provider": "saily",
       "slug": "australia",
       "source_url": "https://saily.com/esim-australia/",
-      "fetched_at": "2026-11-30T09:35:27.032Z",
+      "fetched_at": "2026-12-08T13:16:13.000Z",
       "currency": "USD",
       "plans": [
         {
@@ -1829,8 +1829,8 @@
     {
       "provider": "ubigi",
       "slug": "australia",
-      "source_url": "https://cellulardata.ubigi.com/data-plans-and-coverage/ubigi-esim-data-plans/?destination=aus&wmc-currency=USD",
-      "fetched_at": "2026-11-29T14:18:51.101Z",
+      "source_url": "https://cellulardata.ubigi.com/esim-australia/?wmc-currency=USD",
+      "fetched_at": "2026-12-08T13:25:29.835Z",
       "currency": "USD",
       "plans": [
         {
@@ -1911,7 +1911,7 @@
       "provider": "yesim",
       "slug": "australia",
       "source_url": "https://yesim.app/country/australia/",
-      "fetched_at": "2026-12-07T17:05:50.147Z",
+      "fetched_at": "2026-12-08T13:22:26.116Z",
       "currency": "USD",
       "plans": [
         {
@@ -2040,7 +2040,7 @@
       "provider": "airalo",
       "slug": "austria",
       "source_url": "https://www.airalo.com/api/v4/countries/austria",
-      "fetched_at": "2026-12-07T16:57:58.259Z",
+      "fetched_at": "2026-12-08T13:13:13.812Z",
       "currency": "USD",
       "plans": [
         {
@@ -2145,7 +2145,7 @@
       "provider": "holafly",
       "slug": "austria",
       "source_url": "https://esim.holafly.com/esim-austria/",
-      "fetched_at": "2026-12-07T17:00:04.295Z",
+      "fetched_at": "2026-12-08T13:15:16.840Z",
       "currency": "USD",
       "plans": [
         {
@@ -2242,7 +2242,7 @@
       "provider": "saily",
       "slug": "austria",
       "source_url": "https://saily.com/esim-austria/",
-      "fetched_at": "2026-11-30T09:36:58.039Z",
+      "fetched_at": "2026-12-08T13:17:43.158Z",
       "currency": "USD",
       "plans": [
         {
@@ -2362,8 +2362,8 @@
     {
       "provider": "ubigi",
       "slug": "austria",
-      "source_url": "https://cellulardata.ubigi.com/data-plans-and-coverage/ubigi-esim-data-plans/?destination=aut&wmc-currency=USD",
-      "fetched_at": "2026-11-29T14:20:43.496Z",
+      "source_url": "https://cellulardata.ubigi.com/esim-austria/?wmc-currency=USD",
+      "fetched_at": "2026-12-08T13:26:45.623Z",
       "currency": "USD",
       "plans": [
         {
@@ -2428,7 +2428,7 @@
       "provider": "yesim",
       "slug": "austria",
       "source_url": "https://yesim.app/country/austria/",
-      "fetched_at": "2026-12-07T17:07:57.957Z",
+      "fetched_at": "2026-12-08T13:24:12.900Z",
       "currency": "USD",
       "plans": [
         {
@@ -2549,7 +2549,7 @@
       "provider": "airalo",
       "slug": "bahamas",
       "source_url": "https://www.airalo.com/api/v4/countries/bahamas",
-      "fetched_at": "2026-12-07T16:58:02.221Z",
+      "fetched_at": "2026-12-08T13:13:17.363Z",
       "currency": "USD",
       "plans": [
         {
@@ -2606,7 +2606,7 @@
       "provider": "holafly",
       "slug": "bahamas",
       "source_url": "https://esim.holafly.com/esim-bahamas/",
-      "fetched_at": "2026-12-07T17:00:07.330Z",
+      "fetched_at": "2026-12-08T13:15:19.880Z",
       "currency": "USD",
       "plans": [
         {
@@ -2687,7 +2687,7 @@
       "provider": "saily",
       "slug": "bahamas",
       "source_url": "https://saily.com/esim-bahamas/",
-      "fetched_at": "2026-11-30T09:37:02.001Z",
+      "fetched_at": "2026-12-08T13:17:47.270Z",
       "currency": "USD",
       "plans": [
         {
@@ -2719,8 +2719,8 @@
     {
       "provider": "ubigi",
       "slug": "bahamas",
-      "source_url": "https://cellulardata.ubigi.com/data-plans-and-coverage/ubigi-esim-data-plans/?destination=bhs&wmc-currency=USD",
-      "fetched_at": "2026-11-29T14:20:49.130Z",
+      "source_url": "https://cellulardata.ubigi.com/esim-bahamas/?wmc-currency=USD",
+      "fetched_at": "2026-12-08T13:26:48.889Z",
       "currency": "USD",
       "plans": [
         {
@@ -2761,7 +2761,7 @@
       "provider": "yesim",
       "slug": "bahamas",
       "source_url": "https://yesim.app/country/bahamas/",
-      "fetched_at": "2026-12-07T17:08:03.221Z",
+      "fetched_at": "2026-12-08T13:24:17.562Z",
       "currency": "USD",
       "plans": [
         {
@@ -2826,7 +2826,7 @@
       "provider": "airalo",
       "slug": "bolivia",
       "source_url": "https://www.airalo.com/api/v4/countries/bolivia",
-      "fetched_at": "2026-12-07T16:58:24.675Z",
+      "fetched_at": "2026-12-08T13:13:38.855Z",
       "currency": "USD",
       "plans": [
         {
@@ -2971,7 +2971,7 @@
       "provider": "holafly",
       "slug": "bolivia",
       "source_url": "https://esim.holafly.com/esim-bolivia/",
-      "fetched_at": "2026-12-07T17:00:25.936Z",
+      "fetched_at": "2026-12-08T13:15:38.123Z",
       "currency": "USD",
       "plans": [
         {
@@ -3068,7 +3068,7 @@
       "provider": "saily",
       "slug": "bolivia",
       "source_url": "https://saily.com/esim-bolivia/",
-      "fetched_at": "2026-11-30T09:37:26.729Z",
+      "fetched_at": "2026-12-08T13:18:11.669Z",
       "currency": "USD",
       "plans": [
         {
@@ -3108,8 +3108,8 @@
     {
       "provider": "ubigi",
       "slug": "bolivia",
-      "source_url": "https://cellulardata.ubigi.com/data-plans-and-coverage/ubigi-esim-data-plans/?destination=bol&wmc-currency=USD",
-      "fetched_at": "2026-11-29T14:21:18.682Z",
+      "source_url": "https://cellulardata.ubigi.com/esim-bolivia/?wmc-currency=USD",
+      "fetched_at": "2026-12-08T13:27:09.401Z",
       "currency": "USD",
       "plans": [
         {
@@ -3166,7 +3166,7 @@
       "provider": "yesim",
       "slug": "bolivia",
       "source_url": "https://yesim.app/country/bolivia/",
-      "fetched_at": "2026-12-07T17:08:36.516Z",
+      "fetched_at": "2026-12-08T13:24:46.080Z",
       "currency": "USD",
       "plans": [
         {
@@ -3215,7 +3215,7 @@
       "provider": "airalo",
       "slug": "brazil",
       "source_url": "https://www.airalo.com/api/v4/countries/brazil",
-      "fetched_at": "2026-12-07T16:57:05.047Z",
+      "fetched_at": "2026-12-08T13:12:24.117Z",
       "currency": "USD",
       "plans": [
         {
@@ -3360,7 +3360,7 @@
       "provider": "holafly",
       "slug": "brazil",
       "source_url": "https://esim.holafly.com/esim-brazil/",
-      "fetched_at": "2026-12-07T16:59:19.588Z",
+      "fetched_at": "2026-12-08T13:14:33.186Z",
       "currency": "USD",
       "plans": [
         {
@@ -3457,7 +3457,7 @@
       "provider": "saily",
       "slug": "brazil",
       "source_url": "https://saily.com/esim-brazil/",
-      "fetched_at": "2026-11-30T09:36:00.946Z",
+      "fetched_at": "2026-12-08T13:16:46.594Z",
       "currency": "USD",
       "plans": [
         {
@@ -3577,8 +3577,8 @@
     {
       "provider": "ubigi",
       "slug": "brazil",
-      "source_url": "https://cellulardata.ubigi.com/data-plans-and-coverage/ubigi-esim-data-plans/?destination=bra&wmc-currency=USD",
-      "fetched_at": "2026-11-29T14:19:32.417Z",
+      "source_url": "https://cellulardata.ubigi.com/esim-brazil/?wmc-currency=USD",
+      "fetched_at": "2026-12-08T13:25:57.460Z",
       "currency": "USD",
       "plans": [
         {
@@ -3659,7 +3659,7 @@
       "provider": "yesim",
       "slug": "brazil",
       "source_url": "https://yesim.app/country/brazil/",
-      "fetched_at": "2026-12-07T17:06:38.602Z",
+      "fetched_at": "2026-12-08T13:23:08.304Z",
       "currency": "USD",
       "plans": [
         {
@@ -3780,7 +3780,7 @@
       "provider": "airalo",
       "slug": "cambodia",
       "source_url": "https://www.airalo.com/api/v4/countries/cambodia",
-      "fetched_at": "2026-12-07T16:57:50.813Z",
+      "fetched_at": "2026-12-08T13:13:06.740Z",
       "currency": "USD",
       "plans": [
         {
@@ -3933,7 +3933,7 @@
       "provider": "holafly",
       "slug": "cambodia",
       "source_url": "https://esim.holafly.com/esim-cambodia/",
-      "fetched_at": "2026-12-07T16:59:57.542Z",
+      "fetched_at": "2026-12-08T13:15:10.398Z",
       "currency": "USD",
       "plans": [
         {
@@ -4030,7 +4030,7 @@
       "provider": "saily",
       "slug": "cambodia",
       "source_url": "https://saily.com/esim-cambodia/",
-      "fetched_at": "2026-11-30T09:36:50.240Z",
+      "fetched_at": "2026-12-08T13:17:35.327Z",
       "currency": "USD",
       "plans": [
         {
@@ -4070,8 +4070,8 @@
     {
       "provider": "ubigi",
       "slug": "cambodia",
-      "source_url": "https://cellulardata.ubigi.com/data-plans-and-coverage/ubigi-esim-data-plans/?destination=khm&wmc-currency=USD",
-      "fetched_at": "2026-11-29T14:20:33.291Z",
+      "source_url": "https://cellulardata.ubigi.com/esim-cambodia/?wmc-currency=USD",
+      "fetched_at": "2026-12-08T13:26:38.306Z",
       "currency": "USD",
       "plans": [
         {
@@ -4136,7 +4136,7 @@
       "provider": "yesim",
       "slug": "cambodia",
       "source_url": "https://yesim.app/country/cambodia/",
-      "fetched_at": "2026-12-07T17:07:47.700Z",
+      "fetched_at": "2026-12-08T13:24:04.715Z",
       "currency": "USD",
       "plans": [
         {
@@ -4209,7 +4209,7 @@
       "provider": "airalo",
       "slug": "canada",
       "source_url": "https://www.airalo.com/api/v4/countries/canada",
-      "fetched_at": "2026-12-07T16:56:18.267Z",
+      "fetched_at": "2026-12-08T13:11:40.746Z",
       "currency": "USD",
       "plans": [
         {
@@ -4362,7 +4362,7 @@
       "provider": "holafly",
       "slug": "canada",
       "source_url": "https://esim.holafly.com/esim-canada/",
-      "fetched_at": "2026-12-07T16:58:42.841Z",
+      "fetched_at": "2026-12-08T13:13:56.663Z",
       "currency": "USD",
       "plans": [
         {
@@ -4459,7 +4459,7 @@
       "provider": "saily",
       "slug": "canada",
       "source_url": "https://saily.com/esim-canada/",
-      "fetched_at": "2026-11-30T09:35:12.253Z",
+      "fetched_at": "2026-12-08T13:15:59.072Z",
       "currency": "USD",
       "plans": [
         {
@@ -4579,8 +4579,8 @@
     {
       "provider": "ubigi",
       "slug": "canada",
-      "source_url": "https://cellulardata.ubigi.com/data-plans-and-coverage/ubigi-esim-data-plans/?destination=can&wmc-currency=USD",
-      "fetched_at": "2026-11-29T14:18:33.861Z",
+      "source_url": "https://cellulardata.ubigi.com/esim-canada/?wmc-currency=USD",
+      "fetched_at": "2026-12-08T13:25:18.462Z",
       "currency": "USD",
       "plans": [
         {
@@ -4661,7 +4661,7 @@
       "provider": "yesim",
       "slug": "canada",
       "source_url": "https://yesim.app/country/canada/",
-      "fetched_at": "2026-12-07T17:05:26.099Z",
+      "fetched_at": "2026-12-08T13:22:07.840Z",
       "currency": "USD",
       "plans": [
         {
@@ -4782,7 +4782,7 @@
       "provider": "airalo",
       "slug": "chile",
       "source_url": "https://www.airalo.com/api/v4/countries/chile",
-      "fetched_at": "2026-12-07T16:57:35.905Z",
+      "fetched_at": "2026-12-08T13:12:52.752Z",
       "currency": "USD",
       "plans": [
         {
@@ -4927,7 +4927,7 @@
       "provider": "holafly",
       "slug": "chile",
       "source_url": "https://esim.holafly.com/esim-chile/",
-      "fetched_at": "2026-12-07T16:59:44.728Z",
+      "fetched_at": "2026-12-08T13:14:57.907Z",
       "currency": "USD",
       "plans": [
         {
@@ -5024,7 +5024,7 @@
       "provider": "saily",
       "slug": "chile",
       "source_url": "https://saily.com/esim-chile/",
-      "fetched_at": "2026-11-30T09:36:33.852Z",
+      "fetched_at": "2026-12-08T13:17:19.315Z",
       "currency": "USD",
       "plans": [
         {
@@ -5072,8 +5072,8 @@
     {
       "provider": "ubigi",
       "slug": "chile",
-      "source_url": "https://cellulardata.ubigi.com/data-plans-and-coverage/ubigi-esim-data-plans/?destination=chl&wmc-currency=USD",
-      "fetched_at": "2026-11-29T14:20:13.258Z",
+      "source_url": "https://cellulardata.ubigi.com/esim-chile/?wmc-currency=USD",
+      "fetched_at": "2026-12-08T13:26:24.279Z",
       "currency": "USD",
       "plans": [
         {
@@ -5138,7 +5138,7 @@
       "provider": "yesim",
       "slug": "chile",
       "source_url": "https://yesim.app/country/chile/",
-      "fetched_at": "2026-12-07T17:07:23.827Z",
+      "fetched_at": "2026-12-08T13:23:45.903Z",
       "currency": "USD",
       "plans": [
         {
@@ -5219,7 +5219,7 @@
       "provider": "airalo",
       "slug": "china",
       "source_url": "https://www.airalo.com/api/v4/countries/china",
-      "fetched_at": "2026-12-07T16:56:16.352Z",
+      "fetched_at": "2026-12-08T13:11:38.950Z",
       "currency": "USD",
       "plans": [
         {
@@ -5372,7 +5372,7 @@
       "provider": "holafly",
       "slug": "china",
       "source_url": "https://esim.holafly.com/esim-china/",
-      "fetched_at": "2026-12-07T16:58:41.323Z",
+      "fetched_at": "2026-12-08T13:13:55.146Z",
       "currency": "USD",
       "plans": [
         {
@@ -5469,7 +5469,7 @@
       "provider": "saily",
       "slug": "china",
       "source_url": "https://saily.com/esim-china/",
-      "fetched_at": "2026-11-30T09:35:10.292Z",
+      "fetched_at": "2026-12-08T13:15:57.014Z",
       "currency": "USD",
       "plans": [
         {
@@ -5589,8 +5589,8 @@
     {
       "provider": "ubigi",
       "slug": "china",
-      "source_url": "https://cellulardata.ubigi.com/data-plans-and-coverage/ubigi-esim-data-plans/?destination=chn&wmc-currency=USD",
-      "fetched_at": "2026-11-29T14:18:31.928Z",
+      "source_url": "https://cellulardata.ubigi.com/esim-china/?wmc-currency=USD",
+      "fetched_at": "2026-12-08T13:25:16.843Z",
       "currency": "USD",
       "plans": [
         {
@@ -5663,7 +5663,7 @@
       "provider": "yesim",
       "slug": "china",
       "source_url": "https://yesim.app/country/china/",
-      "fetched_at": "2026-12-07T17:05:23.045Z",
+      "fetched_at": "2026-12-08T13:22:05.088Z",
       "currency": "USD",
       "plans": [
         {
@@ -5792,7 +5792,7 @@
       "provider": "airalo",
       "slug": "colombia",
       "source_url": "https://www.airalo.com/api/v4/countries/colombia",
-      "fetched_at": "2026-12-07T16:57:03.164Z",
+      "fetched_at": "2026-12-08T13:12:22.359Z",
       "currency": "USD",
       "plans": [
         {
@@ -5945,7 +5945,7 @@
       "provider": "holafly",
       "slug": "colombia",
       "source_url": "https://esim.holafly.com/esim-colombia/",
-      "fetched_at": "2026-12-07T16:59:17.666Z",
+      "fetched_at": "2026-12-08T13:14:31.656Z",
       "currency": "USD",
       "plans": [
         {
@@ -6042,7 +6042,7 @@
       "provider": "saily",
       "slug": "colombia",
       "source_url": "https://saily.com/esim-colombia/",
-      "fetched_at": "2026-11-30T09:35:58.947Z",
+      "fetched_at": "2026-12-08T13:16:44.560Z",
       "currency": "USD",
       "plans": [
         {
@@ -6162,8 +6162,8 @@
     {
       "provider": "ubigi",
       "slug": "colombia",
-      "source_url": "https://cellulardata.ubigi.com/data-plans-and-coverage/ubigi-esim-data-plans/?destination=col&wmc-currency=USD",
-      "fetched_at": "2026-11-29T14:19:29.395Z",
+      "source_url": "https://cellulardata.ubigi.com/esim-colombia/?wmc-currency=USD",
+      "fetched_at": "2026-12-08T13:25:55.803Z",
       "currency": "USD",
       "plans": [
         {
@@ -6220,7 +6220,7 @@
       "provider": "yesim",
       "slug": "colombia",
       "source_url": "https://yesim.app/country/colombia/",
-      "fetched_at": "2026-12-07T17:06:35.560Z",
+      "fetched_at": "2026-12-08T13:23:05.694Z",
       "currency": "USD",
       "plans": [
         {
@@ -6341,7 +6341,7 @@
       "provider": "airalo",
       "slug": "costa-rica",
       "source_url": "https://www.airalo.com/api/v4/countries/costa-rica",
-      "fetched_at": "2026-12-07T16:56:37.397Z",
+      "fetched_at": "2026-12-08T13:11:58.221Z",
       "currency": "USD",
       "plans": [
         {
@@ -6486,7 +6486,7 @@
       "provider": "holafly",
       "slug": "costa-rica",
       "source_url": "https://esim.holafly.com/esim-costa-rica/",
-      "fetched_at": "2026-12-07T16:58:57.986Z",
+      "fetched_at": "2026-12-08T13:14:11.860Z",
       "currency": "USD",
       "plans": [
         {
@@ -6583,7 +6583,7 @@
       "provider": "saily",
       "slug": "costa-rica",
       "source_url": "https://saily.com/esim-costa-rica/",
-      "fetched_at": "2026-11-30T09:35:33.383Z",
+      "fetched_at": "2026-12-08T13:16:19.104Z",
       "currency": "USD",
       "plans": [
         {
@@ -6703,8 +6703,8 @@
     {
       "provider": "ubigi",
       "slug": "costa-rica",
-      "source_url": "https://cellulardata.ubigi.com/data-plans-and-coverage/ubigi-esim-data-plans/?destination=cri&wmc-currency=USD",
-      "fetched_at": "2026-11-29T14:18:57.730Z",
+      "source_url": "https://cellulardata.ubigi.com/esim-costa-rica/?wmc-currency=USD",
+      "fetched_at": "2026-12-08T13:25:34.705Z",
       "currency": "USD",
       "plans": [
         {
@@ -6777,7 +6777,7 @@
       "provider": "yesim",
       "slug": "costa-rica",
       "source_url": "https://yesim.app/country/costa-rica/",
-      "fetched_at": "2026-12-07T17:05:58.825Z",
+      "fetched_at": "2026-12-08T13:22:33.467Z",
       "currency": "USD",
       "plans": [
         {
@@ -6898,7 +6898,7 @@
       "provider": "airalo",
       "slug": "croatia",
       "source_url": "https://www.airalo.com/api/v4/countries/croatia",
-      "fetched_at": "2026-12-07T16:57:33.996Z",
+      "fetched_at": "2026-12-08T13:12:50.976Z",
       "currency": "USD",
       "plans": [
         {
@@ -7051,7 +7051,7 @@
       "provider": "holafly",
       "slug": "croatia",
       "source_url": "https://esim.holafly.com/esim-croatia/",
-      "fetched_at": "2026-12-07T16:59:43.214Z",
+      "fetched_at": "2026-12-08T13:14:56.384Z",
       "currency": "USD",
       "plans": [
         {
@@ -7148,7 +7148,7 @@
       "provider": "saily",
       "slug": "croatia",
       "source_url": "https://saily.com/esim-croatia/",
-      "fetched_at": "2026-11-30T09:36:31.907Z",
+      "fetched_at": "2026-12-08T13:17:17.163Z",
       "currency": "USD",
       "plans": [
         {
@@ -7268,8 +7268,8 @@
     {
       "provider": "ubigi",
       "slug": "croatia",
-      "source_url": "https://cellulardata.ubigi.com/data-plans-and-coverage/ubigi-esim-data-plans/?destination=hrv&wmc-currency=USD",
-      "fetched_at": "2026-11-29T14:20:10.240Z",
+      "source_url": "https://cellulardata.ubigi.com/esim-croatia/?wmc-currency=USD",
+      "fetched_at": "2026-12-08T13:26:22.634Z",
       "currency": "USD",
       "plans": [
         {
@@ -7326,7 +7326,7 @@
       "provider": "yesim",
       "slug": "croatia",
       "source_url": "https://yesim.app/country/croatia/",
-      "fetched_at": "2026-12-07T17:07:21.643Z",
+      "fetched_at": "2026-12-08T13:23:43.885Z",
       "currency": "USD",
       "plans": [
         {
@@ -7447,7 +7447,7 @@
       "provider": "yesim",
       "slug": "cuba",
       "source_url": "https://yesim.app/country/cuba/",
-      "fetched_at": "2026-12-07T17:07:29.179Z",
+      "fetched_at": "2026-12-08T13:23:50.146Z",
       "currency": "USD",
       "plans": [
         {
@@ -7512,7 +7512,7 @@
       "provider": "airalo",
       "slug": "cyprus",
       "source_url": "https://www.airalo.com/api/v4/countries/cyprus",
-      "fetched_at": "2026-12-07T16:58:26.552Z",
+      "fetched_at": "2026-12-08T13:13:40.710Z",
       "currency": "USD",
       "plans": [
         {
@@ -7665,7 +7665,7 @@
       "provider": "holafly",
       "slug": "cyprus",
       "source_url": "https://esim.holafly.com/esim-cyprus/",
-      "fetched_at": "2026-12-07T17:00:27.448Z",
+      "fetched_at": "2026-12-08T13:15:39.651Z",
       "currency": "USD",
       "plans": [
         {
@@ -7762,7 +7762,7 @@
       "provider": "saily",
       "slug": "cyprus",
       "source_url": "https://saily.com/esim-cyprus/",
-      "fetched_at": "2026-11-30T09:37:28.677Z",
+      "fetched_at": "2026-12-08T13:18:13.668Z",
       "currency": "USD",
       "plans": [
         {
@@ -7882,8 +7882,8 @@
     {
       "provider": "ubigi",
       "slug": "cyprus",
-      "source_url": "https://cellulardata.ubigi.com/data-plans-and-coverage/ubigi-esim-data-plans/?destination=cyp&wmc-currency=USD",
-      "fetched_at": "2026-11-29T14:21:21.512Z",
+      "source_url": "https://cellulardata.ubigi.com/esim-cyprus/?wmc-currency=USD",
+      "fetched_at": "2026-12-08T13:27:11.020Z",
       "currency": "USD",
       "plans": [
         {
@@ -7964,7 +7964,7 @@
       "provider": "yesim",
       "slug": "cyprus",
       "source_url": "https://yesim.app/country/cyprus/",
-      "fetched_at": "2026-12-07T17:08:39.213Z",
+      "fetched_at": "2026-12-08T13:24:48.786Z",
       "currency": "USD",
       "plans": [
         {
@@ -8085,7 +8085,7 @@
       "provider": "airalo",
       "slug": "denmark",
       "source_url": "https://www.airalo.com/api/v4/countries/denmark",
-      "fetched_at": "2026-12-07T16:57:48.951Z",
+      "fetched_at": "2026-12-08T13:13:04.869Z",
       "currency": "USD",
       "plans": [
         {
@@ -8238,7 +8238,7 @@
       "provider": "holafly",
       "slug": "denmark",
       "source_url": "https://esim.holafly.com/esim-denmark/",
-      "fetched_at": "2026-12-07T16:59:56.028Z",
+      "fetched_at": "2026-12-08T13:15:08.820Z",
       "currency": "USD",
       "plans": [
         {
@@ -8335,7 +8335,7 @@
       "provider": "saily",
       "slug": "denmark",
       "source_url": "https://saily.com/esim-denmark/",
-      "fetched_at": "2026-11-30T09:36:48.217Z",
+      "fetched_at": "2026-12-08T13:17:33.356Z",
       "currency": "USD",
       "plans": [
         {
@@ -8455,8 +8455,8 @@
     {
       "provider": "ubigi",
       "slug": "denmark",
-      "source_url": "https://cellulardata.ubigi.com/data-plans-and-coverage/ubigi-esim-data-plans/?destination=dnk&wmc-currency=USD",
-      "fetched_at": "2026-11-29T14:20:30.446Z",
+      "source_url": "https://cellulardata.ubigi.com/esim-denmark/?wmc-currency=USD",
+      "fetched_at": "2026-12-08T13:26:36.703Z",
       "currency": "USD",
       "plans": [
         {
@@ -8529,7 +8529,7 @@
       "provider": "yesim",
       "slug": "denmark",
       "source_url": "https://yesim.app/country/denmark/",
-      "fetched_at": "2026-12-07T17:07:44.824Z",
+      "fetched_at": "2026-12-08T13:24:02.757Z",
       "currency": "USD",
       "plans": [
         {
@@ -8650,7 +8650,7 @@
       "provider": "airalo",
       "slug": "dominican-republic",
       "source_url": "https://www.airalo.com/api/v4/countries/dominican-republic",
-      "fetched_at": "2026-12-07T16:57:14.621Z",
+      "fetched_at": "2026-12-08T13:12:33.058Z",
       "currency": "USD",
       "plans": [
         {
@@ -8795,7 +8795,7 @@
       "provider": "holafly",
       "slug": "dominican-republic",
       "source_url": "https://esim.holafly.com/esim-dominican-republic/",
-      "fetched_at": "2026-12-07T16:59:27.155Z",
+      "fetched_at": "2026-12-08T13:14:40.785Z",
       "currency": "USD",
       "plans": [
         {
@@ -8892,7 +8892,7 @@
       "provider": "saily",
       "slug": "dominican-republic",
       "source_url": "https://saily.com/esim-dominican-republic/",
-      "fetched_at": "2026-11-30T09:36:11.262Z",
+      "fetched_at": "2026-12-08T13:16:56.690Z",
       "currency": "USD",
       "plans": [
         {
@@ -8932,8 +8932,8 @@
     {
       "provider": "ubigi",
       "slug": "dominican-republic",
-      "source_url": "https://cellulardata.ubigi.com/data-plans-and-coverage/ubigi-esim-data-plans/?destination=dom&wmc-currency=USD",
-      "fetched_at": "2026-11-29T14:19:45.752Z",
+      "source_url": "https://cellulardata.ubigi.com/esim-dominican-republic/?wmc-currency=USD",
+      "fetched_at": "2026-12-08T13:26:05.587Z",
       "currency": "USD",
       "plans": [
         {
@@ -9006,7 +9006,7 @@
       "provider": "yesim",
       "slug": "dominican-republic",
       "source_url": "https://yesim.app/country/dominican-republic/",
-      "fetched_at": "2026-12-07T17:06:52.738Z",
+      "fetched_at": "2026-12-08T13:23:19.682Z",
       "currency": "USD",
       "plans": [
         {
@@ -9071,7 +9071,7 @@
       "provider": "airalo",
       "slug": "ecuador",
       "source_url": "https://www.airalo.com/api/v4/countries/ecuador",
-      "fetched_at": "2026-12-07T16:57:37.803Z",
+      "fetched_at": "2026-12-08T13:12:54.489Z",
       "currency": "USD",
       "plans": [
         {
@@ -9216,7 +9216,7 @@
       "provider": "holafly",
       "slug": "ecuador",
       "source_url": "https://esim.holafly.com/esim-ecuador/",
-      "fetched_at": "2026-12-07T16:59:46.243Z",
+      "fetched_at": "2026-12-08T13:14:59.426Z",
       "currency": "USD",
       "plans": [
         {
@@ -9313,7 +9313,7 @@
       "provider": "saily",
       "slug": "ecuador",
       "source_url": "https://saily.com/esim-ecuador/",
-      "fetched_at": "2026-11-30T09:36:35.813Z",
+      "fetched_at": "2026-12-08T13:17:21.483Z",
       "currency": "USD",
       "plans": [
         {
@@ -9425,8 +9425,8 @@
     {
       "provider": "ubigi",
       "slug": "ecuador",
-      "source_url": "https://cellulardata.ubigi.com/data-plans-and-coverage/ubigi-esim-data-plans/?destination=ecu&wmc-currency=USD",
-      "fetched_at": "2026-11-29T14:20:16.173Z",
+      "source_url": "https://cellulardata.ubigi.com/esim-ecuador/?wmc-currency=USD",
+      "fetched_at": "2026-12-08T13:26:25.891Z",
       "currency": "USD",
       "plans": [
         {
@@ -9475,7 +9475,7 @@
       "provider": "yesim",
       "slug": "ecuador",
       "source_url": "https://yesim.app/country/ecuador/",
-      "fetched_at": "2026-12-07T17:07:26.929Z",
+      "fetched_at": "2026-12-08T13:23:48.082Z",
       "currency": "USD",
       "plans": [
         {
@@ -9596,7 +9596,7 @@
       "provider": "airalo",
       "slug": "egypt",
       "source_url": "https://www.airalo.com/api/v4/countries/egypt",
-      "fetched_at": "2026-12-07T16:57:16.497Z",
+      "fetched_at": "2026-12-08T13:12:34.847Z",
       "currency": "USD",
       "plans": [
         {
@@ -9741,7 +9741,7 @@
       "provider": "holafly",
       "slug": "egypt",
       "source_url": "https://esim.holafly.com/esim-egypt/",
-      "fetched_at": "2026-12-07T16:59:28.669Z",
+      "fetched_at": "2026-12-08T13:14:42.310Z",
       "currency": "USD",
       "plans": [
         {
@@ -9838,7 +9838,7 @@
       "provider": "saily",
       "slug": "egypt",
       "source_url": "https://saily.com/esim-egypt/",
-      "fetched_at": "2026-11-30T09:36:13.262Z",
+      "fetched_at": "2026-12-08T13:16:58.738Z",
       "currency": "USD",
       "plans": [
         {
@@ -9861,7 +9861,7 @@
           "data_gb": 5,
           "unlimited": false,
           "validity_days": 30,
-          "price": 19.99,
+          "price": 15.99,
           "plan_name": null,
           "network": null
         },
@@ -9869,7 +9869,7 @@
           "data_gb": 10,
           "unlimited": false,
           "validity_days": 30,
-          "price": 33.99,
+          "price": 27.19,
           "plan_name": null,
           "network": null
         },
@@ -9877,7 +9877,7 @@
           "data_gb": 20,
           "unlimited": false,
           "validity_days": 30,
-          "price": 42.99,
+          "price": 34.39,
           "plan_name": null,
           "network": null
         },
@@ -9950,8 +9950,8 @@
     {
       "provider": "ubigi",
       "slug": "egypt",
-      "source_url": "https://cellulardata.ubigi.com/data-plans-and-coverage/ubigi-esim-data-plans/?destination=egy&wmc-currency=USD",
-      "fetched_at": "2026-11-29T14:19:48.573Z",
+      "source_url": "https://cellulardata.ubigi.com/esim-egypt/?wmc-currency=USD",
+      "fetched_at": "2026-12-08T13:26:07.192Z",
       "currency": "USD",
       "plans": [
         {
@@ -9960,7 +9960,7 @@
           "validity_days": 30,
           "price": 5,
           "plan_name": null,
-          "network": "Orange Egypt / e& (Etisalat)"
+          "network": "e& (Etisalat) / Orange Egypt"
         },
         {
           "data_gb": 3,
@@ -9968,7 +9968,7 @@
           "validity_days": 30,
           "price": 9,
           "plan_name": null,
-          "network": "Orange Egypt / e& (Etisalat)"
+          "network": "e& (Etisalat) / Orange Egypt"
         },
         {
           "data_gb": 10,
@@ -9976,7 +9976,7 @@
           "validity_days": 7,
           "price": 17,
           "plan_name": null,
-          "network": "Orange Egypt / e& (Etisalat)"
+          "network": "e& (Etisalat) / Orange Egypt"
         },
         {
           "data_gb": 10,
@@ -9984,7 +9984,7 @@
           "validity_days": 30,
           "price": 19,
           "plan_name": null,
-          "network": "Orange Egypt / e& (Etisalat)"
+          "network": "e& (Etisalat) / Orange Egypt"
         },
         {
           "data_gb": 25,
@@ -9992,7 +9992,7 @@
           "validity_days": 30,
           "price": 39,
           "plan_name": null,
-          "network": "Orange Egypt / e& (Etisalat)"
+          "network": "e& (Etisalat) / Orange Egypt"
         },
         {
           "data_gb": null,
@@ -10000,7 +10000,7 @@
           "validity_days": 7,
           "price": 27,
           "plan_name": "Unlimited (fair use 5GB)",
-          "network": "Orange Egypt / e& (Etisalat)"
+          "network": "e& (Etisalat) / Orange Egypt"
         },
         {
           "data_gb": null,
@@ -10008,7 +10008,7 @@
           "validity_days": 15,
           "price": 44,
           "plan_name": "Unlimited (fair use 5GB)",
-          "network": "Orange Egypt / e& (Etisalat)"
+          "network": "e& (Etisalat) / Orange Egypt"
         },
         {
           "data_gb": null,
@@ -10016,7 +10016,7 @@
           "validity_days": 30,
           "price": 69,
           "plan_name": "Unlimited (fair use 5GB)",
-          "network": "Orange Egypt / e& (Etisalat)"
+          "network": "e& (Etisalat) / Orange Egypt"
         }
       ]
     },
@@ -10024,7 +10024,7 @@
       "provider": "yesim",
       "slug": "egypt",
       "source_url": "https://yesim.app/country/egypt/",
-      "fetched_at": "2026-12-07T17:06:56.134Z",
+      "fetched_at": "2026-12-08T13:23:22.477Z",
       "currency": "USD",
       "plans": [
         {
@@ -10161,7 +10161,7 @@
       "provider": "airalo",
       "slug": "europe",
       "source_url": "https://www.airalo.com/api/v4/regions/europe",
-      "fetched_at": "2026-12-07T16:56:10.625Z",
+      "fetched_at": "2026-12-08T13:11:33.460Z",
       "currency": "USD",
       "plans": [
         {
@@ -10282,7 +10282,7 @@
       "provider": "holafly",
       "slug": "europe",
       "source_url": "https://esim.holafly.com/esim-europe/",
-      "fetched_at": "2026-12-07T16:58:36.779Z",
+      "fetched_at": "2026-12-08T13:13:50.571Z",
       "currency": "USD",
       "plans": [
         {
@@ -10378,8 +10378,8 @@
     {
       "provider": "ubigi",
       "slug": "europe",
-      "source_url": "https://cellulardata.ubigi.com/data-plans-and-coverage/ubigi-esim-data-plans/?wmc-currency=USD",
-      "fetched_at": "2026-11-29T14:18:26.092Z",
+      "source_url": "https://cellulardata.ubigi.com/esim-europe/?wmc-currency=USD",
+      "fetched_at": "2026-12-08T13:25:11.952Z",
       "currency": "USD",
       "plans": [
         {
@@ -10484,7 +10484,7 @@
       "provider": "yesim",
       "slug": "europe",
       "source_url": "https://yesim.app/regions/europe-esim/",
-      "fetched_at": "2026-12-07T17:05:13.833Z",
+      "fetched_at": "2026-12-08T13:21:57.349Z",
       "currency": "USD",
       "plans": [
         {
@@ -10605,7 +10605,7 @@
       "provider": "airalo",
       "slug": "fiji",
       "source_url": "https://www.airalo.com/api/v4/countries/fiji",
-      "fetched_at": "2026-12-07T16:58:09.732Z",
+      "fetched_at": "2026-12-08T13:13:24.540Z",
       "currency": "USD",
       "plans": [
         {
@@ -10726,7 +10726,7 @@
       "provider": "holafly",
       "slug": "fiji",
       "source_url": "https://esim.holafly.com/esim-fiji/",
-      "fetched_at": "2026-12-07T17:00:13.400Z",
+      "fetched_at": "2026-12-08T13:15:25.961Z",
       "currency": "USD",
       "plans": [
         {
@@ -10799,7 +10799,7 @@
       "provider": "saily",
       "slug": "fiji",
       "source_url": "https://saily.com/esim-fiji/",
-      "fetched_at": "2026-11-30T09:37:10.128Z",
+      "fetched_at": "2026-12-08T13:17:55.561Z",
       "currency": "USD",
       "plans": [
         {
@@ -10831,8 +10831,8 @@
     {
       "provider": "ubigi",
       "slug": "fiji",
-      "source_url": "https://cellulardata.ubigi.com/data-plans-and-coverage/ubigi-esim-data-plans/?destination=fji&wmc-currency=USD",
-      "fetched_at": "2026-11-29T14:20:58.290Z",
+      "source_url": "https://cellulardata.ubigi.com/esim-fiji/?wmc-currency=USD",
+      "fetched_at": "2026-12-08T13:26:56.438Z",
       "currency": "USD",
       "plans": [
         {
@@ -10857,7 +10857,7 @@
       "provider": "yesim",
       "slug": "fiji",
       "source_url": "https://yesim.app/country/fiji/",
-      "fetched_at": "2026-12-07T17:08:14.573Z",
+      "fetched_at": "2026-12-08T13:24:26.929Z",
       "currency": "USD",
       "plans": [
         {
@@ -10938,7 +10938,7 @@
       "provider": "airalo",
       "slug": "france",
       "source_url": "https://www.airalo.com/api/v4/countries/france",
-      "fetched_at": "2026-12-07T16:56:22.068Z",
+      "fetched_at": "2026-12-08T13:11:44.208Z",
       "currency": "USD",
       "plans": [
         {
@@ -11075,7 +11075,7 @@
       "provider": "holafly",
       "slug": "france",
       "source_url": "https://esim.holafly.com/esim-france/",
-      "fetched_at": "2026-12-07T16:58:45.871Z",
+      "fetched_at": "2026-12-08T13:13:59.693Z",
       "currency": "USD",
       "plans": [
         {
@@ -11172,7 +11172,7 @@
       "provider": "saily",
       "slug": "france",
       "source_url": "https://saily.com/esim-france/",
-      "fetched_at": "2026-11-30T09:35:16.653Z",
+      "fetched_at": "2026-12-08T13:16:03.050Z",
       "currency": "USD",
       "plans": [
         {
@@ -11292,8 +11292,8 @@
     {
       "provider": "ubigi",
       "slug": "france",
-      "source_url": "https://cellulardata.ubigi.com/data-plans-and-coverage/ubigi-esim-data-plans/?destination=fra&wmc-currency=USD",
-      "fetched_at": "2026-11-29T14:18:39.549Z",
+      "source_url": "https://cellulardata.ubigi.com/esim-france/?wmc-currency=USD",
+      "fetched_at": "2026-12-08T13:25:21.663Z",
       "currency": "USD",
       "plans": [
         {
@@ -11390,7 +11390,7 @@
       "provider": "yesim",
       "slug": "france",
       "source_url": "https://yesim.app/country/france/",
-      "fetched_at": "2026-12-07T17:05:32.351Z",
+      "fetched_at": "2026-12-08T13:22:13.049Z",
       "currency": "USD",
       "plans": [
         {
@@ -11511,7 +11511,7 @@
       "provider": "airalo",
       "slug": "georgia",
       "source_url": "https://www.airalo.com/api/v4/countries/georgia",
-      "fetched_at": "2026-12-07T16:58:20.923Z",
+      "fetched_at": "2026-12-08T13:13:35.125Z",
       "currency": "USD",
       "plans": [
         {
@@ -11616,7 +11616,7 @@
       "provider": "holafly",
       "slug": "georgia",
       "source_url": "https://esim.holafly.com/esim-georgia/",
-      "fetched_at": "2026-12-07T17:00:22.907Z",
+      "fetched_at": "2026-12-08T13:15:35.085Z",
       "currency": "USD",
       "plans": [
         {
@@ -11713,7 +11713,7 @@
       "provider": "saily",
       "slug": "georgia",
       "source_url": "https://saily.com/esim-georgia/",
-      "fetched_at": "2026-11-30T09:37:22.460Z",
+      "fetched_at": "2026-12-08T13:18:07.682Z",
       "currency": "USD",
       "plans": [
         {
@@ -11833,8 +11833,8 @@
     {
       "provider": "ubigi",
       "slug": "georgia",
-      "source_url": "https://cellulardata.ubigi.com/data-plans-and-coverage/ubigi-esim-data-plans/?destination=geo&wmc-currency=USD",
-      "fetched_at": "2026-11-29T14:21:13.102Z",
+      "source_url": "https://cellulardata.ubigi.com/esim-georgia/?wmc-currency=USD",
+      "fetched_at": "2026-12-08T13:27:06.179Z",
       "currency": "USD",
       "plans": [
         {
@@ -11899,7 +11899,7 @@
       "provider": "yesim",
       "slug": "georgia",
       "source_url": "https://yesim.app/country/georgia/",
-      "fetched_at": "2026-12-07T17:08:31.488Z",
+      "fetched_at": "2026-12-08T13:24:42.011Z",
       "currency": "USD",
       "plans": [
         {
@@ -12028,7 +12028,7 @@
       "provider": "airalo",
       "slug": "germany",
       "source_url": "https://www.airalo.com/api/v4/countries/germany",
-      "fetched_at": "2026-12-07T16:56:46.840Z",
+      "fetched_at": "2026-12-08T13:12:07.104Z",
       "currency": "USD",
       "plans": [
         {
@@ -12181,7 +12181,7 @@
       "provider": "holafly",
       "slug": "germany",
       "source_url": "https://esim.holafly.com/esim-germany/",
-      "fetched_at": "2026-12-07T16:59:05.555Z",
+      "fetched_at": "2026-12-08T13:14:19.483Z",
       "currency": "USD",
       "plans": [
         {
@@ -12278,7 +12278,7 @@
       "provider": "saily",
       "slug": "germany",
       "source_url": "https://saily.com/esim-germany/",
-      "fetched_at": "2026-11-30T09:35:43.010Z",
+      "fetched_at": "2026-12-08T13:16:28.679Z",
       "currency": "USD",
       "plans": [
         {
@@ -12398,8 +12398,8 @@
     {
       "provider": "ubigi",
       "slug": "germany",
-      "source_url": "https://cellulardata.ubigi.com/data-plans-and-coverage/ubigi-esim-data-plans/?destination=deu&wmc-currency=USD",
-      "fetched_at": "2026-11-29T14:19:08.964Z",
+      "source_url": "https://cellulardata.ubigi.com/esim-germany/?wmc-currency=USD",
+      "fetched_at": "2026-12-08T13:25:42.804Z",
       "currency": "USD",
       "plans": [
         {
@@ -12480,7 +12480,7 @@
       "provider": "yesim",
       "slug": "germany",
       "source_url": "https://yesim.app/country/germany/",
-      "fetched_at": "2026-12-07T17:06:13.214Z",
+      "fetched_at": "2026-12-08T13:22:46.132Z",
       "currency": "USD",
       "plans": [
         {
@@ -12601,7 +12601,7 @@
       "provider": "airalo",
       "slug": "global",
       "source_url": "https://www.airalo.com/api/v4/regions/world",
-      "fetched_at": "2026-12-07T16:56:55.699Z",
+      "fetched_at": "2026-12-08T13:12:15.182Z",
       "currency": "USD",
       "plans": [
         {
@@ -12738,7 +12738,7 @@
       "provider": "holafly",
       "slug": "global",
       "source_url": "https://esim.holafly.com/esim-global/",
-      "fetched_at": "2026-12-07T16:59:11.608Z",
+      "fetched_at": "2026-12-08T13:14:25.567Z",
       "currency": "USD",
       "plans": [
         {
@@ -12834,8 +12834,8 @@
     {
       "provider": "ubigi",
       "slug": "global",
-      "source_url": "https://cellulardata.ubigi.com/data-plans-and-coverage/ubigi-esim-data-plans/?wmc-currency=USD",
-      "fetched_at": "2026-11-29T14:19:18.892Z",
+      "source_url": "https://cellulardata.ubigi.com/esim-world/?wmc-currency=USD",
+      "fetched_at": "2026-12-08T13:25:49.368Z",
       "currency": "USD",
       "plans": [
         {
@@ -12908,7 +12908,7 @@
       "provider": "yesim",
       "slug": "global",
       "source_url": "https://yesim.app/global/global-package-esim/",
-      "fetched_at": "2026-12-07T17:06:24.438Z",
+      "fetched_at": "2026-12-08T13:22:55.997Z",
       "currency": "USD",
       "plans": [
         {
@@ -12973,7 +12973,7 @@
       "provider": "airalo",
       "slug": "greece",
       "source_url": "https://www.airalo.com/api/v4/countries/greece",
-      "fetched_at": "2026-12-07T16:56:48.953Z",
+      "fetched_at": "2026-12-08T13:12:08.850Z",
       "currency": "USD",
       "plans": [
         {
@@ -13126,7 +13126,7 @@
       "provider": "holafly",
       "slug": "greece",
       "source_url": "https://esim.holafly.com/esim-greece/",
-      "fetched_at": "2026-12-07T16:59:07.068Z",
+      "fetched_at": "2026-12-08T13:14:20.999Z",
       "currency": "USD",
       "plans": [
         {
@@ -13223,7 +13223,7 @@
       "provider": "saily",
       "slug": "greece",
       "source_url": "https://saily.com/esim-greece/",
-      "fetched_at": "2026-11-30T09:35:45.056Z",
+      "fetched_at": "2026-12-08T13:16:30.652Z",
       "currency": "USD",
       "plans": [
         {
@@ -13343,8 +13343,8 @@
     {
       "provider": "ubigi",
       "slug": "greece",
-      "source_url": "https://cellulardata.ubigi.com/data-plans-and-coverage/ubigi-esim-data-plans/?destination=grc&wmc-currency=USD",
-      "fetched_at": "2026-11-29T14:19:11.807Z",
+      "source_url": "https://cellulardata.ubigi.com/esim-greece/?wmc-currency=USD",
+      "fetched_at": "2026-12-08T13:25:44.450Z",
       "currency": "USD",
       "plans": [
         {
@@ -13417,7 +13417,7 @@
       "provider": "yesim",
       "slug": "greece",
       "source_url": "https://yesim.app/country/greece/",
-      "fetched_at": "2026-12-07T17:06:15.923Z",
+      "fetched_at": "2026-12-08T13:22:48.714Z",
       "currency": "USD",
       "plans": [
         {
@@ -13538,7 +13538,7 @@
       "provider": "airalo",
       "slug": "hong-kong",
       "source_url": "https://www.airalo.com/api/v4/countries/hong-kong",
-      "fetched_at": "2026-12-07T16:57:08.757Z",
+      "fetched_at": "2026-12-08T13:12:27.678Z",
       "currency": "USD",
       "plans": [
         {
@@ -13691,7 +13691,7 @@
       "provider": "holafly",
       "slug": "hong-kong",
       "source_url": "https://esim.holafly.com/esim-hong-kong/",
-      "fetched_at": "2026-12-07T16:59:22.615Z",
+      "fetched_at": "2026-12-08T13:14:36.228Z",
       "currency": "USD",
       "plans": [
         {
@@ -13788,7 +13788,7 @@
       "provider": "saily",
       "slug": "hong-kong",
       "source_url": "https://saily.com/esim-hong-kong/",
-      "fetched_at": "2026-11-30T09:36:04.886Z",
+      "fetched_at": "2026-12-08T13:16:50.676Z",
       "currency": "USD",
       "plans": [
         {
@@ -13908,8 +13908,8 @@
     {
       "provider": "ubigi",
       "slug": "hong-kong",
-      "source_url": "https://cellulardata.ubigi.com/data-plans-and-coverage/ubigi-esim-data-plans/?destination=hkg&wmc-currency=USD",
-      "fetched_at": "2026-11-29T14:19:38.084Z",
+      "source_url": "https://cellulardata.ubigi.com/esim-hong-kong-sar-china/?wmc-currency=USD",
+      "fetched_at": "2026-12-08T13:26:00.709Z",
       "currency": "USD",
       "plans": [
         {
@@ -13974,7 +13974,7 @@
       "provider": "yesim",
       "slug": "hong-kong",
       "source_url": "https://yesim.app/country/hong-kong/",
-      "fetched_at": "2026-12-07T17:06:44.903Z",
+      "fetched_at": "2026-12-08T13:23:12.859Z",
       "currency": "USD",
       "plans": [
         {
@@ -14095,7 +14095,7 @@
       "provider": "airalo",
       "slug": "hungary",
       "source_url": "https://www.airalo.com/api/v4/countries/hungary",
-      "fetched_at": "2026-12-07T16:58:11.641Z",
+      "fetched_at": "2026-12-08T13:13:26.309Z",
       "currency": "USD",
       "plans": [
         {
@@ -14248,7 +14248,7 @@
       "provider": "holafly",
       "slug": "hungary",
       "source_url": "https://esim.holafly.com/esim-hungary/",
-      "fetched_at": "2026-12-07T17:00:14.915Z",
+      "fetched_at": "2026-12-08T13:15:27.483Z",
       "currency": "USD",
       "plans": [
         {
@@ -14345,7 +14345,7 @@
       "provider": "saily",
       "slug": "hungary",
       "source_url": "https://saily.com/esim-hungary/",
-      "fetched_at": "2026-11-30T09:37:12.105Z",
+      "fetched_at": "2026-12-08T13:17:57.541Z",
       "currency": "USD",
       "plans": [
         {
@@ -14465,8 +14465,8 @@
     {
       "provider": "ubigi",
       "slug": "hungary",
-      "source_url": "https://cellulardata.ubigi.com/data-plans-and-coverage/ubigi-esim-data-plans/?destination=hun&wmc-currency=USD",
-      "fetched_at": "2026-11-29T14:21:01.286Z",
+      "source_url": "https://cellulardata.ubigi.com/esim-hungary/?wmc-currency=USD",
+      "fetched_at": "2026-12-08T13:26:58.089Z",
       "currency": "USD",
       "plans": [
         {
@@ -14523,7 +14523,7 @@
       "provider": "yesim",
       "slug": "hungary",
       "source_url": "https://yesim.app/country/hungary/",
-      "fetched_at": "2026-12-07T17:08:17.188Z",
+      "fetched_at": "2026-12-08T13:24:29.558Z",
       "currency": "USD",
       "plans": [
         {
@@ -14644,7 +14644,7 @@
       "provider": "airalo",
       "slug": "iceland",
       "source_url": "https://www.airalo.com/api/v4/countries/iceland",
-      "fetched_at": "2026-12-07T16:57:01.259Z",
+      "fetched_at": "2026-12-08T13:12:20.528Z",
       "currency": "USD",
       "plans": [
         {
@@ -14797,7 +14797,7 @@
       "provider": "holafly",
       "slug": "iceland",
       "source_url": "https://esim.holafly.com/esim-iceland/",
-      "fetched_at": "2026-12-07T16:59:16.152Z",
+      "fetched_at": "2026-12-08T13:14:30.137Z",
       "currency": "USD",
       "plans": [
         {
@@ -14894,7 +14894,7 @@
       "provider": "saily",
       "slug": "iceland",
       "source_url": "https://saily.com/esim-iceland/",
-      "fetched_at": "2026-11-30T09:35:56.976Z",
+      "fetched_at": "2026-12-08T13:16:42.401Z",
       "currency": "USD",
       "plans": [
         {
@@ -15014,8 +15014,8 @@
     {
       "provider": "ubigi",
       "slug": "iceland",
-      "source_url": "https://cellulardata.ubigi.com/data-plans-and-coverage/ubigi-esim-data-plans/?destination=isl&wmc-currency=USD",
-      "fetched_at": "2026-11-29T14:19:26.513Z",
+      "source_url": "https://cellulardata.ubigi.com/esim-iceland/?wmc-currency=USD",
+      "fetched_at": "2026-12-08T13:25:54.206Z",
       "currency": "USD",
       "plans": [
         {
@@ -15080,7 +15080,7 @@
       "provider": "yesim",
       "slug": "iceland",
       "source_url": "https://yesim.app/country/iceland/",
-      "fetched_at": "2026-12-07T17:06:33.234Z",
+      "fetched_at": "2026-12-08T13:23:03.471Z",
       "currency": "USD",
       "plans": [
         {
@@ -15161,7 +15161,7 @@
       "provider": "airalo",
       "slug": "india",
       "source_url": "https://www.airalo.com/api/v4/countries/india",
-      "fetched_at": "2026-12-07T16:56:29.621Z",
+      "fetched_at": "2026-12-08T13:11:51.192Z",
       "currency": "USD",
       "plans": [
         {
@@ -15306,7 +15306,7 @@
       "provider": "holafly",
       "slug": "india",
       "source_url": "https://esim.holafly.com/esim-india/",
-      "fetched_at": "2026-12-07T16:58:51.933Z",
+      "fetched_at": "2026-12-08T13:14:05.761Z",
       "currency": "USD",
       "plans": [
         {
@@ -15403,7 +15403,7 @@
       "provider": "saily",
       "slug": "india",
       "source_url": "https://saily.com/esim-india/",
-      "fetched_at": "2026-11-30T09:35:24.758Z",
+      "fetched_at": "2026-12-08T13:16:10.997Z",
       "currency": "USD",
       "plans": [
         {
@@ -15523,8 +15523,8 @@
     {
       "provider": "ubigi",
       "slug": "india",
-      "source_url": "https://cellulardata.ubigi.com/data-plans-and-coverage/ubigi-esim-data-plans/?destination=ind&wmc-currency=USD",
-      "fetched_at": "2026-11-29T14:18:49.164Z",
+      "source_url": "https://cellulardata.ubigi.com/esim-india/?wmc-currency=USD",
+      "fetched_at": "2026-12-08T13:25:28.213Z",
       "currency": "USD",
       "plans": [
         {
@@ -15605,7 +15605,7 @@
       "provider": "yesim",
       "slug": "india",
       "source_url": "https://yesim.app/country/india/",
-      "fetched_at": "2026-12-07T17:05:46.339Z",
+      "fetched_at": "2026-12-08T13:22:23.588Z",
       "currency": "USD",
       "plans": [
         {
@@ -15734,7 +15734,7 @@
       "provider": "airalo",
       "slug": "indonesia",
       "source_url": "https://www.airalo.com/api/v4/countries/indonesia",
-      "fetched_at": "2026-12-07T16:56:50.771Z",
+      "fetched_at": "2026-12-08T13:12:10.608Z",
       "currency": "USD",
       "plans": [
         {
@@ -15887,7 +15887,7 @@
       "provider": "holafly",
       "slug": "indonesia",
       "source_url": "https://esim.holafly.com/esim-indonesia/",
-      "fetched_at": "2026-12-07T16:59:08.582Z",
+      "fetched_at": "2026-12-08T13:14:22.519Z",
       "currency": "USD",
       "plans": [
         {
@@ -15984,7 +15984,7 @@
       "provider": "saily",
       "slug": "indonesia",
       "source_url": "https://saily.com/esim-indonesia/",
-      "fetched_at": "2026-11-30T09:35:47.178Z",
+      "fetched_at": "2026-12-08T13:16:32.821Z",
       "currency": "USD",
       "plans": [
         {
@@ -16104,8 +16104,8 @@
     {
       "provider": "ubigi",
       "slug": "indonesia",
-      "source_url": "https://cellulardata.ubigi.com/data-plans-and-coverage/ubigi-esim-data-plans/?destination=idn&wmc-currency=USD",
-      "fetched_at": "2026-11-29T14:19:14.651Z",
+      "source_url": "https://cellulardata.ubigi.com/esim-indonesia/?wmc-currency=USD",
+      "fetched_at": "2026-12-08T13:25:46.085Z",
       "currency": "USD",
       "plans": [
         {
@@ -16178,7 +16178,7 @@
       "provider": "yesim",
       "slug": "indonesia",
       "source_url": "https://yesim.app/country/indonesia/",
-      "fetched_at": "2026-12-07T17:06:19.018Z",
+      "fetched_at": "2026-12-08T13:22:51.362Z",
       "currency": "USD",
       "plans": [
         {
@@ -16307,7 +16307,7 @@
       "provider": "airalo",
       "slug": "ireland",
       "source_url": "https://www.airalo.com/api/v4/countries/ireland",
-      "fetched_at": "2026-12-07T16:56:43.131Z",
+      "fetched_at": "2026-12-08T13:12:03.612Z",
       "currency": "USD",
       "plans": [
         {
@@ -16460,7 +16460,7 @@
       "provider": "holafly",
       "slug": "ireland",
       "source_url": "https://esim.holafly.com/esim-ireland/",
-      "fetched_at": "2026-12-07T16:59:02.524Z",
+      "fetched_at": "2026-12-08T13:14:16.433Z",
       "currency": "USD",
       "plans": [
         {
@@ -16557,7 +16557,7 @@
       "provider": "saily",
       "slug": "ireland",
       "source_url": "https://saily.com/esim-ireland/",
-      "fetched_at": "2026-11-30T09:35:39.010Z",
+      "fetched_at": "2026-12-08T13:16:24.561Z",
       "currency": "USD",
       "plans": [
         {
@@ -16677,8 +16677,8 @@
     {
       "provider": "ubigi",
       "slug": "ireland",
-      "source_url": "https://cellulardata.ubigi.com/data-plans-and-coverage/ubigi-esim-data-plans/?destination=irl&wmc-currency=USD",
-      "fetched_at": "2026-11-29T14:19:04.190Z",
+      "source_url": "https://cellulardata.ubigi.com/esim-ireland/?wmc-currency=USD",
+      "fetched_at": "2026-12-08T13:25:39.573Z",
       "currency": "USD",
       "plans": [
         {
@@ -16743,7 +16743,7 @@
       "provider": "yesim",
       "slug": "ireland",
       "source_url": "https://yesim.app/country/ireland/",
-      "fetched_at": "2026-12-07T17:06:07.327Z",
+      "fetched_at": "2026-12-08T13:22:40.920Z",
       "currency": "USD",
       "plans": [
         {
@@ -16864,7 +16864,7 @@
       "provider": "airalo",
       "slug": "israel",
       "source_url": "https://www.airalo.com/api/v4/countries/israel",
-      "fetched_at": "2026-12-07T16:57:20.438Z",
+      "fetched_at": "2026-12-08T13:12:38.637Z",
       "currency": "USD",
       "plans": [
         {
@@ -17017,7 +17017,7 @@
       "provider": "holafly",
       "slug": "israel",
       "source_url": "https://esim.holafly.com/esim-israel/",
-      "fetched_at": "2026-12-07T16:59:31.700Z",
+      "fetched_at": "2026-12-08T13:14:45.365Z",
       "currency": "USD",
       "plans": [
         {
@@ -17114,7 +17114,7 @@
       "provider": "saily",
       "slug": "israel",
       "source_url": "https://saily.com/esim-israel/",
-      "fetched_at": "2026-11-30T09:36:17.450Z",
+      "fetched_at": "2026-12-08T13:17:02.774Z",
       "currency": "USD",
       "plans": [
         {
@@ -17234,8 +17234,8 @@
     {
       "provider": "ubigi",
       "slug": "israel",
-      "source_url": "https://cellulardata.ubigi.com/data-plans-and-coverage/ubigi-esim-data-plans/?destination=isr&wmc-currency=USD",
-      "fetched_at": "2026-11-29T14:19:53.391Z",
+      "source_url": "https://cellulardata.ubigi.com/esim-israel/?wmc-currency=USD",
+      "fetched_at": "2026-12-08T13:26:10.429Z",
       "currency": "USD",
       "plans": [
         {
@@ -17300,7 +17300,7 @@
       "provider": "yesim",
       "slug": "israel",
       "source_url": "https://yesim.app/country/israel/",
-      "fetched_at": "2026-12-07T17:07:01.949Z",
+      "fetched_at": "2026-12-08T13:23:27.492Z",
       "currency": "USD",
       "plans": [
         {
@@ -17421,7 +17421,7 @@
       "provider": "airalo",
       "slug": "italy",
       "source_url": "https://www.airalo.com/api/v4/countries/italy",
-      "fetched_at": "2026-12-07T16:56:14.417Z",
+      "fetched_at": "2026-12-08T13:11:37.100Z",
       "currency": "USD",
       "plans": [
         {
@@ -17574,7 +17574,7 @@
       "provider": "holafly",
       "slug": "italy",
       "source_url": "https://esim.holafly.com/esim-italy/",
-      "fetched_at": "2026-12-07T16:58:39.807Z",
+      "fetched_at": "2026-12-08T13:13:53.624Z",
       "currency": "USD",
       "plans": [
         {
@@ -17671,7 +17671,7 @@
       "provider": "saily",
       "slug": "italy",
       "source_url": "https://saily.com/esim-italy/",
-      "fetched_at": "2026-11-30T09:35:08.216Z",
+      "fetched_at": "2026-12-08T13:15:54.995Z",
       "currency": "USD",
       "plans": [
         {
@@ -17791,8 +17791,8 @@
     {
       "provider": "ubigi",
       "slug": "italy",
-      "source_url": "https://cellulardata.ubigi.com/data-plans-and-coverage/ubigi-esim-data-plans/?destination=ita&wmc-currency=USD",
-      "fetched_at": "2026-11-29T14:18:29.949Z",
+      "source_url": "https://cellulardata.ubigi.com/esim-italy/?wmc-currency=USD",
+      "fetched_at": "2026-12-08T13:25:15.204Z",
       "currency": "USD",
       "plans": [
         {
@@ -17865,7 +17865,7 @@
       "provider": "yesim",
       "slug": "italy",
       "source_url": "https://yesim.app/country/italy/",
-      "fetched_at": "2026-12-07T17:05:20.182Z",
+      "fetched_at": "2026-12-08T13:22:02.569Z",
       "currency": "USD",
       "plans": [
         {
@@ -17986,7 +17986,7 @@
       "provider": "airalo",
       "slug": "jamaica",
       "source_url": "https://www.airalo.com/api/v4/countries/jamaica",
-      "fetched_at": "2026-12-07T16:57:24.208Z",
+      "fetched_at": "2026-12-08T13:12:42.209Z",
       "currency": "USD",
       "plans": [
         {
@@ -18131,7 +18131,7 @@
       "provider": "holafly",
       "slug": "jamaica",
       "source_url": "https://esim.holafly.com/esim-jamaica/",
-      "fetched_at": "2026-12-07T16:59:35.583Z",
+      "fetched_at": "2026-12-08T13:14:48.754Z",
       "currency": "USD",
       "plans": [
         {
@@ -18212,7 +18212,7 @@
       "provider": "saily",
       "slug": "jamaica",
       "source_url": "https://saily.com/esim-jamaica/",
-      "fetched_at": "2026-11-30T09:36:21.700Z",
+      "fetched_at": "2026-12-08T13:17:06.825Z",
       "currency": "USD",
       "plans": [
         {
@@ -18253,7 +18253,7 @@
       "provider": "yesim",
       "slug": "jamaica",
       "source_url": "https://yesim.app/country/jamaica/",
-      "fetched_at": "2026-12-07T17:07:06.466Z",
+      "fetched_at": "2026-12-08T13:23:31.111Z",
       "currency": "USD",
       "plans": [
         {
@@ -18326,7 +18326,7 @@
       "provider": "airalo",
       "slug": "japan",
       "source_url": "https://www.airalo.com/api/v4/countries/japan",
-      "fetched_at": "2026-12-07T16:56:08.448Z",
+      "fetched_at": "2026-12-08T13:11:31.430Z",
       "currency": "USD",
       "plans": [
         {
@@ -18463,7 +18463,7 @@
       "provider": "holafly",
       "slug": "japan",
       "source_url": "https://esim.holafly.com/esim-japan/",
-      "fetched_at": "2026-12-07T16:58:35.264Z",
+      "fetched_at": "2026-12-08T13:13:49.042Z",
       "currency": "USD",
       "plans": [
         {
@@ -18560,7 +18560,7 @@
       "provider": "saily",
       "slug": "japan",
       "source_url": "https://saily.com/esim-japan/",
-      "fetched_at": "2026-11-30T09:35:02.492Z",
+      "fetched_at": "2026-12-08T13:15:49.439Z",
       "currency": "USD",
       "plans": [
         {
@@ -18680,8 +18680,8 @@
     {
       "provider": "ubigi",
       "slug": "japan",
-      "source_url": "https://cellulardata.ubigi.com/data-plans-and-coverage/ubigi-esim-data-plans/?destination=jpn&wmc-currency=USD",
-      "fetched_at": "2026-11-29T14:18:24.584Z",
+      "source_url": "https://cellulardata.ubigi.com/esim-japan/?wmc-currency=USD",
+      "fetched_at": "2026-12-08T13:25:10.335Z",
       "currency": "USD",
       "plans": [
         {
@@ -18754,7 +18754,7 @@
       "provider": "yesim",
       "slug": "japan",
       "source_url": "https://yesim.app/country/japan/",
-      "fetched_at": "2026-12-07T17:05:11.365Z",
+      "fetched_at": "2026-12-08T13:21:55.051Z",
       "currency": "USD",
       "plans": [
         {
@@ -18875,7 +18875,7 @@
       "provider": "airalo",
       "slug": "jordan",
       "source_url": "https://www.airalo.com/api/v4/countries/jordan",
-      "fetched_at": "2026-12-07T16:57:56.378Z",
+      "fetched_at": "2026-12-08T13:13:12.027Z",
       "currency": "USD",
       "plans": [
         {
@@ -19020,7 +19020,7 @@
       "provider": "holafly",
       "slug": "jordan",
       "source_url": "https://esim.holafly.com/esim-jordan/",
-      "fetched_at": "2026-12-07T17:00:02.781Z",
+      "fetched_at": "2026-12-08T13:15:15.329Z",
       "currency": "USD",
       "plans": [
         {
@@ -19117,7 +19117,7 @@
       "provider": "saily",
       "slug": "jordan",
       "source_url": "https://saily.com/esim-jordan/",
-      "fetched_at": "2026-11-30T09:36:56.050Z",
+      "fetched_at": "2026-12-08T13:17:41.152Z",
       "currency": "USD",
       "plans": [
         {
@@ -19165,8 +19165,8 @@
     {
       "provider": "ubigi",
       "slug": "jordan",
-      "source_url": "https://cellulardata.ubigi.com/data-plans-and-coverage/ubigi-esim-data-plans/?destination=jor&wmc-currency=USD",
-      "fetched_at": "2026-11-29T14:20:40.622Z",
+      "source_url": "https://cellulardata.ubigi.com/esim-jordan/?wmc-currency=USD",
+      "fetched_at": "2026-12-08T13:26:44.014Z",
       "currency": "USD",
       "plans": [
         {
@@ -19199,7 +19199,7 @@
       "provider": "yesim",
       "slug": "jordan",
       "source_url": "https://yesim.app/country/jordan/",
-      "fetched_at": "2026-12-07T17:07:55.121Z",
+      "fetched_at": "2026-12-08T13:24:10.357Z",
       "currency": "USD",
       "plans": [
         {
@@ -19264,7 +19264,7 @@
       "provider": "airalo",
       "slug": "kenya",
       "source_url": "https://www.airalo.com/api/v4/countries/kenya",
-      "fetched_at": "2026-12-07T16:57:43.415Z",
+      "fetched_at": "2026-12-08T13:12:59.625Z",
       "currency": "USD",
       "plans": [
         {
@@ -19345,7 +19345,7 @@
       "provider": "holafly",
       "slug": "kenya",
       "source_url": "https://esim.holafly.com/esim-kenya/",
-      "fetched_at": "2026-12-07T16:59:51.485Z",
+      "fetched_at": "2026-12-08T13:15:04.253Z",
       "currency": "USD",
       "plans": [
         {
@@ -19426,7 +19426,7 @@
       "provider": "saily",
       "slug": "kenya",
       "source_url": "https://saily.com/esim-kenya/",
-      "fetched_at": "2026-11-30T09:36:42.012Z",
+      "fetched_at": "2026-12-08T13:17:27.251Z",
       "currency": "USD",
       "plans": [
         {
@@ -19466,8 +19466,8 @@
     {
       "provider": "ubigi",
       "slug": "kenya",
-      "source_url": "https://cellulardata.ubigi.com/data-plans-and-coverage/ubigi-esim-data-plans/?destination=ken&wmc-currency=USD",
-      "fetched_at": "2026-11-29T14:20:23.732Z",
+      "source_url": "https://cellulardata.ubigi.com/esim-kenya/?wmc-currency=USD",
+      "fetched_at": "2026-12-08T13:26:31.713Z",
       "currency": "USD",
       "plans": [
         {
@@ -19532,7 +19532,7 @@
       "provider": "yesim",
       "slug": "kenya",
       "source_url": "https://yesim.app/country/kenya/",
-      "fetched_at": "2026-12-07T17:07:34.790Z",
+      "fetched_at": "2026-12-08T13:23:54.986Z",
       "currency": "USD",
       "plans": [
         {
@@ -19653,7 +19653,7 @@
       "provider": "airalo",
       "slug": "laos",
       "source_url": "https://www.airalo.com/api/v4/countries/laos",
-      "fetched_at": "2026-12-07T16:58:04.077Z",
+      "fetched_at": "2026-12-08T13:13:19.146Z",
       "currency": "USD",
       "plans": [
         {
@@ -19798,7 +19798,7 @@
       "provider": "holafly",
       "slug": "laos",
       "source_url": "https://esim.holafly.com/esim-laos/",
-      "fetched_at": "2026-12-07T17:00:08.849Z",
+      "fetched_at": "2026-12-08T13:15:21.396Z",
       "currency": "USD",
       "plans": [
         {
@@ -19895,7 +19895,7 @@
       "provider": "saily",
       "slug": "laos",
       "source_url": "https://saily.com/esim-laos/",
-      "fetched_at": "2026-11-30T09:37:03.974Z",
+      "fetched_at": "2026-12-08T13:17:49.321Z",
       "currency": "USD",
       "plans": [
         {
@@ -19944,7 +19944,7 @@
       "provider": "yesim",
       "slug": "laos",
       "source_url": "https://yesim.app/country/laos/",
-      "fetched_at": "2026-12-07T17:08:05.490Z",
+      "fetched_at": "2026-12-08T13:24:19.575Z",
       "currency": "USD",
       "plans": [
         {
@@ -20025,7 +20025,7 @@
       "provider": "airalo",
       "slug": "lebanon",
       "source_url": "https://www.airalo.com/api/v4/countries/lebanon",
-      "fetched_at": "2026-12-07T16:57:52.659Z",
+      "fetched_at": "2026-12-08T13:13:08.492Z",
       "currency": "USD",
       "plans": [
         {
@@ -20106,7 +20106,7 @@
       "provider": "airalo",
       "slug": "malaysia",
       "source_url": "https://www.airalo.com/api/v4/countries/malaysia",
-      "fetched_at": "2026-12-07T16:57:47.086Z",
+      "fetched_at": "2026-12-08T13:13:03.109Z",
       "currency": "USD",
       "plans": [
         {
@@ -20259,7 +20259,7 @@
       "provider": "holafly",
       "slug": "malaysia",
       "source_url": "https://esim.holafly.com/esim-malaysia/",
-      "fetched_at": "2026-12-07T16:59:54.511Z",
+      "fetched_at": "2026-12-08T13:15:07.291Z",
       "currency": "USD",
       "plans": [
         {
@@ -20356,7 +20356,7 @@
       "provider": "saily",
       "slug": "malaysia",
       "source_url": "https://saily.com/esim-malaysia/",
-      "fetched_at": "2026-11-30T09:36:46.189Z",
+      "fetched_at": "2026-12-08T13:17:31.181Z",
       "currency": "USD",
       "plans": [
         {
@@ -20476,65 +20476,33 @@
     {
       "provider": "ubigi",
       "slug": "malaysia",
-      "source_url": "https://cellulardata.ubigi.com/data-plans-and-coverage/ubigi-esim-data-plans/?destination=mys&wmc-currency=USD",
-      "fetched_at": "2026-11-29T14:20:28.525Z",
+      "source_url": "https://cellulardata.ubigi.com/esim-malaysia/?wmc-currency=USD",
+      "fetched_at": "2026-12-08T13:26:35.100Z",
       "currency": "USD",
       "plans": [
+        {
+          "data_gb": 1,
+          "unlimited": false,
+          "validity_days": 7,
+          "price": 4,
+          "plan_name": null,
+          "network": "Maxis / YTL / Simba / StarHub"
+        },
         {
           "data_gb": 3,
           "unlimited": false,
           "validity_days": 15,
-          "price": 6,
-          "plan_name": null,
-          "network": "Maxis / YTL"
-        },
-        {
-          "data_gb": 10,
-          "unlimited": false,
-          "validity_days": 7,
-          "price": 11,
-          "plan_name": null,
-          "network": "Maxis / YTL"
-        },
-        {
-          "data_gb": 10,
-          "unlimited": false,
-          "validity_days": 30,
           "price": 12,
           "plan_name": null,
-          "network": "Maxis / YTL"
+          "network": "Maxis / YTL / Simba / StarHub"
         },
         {
-          "data_gb": 25,
+          "data_gb": 10,
           "unlimited": false,
           "validity_days": 30,
-          "price": 22,
+          "price": 17,
           "plan_name": null,
-          "network": "Maxis / YTL"
-        },
-        {
-          "data_gb": null,
-          "unlimited": true,
-          "validity_days": 7,
-          "price": 19,
-          "plan_name": "Unlimited (fair use 20GB)",
-          "network": "Maxis / YTL"
-        },
-        {
-          "data_gb": null,
-          "unlimited": true,
-          "validity_days": 15,
-          "price": 29,
-          "plan_name": "Unlimited (fair use 30GB)",
-          "network": "Maxis / YTL"
-        },
-        {
-          "data_gb": null,
-          "unlimited": true,
-          "validity_days": 30,
-          "price": 49,
-          "plan_name": "Unlimited (fair use 60GB)",
-          "network": "Maxis / YTL"
+          "network": "Maxis / YTL / Simba / StarHub"
         }
       ]
     },
@@ -20542,7 +20510,7 @@
       "provider": "yesim",
       "slug": "malaysia",
       "source_url": "https://yesim.app/country/malaysia/",
-      "fetched_at": "2026-12-07T17:07:41.458Z",
+      "fetched_at": "2026-12-08T13:24:00.121Z",
       "currency": "USD",
       "plans": [
         {
@@ -20660,27 +20628,10 @@
       ]
     },
     {
-      "provider": "airalo",
-      "slug": "maldives",
-      "source_url": "https://www.airalo.com/api/v4/countries/maldives",
-      "fetched_at": "2026-11-28T14:11:26.063Z",
-      "currency": "USD",
-      "plans": [
-        {
-          "data_gb": 20,
-          "unlimited": false,
-          "validity_days": 30,
-          "price": 40,
-          "plan_name": "Maldives Tourist eSIM: 20 GB - 30 days",
-          "network": "Dhiraagu"
-        }
-      ]
-    },
-    {
       "provider": "holafly",
       "slug": "maldives",
       "source_url": "https://esim.holafly.com/esim-maldives/",
-      "fetched_at": "2026-12-07T17:00:24.420Z",
+      "fetched_at": "2026-12-08T13:15:36.608Z",
       "currency": "USD",
       "plans": [
         {
@@ -20761,7 +20712,7 @@
       "provider": "saily",
       "slug": "maldives",
       "source_url": "https://saily.com/esim-maldives/",
-      "fetched_at": "2026-11-30T09:37:24.755Z",
+      "fetched_at": "2026-12-08T13:18:09.701Z",
       "currency": "USD",
       "plans": [
         {
@@ -20777,8 +20728,8 @@
     {
       "provider": "ubigi",
       "slug": "maldives",
-      "source_url": "https://cellulardata.ubigi.com/data-plans-and-coverage/ubigi-esim-data-plans/?destination=mdv&wmc-currency=USD",
-      "fetched_at": "2026-11-29T14:21:15.901Z",
+      "source_url": "https://cellulardata.ubigi.com/esim-maldives/?wmc-currency=USD",
+      "fetched_at": "2026-12-08T13:27:07.792Z",
       "currency": "USD",
       "plans": [
         {
@@ -20795,7 +20746,7 @@
       "provider": "yesim",
       "slug": "maldives",
       "source_url": "https://yesim.app/country/maldives/",
-      "fetched_at": "2026-12-07T17:08:33.682Z",
+      "fetched_at": "2026-12-08T13:24:44.085Z",
       "currency": "USD",
       "plans": [
         {
@@ -20892,7 +20843,7 @@
       "provider": "airalo",
       "slug": "mexico",
       "source_url": "https://www.airalo.com/api/v4/countries/mexico",
-      "fetched_at": "2026-12-07T16:56:20.205Z",
+      "fetched_at": "2026-12-08T13:11:42.488Z",
       "currency": "USD",
       "plans": [
         {
@@ -21045,7 +20996,7 @@
       "provider": "holafly",
       "slug": "mexico",
       "source_url": "https://esim.holafly.com/esim-mexico/",
-      "fetched_at": "2026-12-07T16:58:44.356Z",
+      "fetched_at": "2026-12-08T13:13:58.178Z",
       "currency": "USD",
       "plans": [
         {
@@ -21142,7 +21093,7 @@
       "provider": "saily",
       "slug": "mexico",
       "source_url": "https://saily.com/esim-mexico/",
-      "fetched_at": "2026-11-30T09:35:14.260Z",
+      "fetched_at": "2026-12-08T13:16:01.065Z",
       "currency": "USD",
       "plans": [
         {
@@ -21262,8 +21213,8 @@
     {
       "provider": "ubigi",
       "slug": "mexico",
-      "source_url": "https://cellulardata.ubigi.com/data-plans-and-coverage/ubigi-esim-data-plans/?destination=mex&wmc-currency=USD",
-      "fetched_at": "2026-11-29T14:18:36.723Z",
+      "source_url": "https://cellulardata.ubigi.com/esim-mexico/?wmc-currency=USD",
+      "fetched_at": "2026-12-08T13:25:20.071Z",
       "currency": "USD",
       "plans": [
         {
@@ -21328,7 +21279,7 @@
       "provider": "yesim",
       "slug": "mexico",
       "source_url": "https://yesim.app/country/mexico/",
-      "fetched_at": "2026-12-07T17:05:28.798Z",
+      "fetched_at": "2026-12-08T13:22:10.373Z",
       "currency": "USD",
       "plans": [
         {
@@ -21449,7 +21400,7 @@
       "provider": "airalo",
       "slug": "morocco",
       "source_url": "https://www.airalo.com/api/v4/countries/morocco",
-      "fetched_at": "2026-12-07T16:57:12.503Z",
+      "fetched_at": "2026-12-08T13:12:31.230Z",
       "currency": "USD",
       "plans": [
         {
@@ -21602,7 +21553,7 @@
       "provider": "holafly",
       "slug": "morocco",
       "source_url": "https://esim.holafly.com/esim-morocco/",
-      "fetched_at": "2026-12-07T16:59:25.642Z",
+      "fetched_at": "2026-12-08T13:14:39.259Z",
       "currency": "USD",
       "plans": [
         {
@@ -21699,7 +21650,7 @@
       "provider": "saily",
       "slug": "morocco",
       "source_url": "https://saily.com/esim-morocco/",
-      "fetched_at": "2026-11-30T09:36:09.088Z",
+      "fetched_at": "2026-12-08T13:16:54.694Z",
       "currency": "USD",
       "plans": [
         {
@@ -21811,8 +21762,8 @@
     {
       "provider": "ubigi",
       "slug": "morocco",
-      "source_url": "https://cellulardata.ubigi.com/data-plans-and-coverage/ubigi-esim-data-plans/?destination=mar&wmc-currency=USD",
-      "fetched_at": "2026-11-29T14:19:42.840Z",
+      "source_url": "https://cellulardata.ubigi.com/esim-morocco/?wmc-currency=USD",
+      "fetched_at": "2026-12-08T13:26:03.982Z",
       "currency": "USD",
       "plans": [
         {
@@ -21885,7 +21836,7 @@
       "provider": "yesim",
       "slug": "morocco",
       "source_url": "https://yesim.app/country/morocco/",
-      "fetched_at": "2026-12-07T17:06:50.589Z",
+      "fetched_at": "2026-12-08T13:23:17.637Z",
       "currency": "USD",
       "plans": [
         {
@@ -22014,7 +21965,7 @@
       "provider": "airalo",
       "slug": "netherlands",
       "source_url": "https://www.airalo.com/api/v4/countries/netherlands",
-      "fetched_at": "2026-12-07T16:58:32.184Z",
+      "fetched_at": "2026-12-08T13:13:45.975Z",
       "currency": "USD",
       "plans": [
         {
@@ -22167,7 +22118,7 @@
       "provider": "holafly",
       "slug": "netherlands",
       "source_url": "https://esim.holafly.com/esim-netherlands/",
-      "fetched_at": "2026-12-07T17:00:31.990Z",
+      "fetched_at": "2026-12-08T13:15:44.235Z",
       "currency": "USD",
       "plans": [
         {
@@ -22264,7 +22215,7 @@
       "provider": "saily",
       "slug": "netherlands",
       "source_url": "https://saily.com/esim-netherlands/",
-      "fetched_at": "2026-11-30T09:37:34.918Z",
+      "fetched_at": "2026-12-08T13:18:19.876Z",
       "currency": "USD",
       "plans": [
         {
@@ -22384,8 +22335,8 @@
     {
       "provider": "ubigi",
       "slug": "netherlands",
-      "source_url": "https://cellulardata.ubigi.com/data-plans-and-coverage/ubigi-esim-data-plans/?destination=nld&wmc-currency=USD",
-      "fetched_at": "2026-11-29T14:21:29.977Z",
+      "source_url": "https://cellulardata.ubigi.com/esim-netherlands/?wmc-currency=USD",
+      "fetched_at": "2026-12-08T13:27:15.924Z",
       "currency": "USD",
       "plans": [
         {
@@ -22458,7 +22409,7 @@
       "provider": "yesim",
       "slug": "netherlands",
       "source_url": "https://yesim.app/country/netherlands/",
-      "fetched_at": "2026-12-07T17:08:48.352Z",
+      "fetched_at": "2026-12-08T13:24:56.681Z",
       "currency": "USD",
       "plans": [
         {
@@ -22579,7 +22530,7 @@
       "provider": "airalo",
       "slug": "new-zealand",
       "source_url": "https://www.airalo.com/api/v4/countries/new-zealand",
-      "fetched_at": "2026-12-07T16:56:59.388Z",
+      "fetched_at": "2026-12-08T13:12:18.771Z",
       "currency": "USD",
       "plans": [
         {
@@ -22732,7 +22683,7 @@
       "provider": "holafly",
       "slug": "new-zealand",
       "source_url": "https://esim.holafly.com/esim-new-zealand/",
-      "fetched_at": "2026-12-07T16:59:14.637Z",
+      "fetched_at": "2026-12-08T13:14:28.614Z",
       "currency": "USD",
       "plans": [
         {
@@ -22829,7 +22780,7 @@
       "provider": "saily",
       "slug": "new-zealand",
       "source_url": "https://saily.com/esim-new-zealand/",
-      "fetched_at": "2026-11-30T09:35:54.777Z",
+      "fetched_at": "2026-12-08T13:16:40.362Z",
       "currency": "USD",
       "plans": [
         {
@@ -22949,8 +22900,8 @@
     {
       "provider": "ubigi",
       "slug": "new-zealand",
-      "source_url": "https://cellulardata.ubigi.com/data-plans-and-coverage/ubigi-esim-data-plans/?destination=nzl&wmc-currency=USD",
-      "fetched_at": "2026-11-29T14:19:24.597Z",
+      "source_url": "https://cellulardata.ubigi.com/esim-new-zealand/?wmc-currency=USD",
+      "fetched_at": "2026-12-08T13:25:52.565Z",
       "currency": "USD",
       "plans": [
         {
@@ -23015,7 +22966,7 @@
       "provider": "yesim",
       "slug": "new-zealand",
       "source_url": "https://yesim.app/country/new-zealand/",
-      "fetched_at": "2026-12-07T17:06:30.600Z",
+      "fetched_at": "2026-12-08T13:23:00.988Z",
       "currency": "USD",
       "plans": [
         {
@@ -23136,7 +23087,7 @@
       "provider": "airalo",
       "slug": "norway",
       "source_url": "https://www.airalo.com/api/v4/countries/norway",
-      "fetched_at": "2026-12-07T16:57:28.062Z",
+      "fetched_at": "2026-12-08T13:12:45.712Z",
       "currency": "USD",
       "plans": [
         {
@@ -23289,7 +23240,7 @@
       "provider": "holafly",
       "slug": "norway",
       "source_url": "https://esim.holafly.com/esim-norway/",
-      "fetched_at": "2026-12-07T16:59:38.660Z",
+      "fetched_at": "2026-12-08T13:14:51.793Z",
       "currency": "USD",
       "plans": [
         {
@@ -23386,7 +23337,7 @@
       "provider": "saily",
       "slug": "norway",
       "source_url": "https://saily.com/esim-norway/",
-      "fetched_at": "2026-11-30T09:36:25.587Z",
+      "fetched_at": "2026-12-08T13:17:10.950Z",
       "currency": "USD",
       "plans": [
         {
@@ -23506,8 +23457,8 @@
     {
       "provider": "ubigi",
       "slug": "norway",
-      "source_url": "https://cellulardata.ubigi.com/data-plans-and-coverage/ubigi-esim-data-plans/?destination=nor&wmc-currency=USD",
-      "fetched_at": "2026-11-29T14:20:02.621Z",
+      "source_url": "https://cellulardata.ubigi.com/esim-norway/?wmc-currency=USD",
+      "fetched_at": "2026-12-08T13:26:17.744Z",
       "currency": "USD",
       "plans": [
         {
@@ -23580,7 +23531,7 @@
       "provider": "yesim",
       "slug": "norway",
       "source_url": "https://yesim.app/country/norway/",
-      "fetched_at": "2026-12-07T17:07:12.246Z",
+      "fetched_at": "2026-12-08T13:23:36.100Z",
       "currency": "USD",
       "plans": [
         {
@@ -23701,7 +23652,7 @@
       "provider": "airalo",
       "slug": "pakistan",
       "source_url": "https://www.airalo.com/api/v4/countries/pakistan",
-      "fetched_at": "2026-12-07T16:57:45.249Z",
+      "fetched_at": "2026-12-08T13:13:01.367Z",
       "currency": "USD",
       "plans": [
         {
@@ -23846,7 +23797,7 @@
       "provider": "holafly",
       "slug": "pakistan",
       "source_url": "https://esim.holafly.com/esim-pakistan/",
-      "fetched_at": "2026-12-07T16:59:52.998Z",
+      "fetched_at": "2026-12-08T13:15:05.768Z",
       "currency": "USD",
       "plans": [
         {
@@ -23943,7 +23894,7 @@
       "provider": "saily",
       "slug": "pakistan",
       "source_url": "https://saily.com/esim-pakistan/",
-      "fetched_at": "2026-11-30T09:36:44.209Z",
+      "fetched_at": "2026-12-08T13:17:29.208Z",
       "currency": "USD",
       "plans": [
         {
@@ -24063,8 +24014,8 @@
     {
       "provider": "ubigi",
       "slug": "pakistan",
-      "source_url": "https://cellulardata.ubigi.com/data-plans-and-coverage/ubigi-esim-data-plans/?destination=pak&wmc-currency=USD",
-      "fetched_at": "2026-11-29T14:20:25.649Z",
+      "source_url": "https://cellulardata.ubigi.com/esim-pakistan/?wmc-currency=USD",
+      "fetched_at": "2026-12-08T13:26:33.484Z",
       "currency": "USD",
       "plans": [
         {
@@ -24137,7 +24088,7 @@
       "provider": "yesim",
       "slug": "pakistan",
       "source_url": "https://yesim.app/country/pakistan/",
-      "fetched_at": "2026-12-07T17:07:37.583Z",
+      "fetched_at": "2026-12-08T13:23:57.534Z",
       "currency": "USD",
       "plans": [
         {
@@ -24266,7 +24217,7 @@
       "provider": "airalo",
       "slug": "panama",
       "source_url": "https://www.airalo.com/api/v4/countries/panama",
-      "fetched_at": "2026-12-07T16:57:26.151Z",
+      "fetched_at": "2026-12-08T13:12:43.987Z",
       "currency": "USD",
       "plans": [
         {
@@ -24411,7 +24362,7 @@
       "provider": "holafly",
       "slug": "panama",
       "source_url": "https://esim.holafly.com/esim-panama/",
-      "fetched_at": "2026-12-07T16:59:37.125Z",
+      "fetched_at": "2026-12-08T13:14:50.275Z",
       "currency": "USD",
       "plans": [
         {
@@ -24508,7 +24459,7 @@
       "provider": "saily",
       "slug": "panama",
       "source_url": "https://saily.com/esim-panama/",
-      "fetched_at": "2026-11-30T09:36:23.670Z",
+      "fetched_at": "2026-12-08T13:17:08.833Z",
       "currency": "USD",
       "plans": [
         {
@@ -24548,8 +24499,8 @@
     {
       "provider": "ubigi",
       "slug": "panama",
-      "source_url": "https://cellulardata.ubigi.com/data-plans-and-coverage/ubigi-esim-data-plans/?destination=pan&wmc-currency=USD",
-      "fetched_at": "2026-11-29T14:19:59.737Z",
+      "source_url": "https://cellulardata.ubigi.com/esim-panama/?wmc-currency=USD",
+      "fetched_at": "2026-12-08T13:26:16.119Z",
       "currency": "USD",
       "plans": [
         {
@@ -24614,7 +24565,7 @@
       "provider": "yesim",
       "slug": "panama",
       "source_url": "https://yesim.app/country/panama/",
-      "fetched_at": "2026-12-07T17:07:08.739Z",
+      "fetched_at": "2026-12-08T13:23:33.294Z",
       "currency": "USD",
       "plans": [
         {
@@ -24695,7 +24646,7 @@
       "provider": "airalo",
       "slug": "peru",
       "source_url": "https://www.airalo.com/api/v4/countries/peru",
-      "fetched_at": "2026-12-07T16:57:06.901Z",
+      "fetched_at": "2026-12-08T13:12:25.898Z",
       "currency": "USD",
       "plans": [
         {
@@ -24840,7 +24791,7 @@
       "provider": "holafly",
       "slug": "peru",
       "source_url": "https://esim.holafly.com/esim-peru/",
-      "fetched_at": "2026-12-07T16:59:21.102Z",
+      "fetched_at": "2026-12-08T13:14:34.709Z",
       "currency": "USD",
       "plans": [
         {
@@ -24937,7 +24888,7 @@
       "provider": "saily",
       "slug": "peru",
       "source_url": "https://saily.com/esim-peru/",
-      "fetched_at": "2026-11-30T09:36:02.898Z",
+      "fetched_at": "2026-12-08T13:16:48.707Z",
       "currency": "USD",
       "plans": [
         {
@@ -25057,8 +25008,8 @@
     {
       "provider": "ubigi",
       "slug": "peru",
-      "source_url": "https://cellulardata.ubigi.com/data-plans-and-coverage/ubigi-esim-data-plans/?destination=per&wmc-currency=USD",
-      "fetched_at": "2026-11-29T14:19:35.302Z",
+      "source_url": "https://cellulardata.ubigi.com/esim-peru/?wmc-currency=USD",
+      "fetched_at": "2026-12-08T13:25:59.081Z",
       "currency": "USD",
       "plans": [
         {
@@ -25123,7 +25074,7 @@
       "provider": "yesim",
       "slug": "peru",
       "source_url": "https://yesim.app/country/peru/",
-      "fetched_at": "2026-12-07T17:06:41.774Z",
+      "fetched_at": "2026-12-08T13:23:10.301Z",
       "currency": "USD",
       "plans": [
         {
@@ -25204,7 +25155,7 @@
       "provider": "airalo",
       "slug": "philippines",
       "source_url": "https://www.airalo.com/api/v4/countries/philippines",
-      "fetched_at": "2026-12-07T16:56:27.765Z",
+      "fetched_at": "2026-12-08T13:11:49.444Z",
       "currency": "USD",
       "plans": [
         {
@@ -25357,7 +25308,7 @@
       "provider": "holafly",
       "slug": "philippines",
       "source_url": "https://esim.holafly.com/esim-philippines/",
-      "fetched_at": "2026-12-07T16:58:50.418Z",
+      "fetched_at": "2026-12-08T13:14:04.250Z",
       "currency": "USD",
       "plans": [
         {
@@ -25454,7 +25405,7 @@
       "provider": "saily",
       "slug": "philippines",
       "source_url": "https://saily.com/esim-philippines/",
-      "fetched_at": "2026-11-30T09:35:22.786Z",
+      "fetched_at": "2026-12-08T13:16:09.026Z",
       "currency": "USD",
       "plans": [
         {
@@ -25574,8 +25525,8 @@
     {
       "provider": "ubigi",
       "slug": "philippines",
-      "source_url": "https://cellulardata.ubigi.com/data-plans-and-coverage/ubigi-esim-data-plans/?destination=phl&wmc-currency=USD",
-      "fetched_at": "2026-11-29T14:18:46.314Z",
+      "source_url": "https://cellulardata.ubigi.com/esim-philippines/?wmc-currency=USD",
+      "fetched_at": "2026-12-08T13:25:26.608Z",
       "currency": "USD",
       "plans": [
         {
@@ -25648,7 +25599,7 @@
       "provider": "yesim",
       "slug": "philippines",
       "source_url": "https://yesim.app/country/philippines/",
-      "fetched_at": "2026-12-07T17:05:42.797Z",
+      "fetched_at": "2026-12-08T13:22:20.884Z",
       "currency": "USD",
       "plans": [
         {
@@ -25777,7 +25728,7 @@
       "provider": "airalo",
       "slug": "poland",
       "source_url": "https://www.airalo.com/api/v4/countries/poland",
-      "fetched_at": "2026-12-07T16:58:28.432Z",
+      "fetched_at": "2026-12-08T13:13:42.471Z",
       "currency": "USD",
       "plans": [
         {
@@ -25930,7 +25881,7 @@
       "provider": "holafly",
       "slug": "poland",
       "source_url": "https://esim.holafly.com/esim-poland/",
-      "fetched_at": "2026-12-07T17:00:28.961Z",
+      "fetched_at": "2026-12-08T13:15:41.179Z",
       "currency": "USD",
       "plans": [
         {
@@ -26027,7 +25978,7 @@
       "provider": "saily",
       "slug": "poland",
       "source_url": "https://saily.com/esim-poland/",
-      "fetched_at": "2026-11-30T09:37:30.819Z",
+      "fetched_at": "2026-12-08T13:18:15.792Z",
       "currency": "USD",
       "plans": [
         {
@@ -26147,8 +26098,8 @@
     {
       "provider": "ubigi",
       "slug": "poland",
-      "source_url": "https://cellulardata.ubigi.com/data-plans-and-coverage/ubigi-esim-data-plans/?destination=pol&wmc-currency=USD",
-      "fetched_at": "2026-11-29T14:21:24.409Z",
+      "source_url": "https://cellulardata.ubigi.com/esim-poland/?wmc-currency=USD",
+      "fetched_at": "2026-12-08T13:27:12.663Z",
       "currency": "USD",
       "plans": [
         {
@@ -26213,7 +26164,7 @@
       "provider": "yesim",
       "slug": "poland",
       "source_url": "https://yesim.app/country/poland/",
-      "fetched_at": "2026-12-07T17:08:42.248Z",
+      "fetched_at": "2026-12-08T13:24:51.465Z",
       "currency": "USD",
       "plans": [
         {
@@ -26334,7 +26285,7 @@
       "provider": "airalo",
       "slug": "portugal",
       "source_url": "https://www.airalo.com/api/v4/countries/portugal",
-      "fetched_at": "2026-12-07T16:56:41.280Z",
+      "fetched_at": "2026-12-08T13:12:01.833Z",
       "currency": "USD",
       "plans": [
         {
@@ -26487,7 +26438,7 @@
       "provider": "holafly",
       "slug": "portugal",
       "source_url": "https://esim.holafly.com/esim-portugal/",
-      "fetched_at": "2026-12-07T16:59:01.011Z",
+      "fetched_at": "2026-12-08T13:14:14.917Z",
       "currency": "USD",
       "plans": [
         {
@@ -26584,7 +26535,7 @@
       "provider": "saily",
       "slug": "portugal",
       "source_url": "https://saily.com/esim-portugal/",
-      "fetched_at": "2026-11-30T09:35:36.910Z",
+      "fetched_at": "2026-12-08T13:16:22.579Z",
       "currency": "USD",
       "plans": [
         {
@@ -26704,8 +26655,8 @@
     {
       "provider": "ubigi",
       "slug": "portugal",
-      "source_url": "https://cellulardata.ubigi.com/data-plans-and-coverage/ubigi-esim-data-plans/?destination=prt&wmc-currency=USD",
-      "fetched_at": "2026-11-29T14:19:02.272Z",
+      "source_url": "https://cellulardata.ubigi.com/esim-portugal/?wmc-currency=USD",
+      "fetched_at": "2026-12-08T13:25:37.952Z",
       "currency": "USD",
       "plans": [
         {
@@ -26778,7 +26729,7 @@
       "provider": "yesim",
       "slug": "portugal",
       "source_url": "https://yesim.app/country/portugal/",
-      "fetched_at": "2026-12-07T17:06:04.521Z",
+      "fetched_at": "2026-12-08T13:22:38.375Z",
       "currency": "USD",
       "plans": [
         {
@@ -26899,7 +26850,7 @@
       "provider": "holafly",
       "slug": "puerto-rico",
       "source_url": "https://esim.holafly.com/esim-puerto-rico/",
-      "fetched_at": "2026-12-07T17:00:17.957Z",
+      "fetched_at": "2026-12-08T13:15:30.536Z",
       "currency": "USD",
       "plans": [
         {
@@ -26996,7 +26947,7 @@
       "provider": "saily",
       "slug": "puerto-rico",
       "source_url": "https://saily.com/esim-puerto-rico/",
-      "fetched_at": "2026-11-30T09:37:16.326Z",
+      "fetched_at": "2026-12-08T13:18:01.716Z",
       "currency": "USD",
       "plans": [
         {
@@ -27042,10 +26993,107 @@
       ]
     },
     {
+      "provider": "ubigi",
+      "slug": "puerto-rico",
+      "source_url": "https://cellulardata.ubigi.com/esim-puerto-rico/?wmc-currency=USD",
+      "fetched_at": "2026-12-08T13:27:01.299Z",
+      "currency": "USD",
+      "plans": [
+        {
+          "data_gb": 1,
+          "unlimited": false,
+          "validity_days": 7,
+          "price": 4,
+          "plan_name": null,
+          "network": "T-Mobile"
+        },
+        {
+          "data_gb": 3,
+          "unlimited": false,
+          "validity_days": 15,
+          "price": 7,
+          "plan_name": null,
+          "network": "T-Mobile"
+        },
+        {
+          "data_gb": 10,
+          "unlimited": false,
+          "validity_days": 7,
+          "price": 12,
+          "plan_name": null,
+          "network": "T-Mobile"
+        },
+        {
+          "data_gb": 10,
+          "unlimited": false,
+          "validity_days": 30,
+          "price": 14,
+          "plan_name": null,
+          "network": "T-Mobile"
+        },
+        {
+          "data_gb": 25,
+          "unlimited": false,
+          "validity_days": 30,
+          "price": 32,
+          "plan_name": null,
+          "network": "T-Mobile"
+        },
+        {
+          "data_gb": 50,
+          "unlimited": false,
+          "validity_days": 30,
+          "price": 44,
+          "plan_name": null,
+          "network": "T-Mobile"
+        },
+        {
+          "data_gb": 200,
+          "unlimited": false,
+          "validity_days": 360,
+          "price": 180,
+          "plan_name": null,
+          "network": "T-Mobile"
+        },
+        {
+          "data_gb": null,
+          "unlimited": true,
+          "validity_days": 1,
+          "price": 8,
+          "plan_name": "Unlimited (fair use 7GB)",
+          "network": "T-Mobile"
+        },
+        {
+          "data_gb": null,
+          "unlimited": true,
+          "validity_days": 7,
+          "price": 23,
+          "plan_name": "Unlimited (fair use 25GB)",
+          "network": "T-Mobile"
+        },
+        {
+          "data_gb": null,
+          "unlimited": true,
+          "validity_days": 15,
+          "price": 39,
+          "plan_name": "Unlimited (fair use 30GB)",
+          "network": "T-Mobile"
+        },
+        {
+          "data_gb": null,
+          "unlimited": true,
+          "validity_days": 30,
+          "price": 62,
+          "plan_name": "Unlimited (fair use 60GB)",
+          "network": "T-Mobile"
+        }
+      ]
+    },
+    {
       "provider": "yesim",
       "slug": "puerto-rico",
       "source_url": "https://yesim.app/country/puerto-rico/",
-      "fetched_at": "2026-12-07T17:08:22.013Z",
+      "fetched_at": "2026-12-08T13:24:34.074Z",
       "currency": "USD",
       "plans": [
         {
@@ -27134,7 +27182,7 @@
       "provider": "airalo",
       "slug": "qatar",
       "source_url": "https://www.airalo.com/api/v4/countries/qatar",
-      "fetched_at": "2026-12-07T16:58:30.281Z",
+      "fetched_at": "2026-12-08T13:13:44.225Z",
       "currency": "USD",
       "plans": [
         {
@@ -27279,7 +27327,7 @@
       "provider": "holafly",
       "slug": "qatar",
       "source_url": "https://esim.holafly.com/esim-qatar/",
-      "fetched_at": "2026-12-07T17:00:30.475Z",
+      "fetched_at": "2026-12-08T13:15:42.709Z",
       "currency": "USD",
       "plans": [
         {
@@ -27360,7 +27408,7 @@
       "provider": "saily",
       "slug": "qatar",
       "source_url": "https://saily.com/esim-qatar/",
-      "fetched_at": "2026-11-30T09:37:32.916Z",
+      "fetched_at": "2026-12-08T13:18:17.907Z",
       "currency": "USD",
       "plans": [
         {
@@ -27408,8 +27456,8 @@
     {
       "provider": "ubigi",
       "slug": "qatar",
-      "source_url": "https://cellulardata.ubigi.com/data-plans-and-coverage/ubigi-esim-data-plans/?destination=qat&wmc-currency=USD",
-      "fetched_at": "2026-11-29T14:21:27.183Z",
+      "source_url": "https://cellulardata.ubigi.com/esim-qatar/?wmc-currency=USD",
+      "fetched_at": "2026-12-08T13:27:14.303Z",
       "currency": "USD",
       "plans": [
         {
@@ -27450,7 +27498,7 @@
       "provider": "yesim",
       "slug": "qatar",
       "source_url": "https://yesim.app/country/qatar/",
-      "fetched_at": "2026-12-07T17:08:44.989Z",
+      "fetched_at": "2026-12-08T13:24:54.081Z",
       "currency": "USD",
       "plans": [
         {
@@ -27579,7 +27627,7 @@
       "provider": "airalo",
       "slug": "romania",
       "source_url": "https://www.airalo.com/api/v4/countries/romania",
-      "fetched_at": "2026-12-07T16:58:07.853Z",
+      "fetched_at": "2026-12-08T13:13:22.767Z",
       "currency": "USD",
       "plans": [
         {
@@ -27724,7 +27772,7 @@
       "provider": "holafly",
       "slug": "romania",
       "source_url": "https://esim.holafly.com/esim-romania/",
-      "fetched_at": "2026-12-07T17:00:11.880Z",
+      "fetched_at": "2026-12-08T13:15:24.437Z",
       "currency": "USD",
       "plans": [
         {
@@ -27821,7 +27869,7 @@
       "provider": "saily",
       "slug": "romania",
       "source_url": "https://saily.com/esim-romania/",
-      "fetched_at": "2026-11-30T09:37:07.972Z",
+      "fetched_at": "2026-12-08T13:17:53.493Z",
       "currency": "USD",
       "plans": [
         {
@@ -27941,8 +27989,8 @@
     {
       "provider": "ubigi",
       "slug": "romania",
-      "source_url": "https://cellulardata.ubigi.com/data-plans-and-coverage/ubigi-esim-data-plans/?destination=rou&wmc-currency=USD",
-      "fetched_at": "2026-11-29T14:20:55.382Z",
+      "source_url": "https://cellulardata.ubigi.com/esim-romania/?wmc-currency=USD",
+      "fetched_at": "2026-12-08T13:26:54.790Z",
       "currency": "USD",
       "plans": [
         {
@@ -27999,7 +28047,7 @@
       "provider": "yesim",
       "slug": "romania",
       "source_url": "https://yesim.app/country/romania/",
-      "fetched_at": "2026-12-07T17:08:11.995Z",
+      "fetched_at": "2026-12-08T13:24:24.836Z",
       "currency": "USD",
       "plans": [
         {
@@ -28120,7 +28168,7 @@
       "provider": "holafly",
       "slug": "russia",
       "source_url": "https://esim.holafly.com/esim-russia/",
-      "fetched_at": "2026-12-07T17:00:16.435Z",
+      "fetched_at": "2026-12-08T13:15:29.007Z",
       "currency": "USD",
       "plans": [
         {
@@ -28216,8 +28264,8 @@
     {
       "provider": "ubigi",
       "slug": "russia",
-      "source_url": "https://cellulardata.ubigi.com/data-plans-and-coverage/ubigi-esim-data-plans/?destination=rus&wmc-currency=USD",
-      "fetched_at": "2026-11-29T14:21:03.217Z",
+      "source_url": "https://cellulardata.ubigi.com/esim-russia/?wmc-currency=USD",
+      "fetched_at": "2026-12-08T13:26:59.685Z",
       "currency": "USD",
       "plans": [
         {
@@ -28298,7 +28346,7 @@
       "provider": "yesim",
       "slug": "russia",
       "source_url": "https://yesim.app/country/russia/",
-      "fetched_at": "2026-12-07T17:08:19.897Z",
+      "fetched_at": "2026-12-08T13:24:32.044Z",
       "currency": "USD",
       "plans": [
         {
@@ -28419,7 +28467,7 @@
       "provider": "airalo",
       "slug": "saudi-arabia",
       "source_url": "https://www.airalo.com/api/v4/countries/saudi-arabia",
-      "fetched_at": "2026-12-07T16:57:31.834Z",
+      "fetched_at": "2026-12-08T13:12:49.193Z",
       "currency": "USD",
       "plans": [
         {
@@ -28564,7 +28612,7 @@
       "provider": "holafly",
       "slug": "saudi-arabia",
       "source_url": "https://esim.holafly.com/esim-saudi-arabia/",
-      "fetched_at": "2026-12-07T16:59:41.698Z",
+      "fetched_at": "2026-12-08T13:14:54.845Z",
       "currency": "USD",
       "plans": [
         {
@@ -28661,7 +28709,7 @@
       "provider": "saily",
       "slug": "saudi-arabia",
       "source_url": "https://saily.com/esim-saudi-arabia/",
-      "fetched_at": "2026-11-30T09:36:29.746Z",
+      "fetched_at": "2026-12-08T13:17:15.149Z",
       "currency": "USD",
       "plans": [
         {
@@ -28781,8 +28829,8 @@
     {
       "provider": "ubigi",
       "slug": "saudi-arabia",
-      "source_url": "https://cellulardata.ubigi.com/data-plans-and-coverage/ubigi-esim-data-plans/?destination=sau&wmc-currency=USD",
-      "fetched_at": "2026-11-29T14:20:08.310Z",
+      "source_url": "https://cellulardata.ubigi.com/esim-saudi-arabia/?wmc-currency=USD",
+      "fetched_at": "2026-12-08T13:26:21.020Z",
       "currency": "USD",
       "plans": [
         {
@@ -28855,7 +28903,7 @@
       "provider": "yesim",
       "slug": "saudi-arabia",
       "source_url": "https://yesim.app/country/saudi-arabia/",
-      "fetched_at": "2026-12-07T17:07:18.192Z",
+      "fetched_at": "2026-12-08T13:23:41.326Z",
       "currency": "USD",
       "plans": [
         {
@@ -28984,7 +29032,7 @@
       "provider": "airalo",
       "slug": "singapore",
       "source_url": "https://www.airalo.com/api/v4/countries/singapore",
-      "fetched_at": "2026-12-07T16:56:52.604Z",
+      "fetched_at": "2026-12-08T13:12:12.379Z",
       "currency": "USD",
       "plans": [
         {
@@ -29137,7 +29185,7 @@
       "provider": "holafly",
       "slug": "singapore",
       "source_url": "https://esim.holafly.com/esim-singapore/",
-      "fetched_at": "2026-12-07T16:59:10.094Z",
+      "fetched_at": "2026-12-08T13:14:24.044Z",
       "currency": "USD",
       "plans": [
         {
@@ -29234,7 +29282,7 @@
       "provider": "saily",
       "slug": "singapore",
       "source_url": "https://saily.com/esim-singapore/",
-      "fetched_at": "2026-11-30T09:35:49.216Z",
+      "fetched_at": "2026-12-08T13:16:34.860Z",
       "currency": "USD",
       "plans": [
         {
@@ -29354,8 +29402,8 @@
     {
       "provider": "ubigi",
       "slug": "singapore",
-      "source_url": "https://cellulardata.ubigi.com/data-plans-and-coverage/ubigi-esim-data-plans/?destination=sgp&wmc-currency=USD",
-      "fetched_at": "2026-11-29T14:19:17.384Z",
+      "source_url": "https://cellulardata.ubigi.com/esim-singapore/?wmc-currency=USD",
+      "fetched_at": "2026-12-08T13:25:47.701Z",
       "currency": "USD",
       "plans": [
         {
@@ -29428,7 +29476,7 @@
       "provider": "yesim",
       "slug": "singapore",
       "source_url": "https://yesim.app/country/singapore/",
-      "fetched_at": "2026-12-07T17:06:22.118Z",
+      "fetched_at": "2026-12-08T13:22:53.879Z",
       "currency": "USD",
       "plans": [
         {
@@ -29549,7 +29597,7 @@
       "provider": "airalo",
       "slug": "south-africa",
       "source_url": "https://www.airalo.com/api/v4/countries/south-africa",
-      "fetched_at": "2026-12-07T16:57:18.384Z",
+      "fetched_at": "2026-12-08T13:12:36.749Z",
       "currency": "USD",
       "plans": [
         {
@@ -29702,7 +29750,7 @@
       "provider": "holafly",
       "slug": "south-africa",
       "source_url": "https://esim.holafly.com/esim-south-africa/",
-      "fetched_at": "2026-12-07T16:59:30.184Z",
+      "fetched_at": "2026-12-08T13:14:43.837Z",
       "currency": "USD",
       "plans": [
         {
@@ -29799,7 +29847,7 @@
       "provider": "saily",
       "slug": "south-africa",
       "source_url": "https://saily.com/esim-south-africa/",
-      "fetched_at": "2026-11-30T09:36:15.238Z",
+      "fetched_at": "2026-12-08T13:17:00.748Z",
       "currency": "USD",
       "plans": [
         {
@@ -29919,8 +29967,8 @@
     {
       "provider": "ubigi",
       "slug": "south-africa",
-      "source_url": "https://cellulardata.ubigi.com/data-plans-and-coverage/ubigi-esim-data-plans/?destination=zaf&wmc-currency=USD",
-      "fetched_at": "2026-11-29T14:19:51.456Z",
+      "source_url": "https://cellulardata.ubigi.com/esim-south-africa/?wmc-currency=USD",
+      "fetched_at": "2026-12-08T13:26:08.806Z",
       "currency": "USD",
       "plans": [
         {
@@ -30001,7 +30049,7 @@
       "provider": "yesim",
       "slug": "south-africa",
       "source_url": "https://yesim.app/country/south-africa/",
-      "fetched_at": "2026-12-07T17:06:58.794Z",
+      "fetched_at": "2026-12-08T13:23:24.889Z",
       "currency": "USD",
       "plans": [
         {
@@ -30074,7 +30122,7 @@
       "provider": "airalo",
       "slug": "south-korea",
       "source_url": "https://www.airalo.com/api/v4/countries/south-korea",
-      "fetched_at": "2026-12-07T16:56:45.005Z",
+      "fetched_at": "2026-12-08T13:12:05.332Z",
       "currency": "USD",
       "plans": [
         {
@@ -30227,7 +30275,7 @@
       "provider": "holafly",
       "slug": "south-korea",
       "source_url": "https://esim.holafly.com/esim-south-korea/",
-      "fetched_at": "2026-12-07T16:59:04.041Z",
+      "fetched_at": "2026-12-08T13:14:17.951Z",
       "currency": "USD",
       "plans": [
         {
@@ -30324,7 +30372,7 @@
       "provider": "saily",
       "slug": "south-korea",
       "source_url": "https://saily.com/esim-south-korea/",
-      "fetched_at": "2026-11-30T09:35:41.037Z",
+      "fetched_at": "2026-12-08T13:16:26.664Z",
       "currency": "USD",
       "plans": [
         {
@@ -30444,8 +30492,8 @@
     {
       "provider": "ubigi",
       "slug": "south-korea",
-      "source_url": "https://cellulardata.ubigi.com/data-plans-and-coverage/ubigi-esim-data-plans/?destination=kor&wmc-currency=USD",
-      "fetched_at": "2026-11-29T14:19:07.037Z",
+      "source_url": "https://cellulardata.ubigi.com/esim-south-korea/?wmc-currency=USD",
+      "fetched_at": "2026-12-08T13:25:41.193Z",
       "currency": "USD",
       "plans": [
         {
@@ -30518,7 +30566,7 @@
       "provider": "yesim",
       "slug": "south-korea",
       "source_url": "https://yesim.app/country/south-korea/",
-      "fetched_at": "2026-12-07T17:06:10.454Z",
+      "fetched_at": "2026-12-08T13:22:43.529Z",
       "currency": "USD",
       "plans": [
         {
@@ -30631,7 +30679,7 @@
       "provider": "airalo",
       "slug": "spain",
       "source_url": "https://www.airalo.com/api/v4/countries/spain",
-      "fetched_at": "2026-12-07T16:56:25.849Z",
+      "fetched_at": "2026-12-08T13:11:47.708Z",
       "currency": "USD",
       "plans": [
         {
@@ -30784,7 +30832,7 @@
       "provider": "holafly",
       "slug": "spain",
       "source_url": "https://esim.holafly.com/esim-spain/",
-      "fetched_at": "2026-12-07T16:58:48.900Z",
+      "fetched_at": "2026-12-08T13:14:02.729Z",
       "currency": "USD",
       "plans": [
         {
@@ -30881,7 +30929,7 @@
       "provider": "saily",
       "slug": "spain",
       "source_url": "https://saily.com/esim-spain/",
-      "fetched_at": "2026-11-30T09:35:20.795Z",
+      "fetched_at": "2026-12-08T13:16:07.048Z",
       "currency": "USD",
       "plans": [
         {
@@ -31001,8 +31049,8 @@
     {
       "provider": "ubigi",
       "slug": "spain",
-      "source_url": "https://cellulardata.ubigi.com/data-plans-and-coverage/ubigi-esim-data-plans/?destination=esp&wmc-currency=USD",
-      "fetched_at": "2026-11-29T14:18:44.397Z",
+      "source_url": "https://cellulardata.ubigi.com/esim-spain/?wmc-currency=USD",
+      "fetched_at": "2026-12-08T13:25:24.943Z",
       "currency": "USD",
       "plans": [
         {
@@ -31075,7 +31123,7 @@
       "provider": "yesim",
       "slug": "spain",
       "source_url": "https://yesim.app/country/spain/",
-      "fetched_at": "2026-12-07T17:05:39.327Z",
+      "fetched_at": "2026-12-08T13:22:18.196Z",
       "currency": "USD",
       "plans": [
         {
@@ -31196,7 +31244,7 @@
       "provider": "airalo",
       "slug": "sri-lanka",
       "source_url": "https://www.airalo.com/api/v4/countries/sri-lanka",
-      "fetched_at": "2026-12-07T16:58:05.976Z",
+      "fetched_at": "2026-12-08T13:13:20.950Z",
       "currency": "USD",
       "plans": [
         {
@@ -31349,7 +31397,7 @@
       "provider": "holafly",
       "slug": "sri-lanka",
       "source_url": "https://esim.holafly.com/esim-sri-lanka/",
-      "fetched_at": "2026-12-07T17:00:10.365Z",
+      "fetched_at": "2026-12-08T13:15:22.912Z",
       "currency": "USD",
       "plans": [
         {
@@ -31446,7 +31494,7 @@
       "provider": "saily",
       "slug": "sri-lanka",
       "source_url": "https://saily.com/esim-sri-lanka/",
-      "fetched_at": "2026-11-30T09:37:05.991Z",
+      "fetched_at": "2026-12-08T13:17:51.352Z",
       "currency": "USD",
       "plans": [
         {
@@ -31566,8 +31614,8 @@
     {
       "provider": "ubigi",
       "slug": "sri-lanka",
-      "source_url": "https://cellulardata.ubigi.com/data-plans-and-coverage/ubigi-esim-data-plans/?destination=lka&wmc-currency=USD",
-      "fetched_at": "2026-11-29T14:20:52.550Z",
+      "source_url": "https://cellulardata.ubigi.com/esim-sri-lanka/?wmc-currency=USD",
+      "fetched_at": "2026-12-08T13:26:53.177Z",
       "currency": "USD",
       "plans": [
         {
@@ -31632,7 +31680,7 @@
       "provider": "yesim",
       "slug": "sri-lanka",
       "source_url": "https://yesim.app/country/sri-lanka/",
-      "fetched_at": "2026-12-07T17:08:08.890Z",
+      "fetched_at": "2026-12-08T13:24:22.120Z",
       "currency": "USD",
       "plans": [
         {
@@ -31761,7 +31809,7 @@
       "provider": "airalo",
       "slug": "sweden",
       "source_url": "https://www.airalo.com/api/v4/countries/sweden",
-      "fetched_at": "2026-12-07T16:57:29.987Z",
+      "fetched_at": "2026-12-08T13:12:47.447Z",
       "currency": "USD",
       "plans": [
         {
@@ -31914,7 +31962,7 @@
       "provider": "holafly",
       "slug": "sweden",
       "source_url": "https://esim.holafly.com/esim-sweden/",
-      "fetched_at": "2026-12-07T16:59:40.183Z",
+      "fetched_at": "2026-12-08T13:14:53.321Z",
       "currency": "USD",
       "plans": [
         {
@@ -32011,7 +32059,7 @@
       "provider": "saily",
       "slug": "sweden",
       "source_url": "https://saily.com/esim-sweden/",
-      "fetched_at": "2026-11-30T09:36:27.783Z",
+      "fetched_at": "2026-12-08T13:17:12.974Z",
       "currency": "USD",
       "plans": [
         {
@@ -32131,8 +32179,8 @@
     {
       "provider": "ubigi",
       "slug": "sweden",
-      "source_url": "https://cellulardata.ubigi.com/data-plans-and-coverage/ubigi-esim-data-plans/?destination=swe&wmc-currency=USD",
-      "fetched_at": "2026-11-29T14:20:05.444Z",
+      "source_url": "https://cellulardata.ubigi.com/esim-sweden/?wmc-currency=USD",
+      "fetched_at": "2026-12-08T13:26:19.369Z",
       "currency": "USD",
       "plans": [
         {
@@ -32197,7 +32245,7 @@
       "provider": "yesim",
       "slug": "sweden",
       "source_url": "https://yesim.app/country/sweden/",
-      "fetched_at": "2026-12-07T17:07:15.410Z",
+      "fetched_at": "2026-12-08T13:23:38.689Z",
       "currency": "USD",
       "plans": [
         {
@@ -32318,7 +32366,7 @@
       "provider": "airalo",
       "slug": "switzerland",
       "source_url": "https://www.airalo.com/api/v4/countries/switzerland",
-      "fetched_at": "2026-12-07T16:57:10.629Z",
+      "fetched_at": "2026-12-08T13:12:29.446Z",
       "currency": "USD",
       "plans": [
         {
@@ -32471,7 +32519,7 @@
       "provider": "holafly",
       "slug": "switzerland",
       "source_url": "https://esim.holafly.com/esim-switzerland/",
-      "fetched_at": "2026-12-07T16:59:24.128Z",
+      "fetched_at": "2026-12-08T13:14:37.745Z",
       "currency": "USD",
       "plans": [
         {
@@ -32568,7 +32616,7 @@
       "provider": "saily",
       "slug": "switzerland",
       "source_url": "https://saily.com/esim-switzerland/",
-      "fetched_at": "2026-11-30T09:36:07.062Z",
+      "fetched_at": "2026-12-08T13:16:52.689Z",
       "currency": "USD",
       "plans": [
         {
@@ -32688,8 +32736,8 @@
     {
       "provider": "ubigi",
       "slug": "switzerland",
-      "source_url": "https://cellulardata.ubigi.com/data-plans-and-coverage/ubigi-esim-data-plans/?destination=che&wmc-currency=USD",
-      "fetched_at": "2026-11-29T14:19:40.925Z",
+      "source_url": "https://cellulardata.ubigi.com/esim-switzerland/?wmc-currency=USD",
+      "fetched_at": "2026-12-08T13:26:02.380Z",
       "currency": "USD",
       "plans": [
         {
@@ -32770,7 +32818,7 @@
       "provider": "yesim",
       "slug": "switzerland",
       "source_url": "https://yesim.app/country/switzerland/",
-      "fetched_at": "2026-12-07T17:06:47.553Z",
+      "fetched_at": "2026-12-08T13:23:15.322Z",
       "currency": "USD",
       "plans": [
         {
@@ -32891,7 +32939,7 @@
       "provider": "airalo",
       "slug": "taiwan",
       "source_url": "https://www.airalo.com/api/v4/countries/taiwan",
-      "fetched_at": "2026-12-07T16:56:57.564Z",
+      "fetched_at": "2026-12-08T13:12:17.014Z",
       "currency": "USD",
       "plans": [
         {
@@ -33044,7 +33092,7 @@
       "provider": "holafly",
       "slug": "taiwan",
       "source_url": "https://esim.holafly.com/esim-taiwan/",
-      "fetched_at": "2026-12-07T16:59:13.122Z",
+      "fetched_at": "2026-12-08T13:14:27.089Z",
       "currency": "USD",
       "plans": [
         {
@@ -33141,7 +33189,7 @@
       "provider": "saily",
       "slug": "taiwan",
       "source_url": "https://saily.com/esim-taiwan/",
-      "fetched_at": "2026-11-30T09:35:52.793Z",
+      "fetched_at": "2026-12-08T13:16:38.403Z",
       "currency": "USD",
       "plans": [
         {
@@ -33261,8 +33309,8 @@
     {
       "provider": "ubigi",
       "slug": "taiwan",
-      "source_url": "https://cellulardata.ubigi.com/data-plans-and-coverage/ubigi-esim-data-plans/?destination=twn&wmc-currency=USD",
-      "fetched_at": "2026-11-29T14:19:21.734Z",
+      "source_url": "https://cellulardata.ubigi.com/esim-taiwan/?wmc-currency=USD",
+      "fetched_at": "2026-12-08T13:25:50.971Z",
       "currency": "USD",
       "plans": [
         {
@@ -33359,7 +33407,7 @@
       "provider": "yesim",
       "slug": "taiwan",
       "source_url": "https://yesim.app/country/taiwan/",
-      "fetched_at": "2026-12-07T17:06:27.713Z",
+      "fetched_at": "2026-12-08T13:22:58.452Z",
       "currency": "USD",
       "plans": [
         {
@@ -33448,7 +33496,7 @@
       "provider": "airalo",
       "slug": "tanzania",
       "source_url": "https://www.airalo.com/api/v4/countries/tanzania",
-      "fetched_at": "2026-12-07T16:57:54.527Z",
+      "fetched_at": "2026-12-08T13:13:10.242Z",
       "currency": "USD",
       "plans": [
         {
@@ -33593,7 +33641,7 @@
       "provider": "holafly",
       "slug": "tanzania",
       "source_url": "https://esim.holafly.com/esim-tanzania/",
-      "fetched_at": "2026-12-07T17:00:01.261Z",
+      "fetched_at": "2026-12-08T13:15:13.801Z",
       "currency": "USD",
       "plans": [
         {
@@ -33690,7 +33738,7 @@
       "provider": "saily",
       "slug": "tanzania",
       "source_url": "https://saily.com/esim-tanzania/",
-      "fetched_at": "2026-11-30T09:36:53.998Z",
+      "fetched_at": "2026-12-08T13:17:39.120Z",
       "currency": "USD",
       "plans": [
         {
@@ -33738,8 +33786,8 @@
     {
       "provider": "ubigi",
       "slug": "tanzania",
-      "source_url": "https://cellulardata.ubigi.com/data-plans-and-coverage/ubigi-esim-data-plans/?destination=tza&wmc-currency=USD",
-      "fetched_at": "2026-11-29T14:20:37.697Z",
+      "source_url": "https://cellulardata.ubigi.com/esim-tanzania/?wmc-currency=USD",
+      "fetched_at": "2026-12-08T13:26:42.377Z",
       "currency": "USD",
       "plans": [
         {
@@ -33788,7 +33836,7 @@
       "provider": "yesim",
       "slug": "tanzania",
       "source_url": "https://yesim.app/country/tanzania/",
-      "fetched_at": "2026-12-07T17:07:52.264Z",
+      "fetched_at": "2026-12-08T13:24:08.355Z",
       "currency": "USD",
       "plans": [
         {
@@ -33861,7 +33909,7 @@
       "provider": "airalo",
       "slug": "thailand",
       "source_url": "https://www.airalo.com/api/v4/countries/thailand",
-      "fetched_at": "2026-12-07T16:56:23.982Z",
+      "fetched_at": "2026-12-08T13:11:45.974Z",
       "currency": "USD",
       "plans": [
         {
@@ -33998,7 +34046,7 @@
       "provider": "holafly",
       "slug": "thailand",
       "source_url": "https://esim.holafly.com/esim-thailand/",
-      "fetched_at": "2026-12-07T16:58:47.386Z",
+      "fetched_at": "2026-12-08T13:14:01.208Z",
       "currency": "USD",
       "plans": [
         {
@@ -34095,7 +34143,7 @@
       "provider": "saily",
       "slug": "thailand",
       "source_url": "https://saily.com/esim-thailand/",
-      "fetched_at": "2026-11-30T09:35:18.787Z",
+      "fetched_at": "2026-12-08T13:16:05.032Z",
       "currency": "USD",
       "plans": [
         {
@@ -34215,8 +34263,8 @@
     {
       "provider": "ubigi",
       "slug": "thailand",
-      "source_url": "https://cellulardata.ubigi.com/data-plans-and-coverage/ubigi-esim-data-plans/?destination=tha&wmc-currency=USD",
-      "fetched_at": "2026-11-29T14:18:42.469Z",
+      "source_url": "https://cellulardata.ubigi.com/esim-thailand/?wmc-currency=USD",
+      "fetched_at": "2026-12-08T13:25:23.293Z",
       "currency": "USD",
       "plans": [
         {
@@ -34289,7 +34337,7 @@
       "provider": "yesim",
       "slug": "thailand",
       "source_url": "https://yesim.app/country/thailand/",
-      "fetched_at": "2026-12-07T17:05:35.871Z",
+      "fetched_at": "2026-12-08T13:22:15.635Z",
       "currency": "USD",
       "plans": [
         {
@@ -34418,7 +34466,7 @@
       "provider": "airalo",
       "slug": "tunisia",
       "source_url": "https://www.airalo.com/api/v4/countries/tunisia",
-      "fetched_at": "2026-12-07T16:58:00.366Z",
+      "fetched_at": "2026-12-08T13:13:15.608Z",
       "currency": "USD",
       "plans": [
         {
@@ -34563,7 +34611,7 @@
       "provider": "holafly",
       "slug": "tunisia",
       "source_url": "https://esim.holafly.com/esim-tunisia/",
-      "fetched_at": "2026-12-07T17:00:05.817Z",
+      "fetched_at": "2026-12-08T13:15:18.366Z",
       "currency": "USD",
       "plans": [
         {
@@ -34660,7 +34708,7 @@
       "provider": "saily",
       "slug": "tunisia",
       "source_url": "https://saily.com/esim-tunisia/",
-      "fetched_at": "2026-11-30T09:37:00.009Z",
+      "fetched_at": "2026-12-08T13:17:45.141Z",
       "currency": "USD",
       "plans": [
         {
@@ -34780,8 +34828,8 @@
     {
       "provider": "ubigi",
       "slug": "tunisia",
-      "source_url": "https://cellulardata.ubigi.com/data-plans-and-coverage/ubigi-esim-data-plans/?destination=tun&wmc-currency=USD",
-      "fetched_at": "2026-11-29T14:20:46.272Z",
+      "source_url": "https://cellulardata.ubigi.com/esim-tunisia/?wmc-currency=USD",
+      "fetched_at": "2026-12-08T13:26:47.222Z",
       "currency": "USD",
       "plans": [
         {
@@ -34846,7 +34894,7 @@
       "provider": "yesim",
       "slug": "tunisia",
       "source_url": "https://yesim.app/country/tunisia/",
-      "fetched_at": "2026-12-07T17:08:00.678Z",
+      "fetched_at": "2026-12-08T13:24:15.478Z",
       "currency": "USD",
       "plans": [
         {
@@ -34967,7 +35015,7 @@
       "provider": "airalo",
       "slug": "turkey",
       "source_url": "https://www.airalo.com/api/v4/countries/turkey",
-      "fetched_at": "2026-12-07T16:56:35.237Z",
+      "fetched_at": "2026-12-08T13:11:56.438Z",
       "currency": "USD",
       "plans": [
         {
@@ -35120,7 +35168,7 @@
       "provider": "holafly",
       "slug": "turkey",
       "source_url": "https://esim.holafly.com/esim-turkey/",
-      "fetched_at": "2026-12-07T16:58:56.472Z",
+      "fetched_at": "2026-12-08T13:14:10.331Z",
       "currency": "USD",
       "plans": [
         {
@@ -35217,7 +35265,7 @@
       "provider": "saily",
       "slug": "turkey",
       "source_url": "https://saily.com/esim-turkey/",
-      "fetched_at": "2026-11-30T09:35:31.200Z",
+      "fetched_at": "2026-12-08T13:16:17.136Z",
       "currency": "USD",
       "plans": [
         {
@@ -35337,8 +35385,8 @@
     {
       "provider": "ubigi",
       "slug": "turkey",
-      "source_url": "https://cellulardata.ubigi.com/data-plans-and-coverage/ubigi-esim-data-plans/?destination=tur&wmc-currency=USD",
-      "fetched_at": "2026-11-29T14:18:55.812Z",
+      "source_url": "https://cellulardata.ubigi.com/esim-turkey/?wmc-currency=USD",
+      "fetched_at": "2026-12-08T13:25:33.085Z",
       "currency": "USD",
       "plans": [
         {
@@ -35347,7 +35395,7 @@
           "validity_days": 7,
           "price": 3,
           "plan_name": null,
-          "network": "Turk Telecom / Turkcell"
+          "network": "Turkcell / Turk Telecom"
         },
         {
           "data_gb": 3,
@@ -35355,7 +35403,7 @@
           "validity_days": 30,
           "price": 6,
           "plan_name": null,
-          "network": "Turk Telecom / Turkcell"
+          "network": "Turkcell / Turk Telecom"
         },
         {
           "data_gb": 10,
@@ -35363,7 +35411,7 @@
           "validity_days": 7,
           "price": 11,
           "plan_name": null,
-          "network": "Turk Telecom / Turkcell"
+          "network": "Turkcell / Turk Telecom"
         },
         {
           "data_gb": 10,
@@ -35371,7 +35419,7 @@
           "validity_days": 30,
           "price": 13,
           "plan_name": null,
-          "network": "Turk Telecom / Turkcell"
+          "network": "Turkcell / Turk Telecom"
         },
         {
           "data_gb": 25,
@@ -35379,7 +35427,7 @@
           "validity_days": 30,
           "price": 25,
           "plan_name": null,
-          "network": "Turk Telecom / Turkcell"
+          "network": "Turkcell / Turk Telecom"
         },
         {
           "data_gb": 50,
@@ -35387,7 +35435,7 @@
           "validity_days": 30,
           "price": 44,
           "plan_name": null,
-          "network": "Turk Telecom / Turkcell"
+          "network": "Turkcell / Turk Telecom"
         },
         {
           "data_gb": 100,
@@ -35395,7 +35443,7 @@
           "validity_days": 360,
           "price": 79,
           "plan_name": null,
-          "network": "Turk Telecom / Turkcell"
+          "network": "Turkcell / Turk Telecom"
         },
         {
           "data_gb": null,
@@ -35403,7 +35451,7 @@
           "validity_days": 1,
           "price": 5,
           "plan_name": "Unlimited (fair use 5GB)",
-          "network": "Turk Telecom / Turkcell"
+          "network": "Turkcell / Turk Telecom"
         },
         {
           "data_gb": null,
@@ -35411,7 +35459,7 @@
           "validity_days": 7,
           "price": 22,
           "plan_name": "Unlimited (fair use 5GB)",
-          "network": "Turk Telecom / Turkcell"
+          "network": "Turkcell / Turk Telecom"
         },
         {
           "data_gb": null,
@@ -35419,7 +35467,7 @@
           "validity_days": 15,
           "price": 37,
           "plan_name": "Unlimited (fair use 5GB)",
-          "network": "Turk Telecom / Turkcell"
+          "network": "Turkcell / Turk Telecom"
         },
         {
           "data_gb": null,
@@ -35427,7 +35475,7 @@
           "validity_days": 30,
           "price": 64,
           "plan_name": "Unlimited (fair use 5GB)",
-          "network": "Turk Telecom / Turkcell"
+          "network": "Turkcell / Turk Telecom"
         }
       ]
     },
@@ -35435,7 +35483,7 @@
       "provider": "yesim",
       "slug": "turkey",
       "source_url": "https://yesim.app/country/turkey/",
-      "fetched_at": "2026-12-07T17:05:56.130Z",
+      "fetched_at": "2026-12-08T13:22:31.237Z",
       "currency": "USD",
       "plans": [
         {
@@ -35564,7 +35612,7 @@
       "provider": "airalo",
       "slug": "uae",
       "source_url": "https://www.airalo.com/api/v4/countries/united-arab-emirates",
-      "fetched_at": "2026-12-07T16:57:22.313Z",
+      "fetched_at": "2026-12-08T13:12:40.445Z",
       "currency": "USD",
       "plans": [
         {
@@ -35709,7 +35757,7 @@
       "provider": "saily",
       "slug": "uae",
       "source_url": "https://saily.com/esim-united-arab-emirates/",
-      "fetched_at": "2026-11-30T09:36:19.481Z",
+      "fetched_at": "2026-12-08T13:17:04.769Z",
       "currency": "USD",
       "plans": [
         {
@@ -35829,8 +35877,8 @@
     {
       "provider": "ubigi",
       "slug": "uae",
-      "source_url": "https://cellulardata.ubigi.com/data-plans-and-coverage/ubigi-esim-data-plans/?destination=are&wmc-currency=USD",
-      "fetched_at": "2026-11-29T14:19:56.301Z",
+      "source_url": "https://cellulardata.ubigi.com/esim-united-arab-emirates/?wmc-currency=USD",
+      "fetched_at": "2026-12-08T13:26:12.050Z",
       "currency": "USD",
       "plans": [
         {
@@ -35911,7 +35959,7 @@
       "provider": "airalo",
       "slug": "united-kingdom",
       "source_url": "https://www.airalo.com/api/v4/countries/united-kingdom",
-      "fetched_at": "2026-12-07T16:56:12.525Z",
+      "fetched_at": "2026-12-08T13:11:35.321Z",
       "currency": "USD",
       "plans": [
         {
@@ -36064,7 +36112,7 @@
       "provider": "holafly",
       "slug": "united-kingdom",
       "source_url": "https://esim.holafly.com/esim-united-kingdom/",
-      "fetched_at": "2026-12-07T16:58:38.293Z",
+      "fetched_at": "2026-12-08T13:13:52.101Z",
       "currency": "USD",
       "plans": [
         {
@@ -36161,7 +36209,7 @@
       "provider": "saily",
       "slug": "united-kingdom",
       "source_url": "https://saily.com/esim-united-kingdom/",
-      "fetched_at": "2026-11-30T09:35:06.033Z",
+      "fetched_at": "2026-12-08T13:15:53.017Z",
       "currency": "USD",
       "plans": [
         {
@@ -36281,8 +36329,8 @@
     {
       "provider": "ubigi",
       "slug": "united-kingdom",
-      "source_url": "https://cellulardata.ubigi.com/data-plans-and-coverage/ubigi-esim-data-plans/?destination=gbr&wmc-currency=USD",
-      "fetched_at": "2026-11-29T14:18:28.021Z",
+      "source_url": "https://cellulardata.ubigi.com/esim-united-kingdom/?wmc-currency=USD",
+      "fetched_at": "2026-12-08T13:25:13.593Z",
       "currency": "USD",
       "plans": [
         {
@@ -36363,7 +36411,7 @@
       "provider": "yesim",
       "slug": "united-kingdom",
       "source_url": "https://yesim.app/country/united-kingdom/",
-      "fetched_at": "2026-12-07T17:05:17.215Z",
+      "fetched_at": "2026-12-08T13:21:59.965Z",
       "currency": "USD",
       "plans": [
         {
@@ -36484,7 +36532,7 @@
       "provider": "airalo",
       "slug": "united-states",
       "source_url": "https://www.airalo.com/api/v4/countries/united-states",
-      "fetched_at": "2026-12-07T16:56:06.546Z",
+      "fetched_at": "2026-12-08T13:11:29.664Z",
       "currency": "USD",
       "plans": [
         {
@@ -36637,7 +36685,7 @@
       "provider": "holafly",
       "slug": "united-states",
       "source_url": "https://esim.holafly.com/esim-usa/",
-      "fetched_at": "2026-12-07T16:58:33.749Z",
+      "fetched_at": "2026-12-08T13:13:47.523Z",
       "currency": "USD",
       "plans": [
         {
@@ -36734,7 +36782,7 @@
       "provider": "saily",
       "slug": "united-states",
       "source_url": "https://saily.com/esim-united-states/",
-      "fetched_at": "2026-11-30T09:35:00.346Z",
+      "fetched_at": "2026-12-08T13:15:47.368Z",
       "currency": "USD",
       "plans": [
         {
@@ -36854,8 +36902,8 @@
     {
       "provider": "ubigi",
       "slug": "united-states",
-      "source_url": "https://cellulardata.ubigi.com/data-plans-and-coverage/ubigi-esim-data-plans/?destination=usa&wmc-currency=USD",
-      "fetched_at": "2026-11-29T14:18:22.663Z",
+      "source_url": "https://cellulardata.ubigi.com/esim-united-states/?wmc-currency=USD",
+      "fetched_at": "2026-12-08T13:25:08.737Z",
       "currency": "USD",
       "plans": [
         {
@@ -36907,6 +36955,14 @@
           "network": "T-Mobile"
         },
         {
+          "data_gb": 100,
+          "unlimited": false,
+          "validity_days": 360,
+          "price": 99,
+          "plan_name": null,
+          "network": "T-Mobile"
+        },
+        {
           "data_gb": 200,
           "unlimited": false,
           "validity_days": 360,
@@ -36952,7 +37008,7 @@
       "provider": "yesim",
       "slug": "united-states",
       "source_url": "https://yesim.app/country/united-states/",
-      "fetched_at": "2026-12-07T17:05:07.978Z",
+      "fetched_at": "2026-12-08T13:21:52.378Z",
       "currency": "USD",
       "plans": [
         {
@@ -37073,7 +37129,7 @@
       "provider": "airalo",
       "slug": "uzbekistan",
       "source_url": "https://www.airalo.com/api/v4/countries/uzbekistan",
-      "fetched_at": "2026-12-07T16:58:17.097Z",
+      "fetched_at": "2026-12-08T13:13:31.526Z",
       "currency": "USD",
       "plans": [
         {
@@ -37210,7 +37266,7 @@
       "provider": "holafly",
       "slug": "uzbekistan",
       "source_url": "https://esim.holafly.com/esim-uzbekistan/",
-      "fetched_at": "2026-12-07T17:00:19.878Z",
+      "fetched_at": "2026-12-08T13:15:32.054Z",
       "currency": "USD",
       "plans": [
         {
@@ -37307,7 +37363,7 @@
       "provider": "saily",
       "slug": "uzbekistan",
       "source_url": "https://saily.com/esim-uzbekistan/",
-      "fetched_at": "2026-11-30T09:37:18.306Z",
+      "fetched_at": "2026-12-08T13:18:03.683Z",
       "currency": "USD",
       "plans": [
         {
@@ -37355,8 +37411,8 @@
     {
       "provider": "ubigi",
       "slug": "uzbekistan",
-      "source_url": "https://cellulardata.ubigi.com/data-plans-and-coverage/ubigi-esim-data-plans/?destination=uzb&wmc-currency=USD",
-      "fetched_at": "2026-11-29T14:21:07.517Z",
+      "source_url": "https://cellulardata.ubigi.com/esim-uzbekistan/?wmc-currency=USD",
+      "fetched_at": "2026-12-08T13:27:02.920Z",
       "currency": "USD",
       "plans": [
         {
@@ -37421,7 +37477,7 @@
       "provider": "yesim",
       "slug": "uzbekistan",
       "source_url": "https://yesim.app/country/uzbekistan/",
-      "fetched_at": "2026-12-07T17:08:25.412Z",
+      "fetched_at": "2026-12-08T13:24:36.748Z",
       "currency": "USD",
       "plans": [
         {
@@ -37542,7 +37598,7 @@
       "provider": "airalo",
       "slug": "vietnam",
       "source_url": "https://www.airalo.com/api/v4/countries/vietnam",
-      "fetched_at": "2026-12-07T16:56:33.374Z",
+      "fetched_at": "2026-12-08T13:11:54.691Z",
       "currency": "USD",
       "plans": [
         {
@@ -37695,7 +37751,7 @@
       "provider": "holafly",
       "slug": "vietnam",
       "source_url": "https://esim.holafly.com/esim-vietnam/",
-      "fetched_at": "2026-12-07T16:58:54.960Z",
+      "fetched_at": "2026-12-08T13:14:08.808Z",
       "currency": "USD",
       "plans": [
         {
@@ -37792,7 +37848,7 @@
       "provider": "saily",
       "slug": "vietnam",
       "source_url": "https://saily.com/esim-vietnam/",
-      "fetched_at": "2026-11-30T09:35:29.128Z",
+      "fetched_at": "2026-12-08T13:16:15.137Z",
       "currency": "USD",
       "plans": [
         {
@@ -37912,8 +37968,8 @@
     {
       "provider": "ubigi",
       "slug": "vietnam",
-      "source_url": "https://cellulardata.ubigi.com/data-plans-and-coverage/ubigi-esim-data-plans/?destination=vnm&wmc-currency=USD",
-      "fetched_at": "2026-11-29T14:18:53.020Z",
+      "source_url": "https://cellulardata.ubigi.com/esim-vietnam/?wmc-currency=USD",
+      "fetched_at": "2026-12-08T13:25:31.469Z",
       "currency": "USD",
       "plans": [
         {
@@ -37978,7 +38034,7 @@
       "provider": "yesim",
       "slug": "vietnam",
       "source_url": "https://yesim.app/country/vietnam/",
-      "fetched_at": "2026-12-07T17:05:53.321Z",
+      "fetched_at": "2026-12-08T13:22:28.635Z",
       "currency": "USD",
       "plans": [
         {
