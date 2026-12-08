@@ -102,13 +102,18 @@ async function fromHtml(def) {
   return q.state.data;
 }
 
+// Airalo levert sommige netwerknamen zelf al met een verloren teken ("Alt?n Redes": de API-JSON bevat
+// letterlijk een vraagteken, onze UTF-8-decodering is correct). Alleen bekende namen herstellen; nooit raden.
+const NETWORK_FIXES = new Map([['Alt?n Redes', 'Altán Redes']]);
+const fixNetwork = (n) => (typeof n === 'string' ? NETWORK_FIXES.get(n.trim()) ?? n : n);
+
 function normalize(p) {
   const unlimited = p.is_unlimited === true;
   const mb = Number(p.amount);
   const price = Number(p.price?.amount);
   const days = Number(p.day);
   if (!Number.isFinite(price) || !Number.isFinite(days)) throw new Error(`Unexpected package shape (id ${p.id})`);
-  const nets = [...new Set((p.operator?.networks ?? []).filter((n) => n.status !== false).map((n) => n.network))];
+  const nets = [...new Set((p.operator?.networks ?? []).filter((n) => n.status !== false).map((n) => fixNetwork(n.network)))];
   return {
     data_gb: unlimited || !Number.isFinite(mb) ? null : Math.round((mb / 1024) * 1000) / 1000,
     unlimited,
