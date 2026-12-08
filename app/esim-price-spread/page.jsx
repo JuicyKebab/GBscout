@@ -122,15 +122,15 @@ export default function PriceSpread() {
       </p>
 
       <style>{`
-        .spread .dot{width:12px;height:12px;border-radius:9999px;display:inline-block}
-        .spread .dot-lo{background:#2a78d6}
-        .spread .dot-hi{background:#e34948}
-        .spread .svg-name{fill:#52514e;font-size:12px}
-        .spread .svg-val{fill:#0b0b0b;font-size:11px;font-variant-numeric:tabular-nums}
-        .spread .svg-ratio{fill:#52514e;font-size:12px;font-weight:600}
-        .spread .svg-connect{stroke:#d8d7d2;stroke-width:2}
-        .spread .svg-lo{fill:#2a78d6}
-        .spread .svg-hi{fill:#e34948}
+        .spread .dot{width:12px;height:12px;display:inline-block}
+        .spread .dot-lo{background:var(--color-accent-2)}
+        .spread .dot-hi{background:var(--color-accent)}
+        .spread .svg-name{fill:var(--color-ink-2);font-size:12px}
+        .spread .svg-val{fill:var(--color-ink);font-size:11px;font-family:var(--font-outlier);font-variant-numeric:tabular-nums}
+        .spread .svg-ratio{fill:var(--color-muted);font-size:12px;font-family:var(--font-outlier);font-weight:500}
+        .spread .svg-connect{stroke:var(--color-rule);stroke-width:2}
+        .spread .svg-lo{fill:var(--color-accent-2)}
+        .spread .svg-hi{fill:var(--color-accent)}
       `}</style>
     </div>
   );

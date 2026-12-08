@@ -1,0 +1,85 @@
+/* Rim tokens (Hallmark, rim: night), site-wide. Loaded after globals.css; unlayered, so they win over
+   Tailwind's @layer theme values. The Tailwind palette the pages and components use (stone, teal, amber,
+   white) is remapped onto Rim here, so every page restyles without editing its class names. */
+:root {
+  color-scheme: dark;
+  /* Rim-only type steps. Tailwind's own --text-xs..--text-xl stay as they are for the inner pages. */
+  --text-md: 1rem;
+  --text-display-s: clamp(2.25rem, 4vw + 0.5rem, 3.75rem); --text-display: clamp(2.75rem, 5vw + 1rem, 5.25rem);
+  --text-section: clamp(2rem, 2.5vw + 1rem, 3.5rem); --text-title: clamp(1.25rem, 0.75vw + 0.875rem, 1.625rem);
+  --text-lead: clamp(1.125rem, 0.35vw + 1rem, 1.375rem);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1); --ease-in: cubic-bezier(0.7, 0, 0.84, 0); --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-micro: 120ms; --dur-short: 220ms; --dur-long: 420ms;
+  --space-3xs: 2px; --space-2xs: 4px; --space-xs: 8px; --space-sm: 12px; --space-md: 16px; --space-lg: 24px;
+  --space-xl: 40px; --space-2xl: 64px; --space-3xl: 96px; --space-4xl: 144px;
+  --container: 1200px; --gutter: 64px; --gap-columns: 32px;
+  --section-gap-s: 120px; --section-gap: 144px; --section-gap-l: 176px;
+  --z-base: 1; --z-raised: 10; --z-dropdown: 100; --z-sticky: 200; --z-sticky-nav: 300; --z-modal: 400; --z-toast: 500; --z-tooltip: 600;
+  --rule-hair: 1px; --display-weight: 500; --tracking-display: -0.04em;
+  --radius-card: 0; --radius-pill: 0; --shadow-card: none;
+
+  --color-error: oklch(72% 0.15 27); --color-success: oklch(76% 0.13 150);
+  --color-paper: oklch(9% 0.008 75); --color-paper-2: oklch(12.5% 0.009 75); --color-paper-3: oklch(6.5% 0.007 75);
+  --color-ink: oklch(94% 0.010 80); --color-ink-2: oklch(84% 0.011 80);
+  --color-muted: oklch(68% 0.012 80); --color-muted-2: oklch(50% 0.010 80);
+  --color-rule: oklch(25% 0.010 78); --color-rule-2: oklch(16% 0.009 78);
+  --color-accent: oklch(72% 0.17 45); --color-accent-ink: oklch(10% 0.02 45);
+  --color-accent-2: oklch(74% 0.12 250); --color-focus: oklch(78% 0.15 45);
+  --color-caution: oklch(22% 0.045 75); --color-caution-ink: oklch(86% 0.11 80);
+  --color-scrim: oklch(6.5% 0.007 75 / 0.72);
+
+  /* Faces: next/font (root layout) hands the self-hosted families over as --ff-sans and --ff-mono on <html>. */
+  --font-display: var(--ff-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-body: var(--font-display);
+  --font-outlier: var(--ff-mono), ui-monospace, monospace;
+  --font-sans: var(--font-body);
+  --font-mono: var(--font-outlier);
+  --font-weight-semibold: 500;
+
+  /* The old site palette (Tailwind utilities in app/ and components/) -> Rim. */
+  --color-brand: var(--color-accent);
+  --color-white: var(--color-paper-2);
+  --color-stone-50: var(--color-paper);
+  --color-stone-100: var(--color-rule-2);
+  --color-stone-200: var(--color-rule);
+  --color-stone-300: var(--color-muted);
+  --color-stone-400: var(--color-muted);
+  --color-stone-500: var(--color-muted);
+  --color-stone-600: var(--color-muted);
+  --color-stone-700: var(--color-ink-2);
+  --color-stone-800: var(--color-ink);
+  --color-stone-900: var(--color-ink);
+  --color-teal-50: var(--color-paper-2);
+  --color-teal-200: var(--color-accent);
+  --color-teal-700: var(--color-accent);
+  --color-teal-800: var(--color-ink);
+  --color-amber-100: var(--color-caution);
+  --color-amber-800: var(--color-caution-ink);
+  --color-amber-900: var(--color-caution-ink);
+  --radius-xs: 0; --radius-sm: 0; --radius-md: 0; --radius-lg: 0; --radius-xl: 0; --radius-2xl: 0; --radius-3xl: 0;
+}
+@media (max-width: 60rem) { :root { --gutter: 24px; --section-gap-s: 80px; --section-gap: 96px; --section-gap-l: 120px; } }
+@media (max-width: 40rem) { :root { --gutter: 16px; --section-gap-s: 56px; --section-gap: 72px; --section-gap-l: 96px; --gap-columns: 16px; } }
+
+/* The cookie banner (vanilla-cookieconsent) in Rim colours. */
+#cc-main {
+  --cc-font-family: var(--font-body);
+  --cc-bg: var(--color-paper-2); --cc-primary-color: var(--color-ink); --cc-secondary-color: var(--color-ink-2);
+  --cc-btn-primary-bg: var(--color-accent); --cc-btn-primary-color: var(--color-accent-ink);
+  --cc-btn-primary-border-color: var(--color-accent); --cc-btn-primary-hover-bg: var(--color-focus);
+  --cc-btn-primary-hover-color: var(--color-accent-ink); --cc-btn-primary-hover-border-color: var(--color-focus);
+  --cc-btn-secondary-bg: var(--color-paper); --cc-btn-secondary-color: var(--color-ink);
+  --cc-btn-secondary-border-color: var(--color-rule); --cc-btn-secondary-hover-bg: var(--color-paper-3);
+  --cc-btn-secondary-hover-color: var(--color-ink); --cc-btn-secondary-hover-border-color: var(--color-muted);
+  --cc-separator-border-color: var(--color-rule); --cc-link-color: var(--color-ink);
+  --cc-footer-bg: var(--color-paper); --cc-footer-color: var(--color-muted); --cc-footer-border-color: var(--color-rule);
+  --cc-cookie-category-block-bg: var(--color-paper); --cc-cookie-category-block-border: var(--color-rule);
+  --cc-cookie-category-block-hover-bg: var(--color-paper-3); --cc-cookie-category-block-hover-border: var(--color-rule);
+  --cc-cookie-category-expanded-block-bg: var(--color-paper); --cc-cookie-category-expanded-block-hover-bg: var(--color-paper-3);
+  --cc-toggle-on-bg: var(--color-accent); --cc-toggle-off-bg: var(--color-muted-2); --cc-toggle-readonly-bg: var(--color-rule);
+  --cc-toggle-on-knob-bg: var(--color-paper); --cc-toggle-off-knob-bg: var(--color-paper); --cc-toggle-readonly-knob-bg: var(--color-paper-2);
+  --cc-toggle-enabled-icon-color: var(--color-accent); --cc-toggle-disabled-icon-color: var(--color-paper);
+  --cc-toggle-readonly-knob-icon-color: var(--color-muted);
+  --cc-overlay-bg: var(--color-scrim);
+  --cc-modal-border-radius: 0; --cc-btn-border-radius: 0; --cc-pm-toggle-border-radius: 0;
+}
