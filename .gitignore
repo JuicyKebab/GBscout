@@ -20,3 +20,7 @@ brand-context.md
 growth-kit-*.md
 marketing-audit-*.md
 competitive-*.md
+
+# private outreach notes (contact details), never commit
+outreach/
+.hallmark/
