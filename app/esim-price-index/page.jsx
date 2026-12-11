@@ -38,6 +38,11 @@ export default function PriceIndex() {
     keywords: ["esim price index", "average cost per gb", "cheapest esim", "esim price per gb", "esim prices by country"],
     isAccessibleForFree: true,
     license: "https://creativecommons.org/licenses/by/4.0/",
+    dateModified: meta.generatedAt ? meta.generatedAt.slice(0, 10) : undefined,
+    distribution: [
+      { "@type": "DataDownload", encodingFormat: "application/json", contentUrl: absoluteUrl("/embed/esim-data.json") },
+    ],
+    variableMeasured: ["lowest eSIM price per GB (USD)", "average eSIM price per GB (USD)"],
   };
 
   return (
