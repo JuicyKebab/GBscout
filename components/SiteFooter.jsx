@@ -67,6 +67,7 @@ export default function SiteFooter() {
               <li><Link href="/travel-esim-guide">Travel eSIM guide</Link></li>
               <li><Link href="/roaming-vs-esim">Roaming vs eSIM</Link></li>
               <li><Link href="/methodology">Methodology</Link></li>
+              <li><Link href="/embed">Free eSIM widgets for your site</Link></li>
               <li><Link href="/affiliate-disclosure">Affiliate disclosure</Link></li>
               <li><Link href="/privacy">Privacy policy</Link></li>
               <li><Link href="/terms">Terms of use</Link></li>
