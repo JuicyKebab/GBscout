@@ -39,6 +39,11 @@ export default function PriceSpread() {
     keywords: ["esim price comparison", "price per gb", "cheapest esim", "esim providers"],
     isAccessibleForFree: true,
     license: "https://creativecommons.org/licenses/by/4.0/",
+    dateModified: meta.generatedAt ? meta.generatedAt.slice(0, 10) : undefined,
+    distribution: [
+      { "@type": "DataDownload", encodingFormat: "application/json", contentUrl: absoluteUrl("/embed/esim-data.json") },
+    ],
+    variableMeasured: ["lowest eSIM price per GB per provider (USD)", "spread between cheapest and most expensive provider"],
   };
 
   return (
