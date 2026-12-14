@@ -1,4 +1,5 @@
 import Link from "next/link";
+import LegitSection, { legitFaq } from "@/components/LegitSection";
 import { notFound } from "next/navigation";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import FaqList from "@/components/FaqList";
@@ -28,7 +29,9 @@ export async function generateMetadata({ params }) {
       ? ` Cheapest 7-day unlimited plan: ${money(o.cheapestUnlimited7.price, o.currency)} (${o.cheapestUnlimited7.destination}).`
       : "";
   return {
-    title: `${name} eSIM review (${new Date().getFullYear()}): prices across ${o.destinations} destinations`,
+    title: legitFaq(provider)
+      ? `${name} review (${new Date().getFullYear()}): is it legit? ${o.destinations} destinations priced`
+      : `${name} eSIM review (${new Date().getFullYear()}): prices across ${o.destinations} destinations`,
     description: `What ${name} costs, where it covers, and how it compares.${lead} Prices checked and ranked by price per GB.`,
     alternates: { canonical },
   };
@@ -88,6 +91,9 @@ export default async function ProviderPage({ params }) {
         : `On the destinations we track, we did not find unlimited plans from ${name}; it sells fixed-data plans. Check the provider's page for the latest.`,
     },
   ];
+
+  const legit = legitFaq(provider);
+  if (legit) faqs.splice(1, 0, legit);
 
   return (
     <div className="mx-auto max-w-5xl px-4 py-10">
@@ -201,6 +207,8 @@ export default async function ProviderPage({ params }) {
           </ul>
         </section>
       ) : null}
+
+      <LegitSection provider={provider} />
 
       <FaqList faqs={faqs} />
 
