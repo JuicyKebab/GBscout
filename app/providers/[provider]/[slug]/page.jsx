@@ -46,18 +46,40 @@ export async function generateMetadata({ params }) {
   if (!pd.hasData) {
     return { title: `${name} eSIM for ${forName(d)}`, alternates: { canonical }, robots: { index: false, follow: true } };
   }
-  const lead = pd.cheapestPerGb
-    ? ` Cheapest from ${money(pd.cheapestPerGb.perGb, pd.currency)} per GB (${planLabel(pd.cheapestPerGb)}, ${money(pd.cheapestPerGb.price, pd.currency)}).`
-    : pd.cheapestPlan
-      ? ` Plans from ${money(pd.cheapestPlan.price, pd.currency)}.`
-      : "";
+  // Wie op "<provider> esim" zoekt, wil die provider kopen of weten of hij te duur is. De snippet
+  // geeft dus de instapprijs plus hoe hij zich verhoudt tot de rest, beide uit de echte data.
+  const rivals = pd.offers.providers.length - 1;
+  const place = slug === "global" ? "worldwide" : d.name;
+  const from = pd.cheapestPlan ? money(pd.cheapestPlan.price, pd.currency) : null;
+  const vs = rivalLine(name, d, pd);
   const meta = {
-    title: `${name} eSIM for ${forName(d)} (${year}): plans & prices`,
-    description: `Every ${name} eSIM plan for ${forName(d)}: data, validity, price and price per GB.${lead}${pd.fetchedAt ? ` Prices checked ${fullDate(pd.fetchedAt)}.` : ""}`,
+    title: from && rivals >= 1
+      ? `${name} eSIM ${place} (${year}): from ${from}, vs ${plural(rivals, "rival")}`
+      : `${name} eSIM for ${forName(d)} (${year}): plans & prices`,
+    description: `${from ? `${name} eSIM plans for ${forName(d)} start at ${from}.` : `Every ${name} eSIM plan for ${forName(d)}.`}${vs ? ` ${vs}` : ""} Every plan with its price per GB or per day${pd.fetchedAt ? `, checked ${fullDate(pd.fetchedAt)}` : ""}.`,
     alternates: { canonical },
   };
   if (!pd.indexable) meta.robots = { index: false, follow: true };
   return meta;
+}
+
+// Eén zin: hoe deze provider zich verhoudt tot de goedkoopste rivaal voor deze bestemming. Eerst op
+// prijs per GB (vaste plannen); verkoopt de provider alleen onbeperkt (Holafly), dan op het 7-daagse
+// onbeperkte plan. Geen rivaal met vergelijkbaar plan: geen zin, nooit een verzonnen vergelijking.
+function rivalLine(name, d, pd) {
+  if (pd.cheapestPerGb && pd.ladderSize >= 2) {
+    const best = pd.ladder[0];
+    return pd.rank === 1
+      ? `The lowest price per GB we found for ${forName(d)}.`
+      : `${providerName(best.provider)} is cheaper per GB at ${money(best.perGb, pd.currency)}.`;
+  }
+  const mine7 = pd.unlimited.find((r) => r.days === 7);
+  if (!mine7) return "";
+  const rival7 = pd.offers.unlimited.filter((r) => r.days === 7 && r.provider !== pd.provider).sort((a, b) => a.price - b.price)[0];
+  if (!rival7) return "";
+  return rival7.price < mine7.price
+    ? `Its 7-day unlimited plan is ${money(mine7.price, pd.currency)}; ${providerName(rival7.provider)} sells one for ${money(rival7.price, pd.currency)}.`
+    : `Its 7-day unlimited plan (${money(mine7.price, pd.currency)}) is the cheapest we found for ${forName(d)}.`;
 }
 
 function answerText(name, d, pd) {
@@ -78,6 +100,10 @@ function answerText(name, d, pd) {
         ? `That makes it the cheapest per GB of the ${pd.ladderSize} providers we compare for ${forName(d)}.`
         : `On price per GB that puts it #${pd.rank} of the ${pd.ladderSize} providers we compare for ${forName(d)}, behind ${providerName(best.provider)} at ${money(best.perGb, pd.currency)} per GB.`
     );
+  }
+  if (!pd.cheapestPerGb) {
+    const vs = rivalLine(name, d, pd);
+    if (vs) parts.push(vs);
   }
   parts.push("Prices move often, so check the provider's page before you buy. We rank on price only, not network quality or speed.");
   return parts.join(" ");
@@ -102,7 +128,9 @@ export default async function ProviderDestinationPage({ params }) {
     { name: `for ${forName(d)}`, path: `/providers/${provider}/${slug}` },
   ];
   const subid = `combo-${provider}-${slug}`;
-  const cta = outbound(provider, { subid });
+  // Naar de bestemmingspagina van de provider zelf (niet zijn homepage): wie "holafly esim" zoekt en
+  // hier landt, wil meestal gewoon door naar dat plan. Zonder affiliate-template is het een gewone link.
+  const cta = outbound(provider, { url: pd.mine[0]?.sourceUrl, subid });
   const promo = providerPromo(provider);
   const nets = networksFor(pd);
   const pair = relevantPair(provider, pd);
@@ -138,14 +166,12 @@ export default async function ProviderDestinationPage({ params }) {
       <Byline className="mt-1" />
       <p className="mt-4 max-w-3xl text-base text-pretty text-stone-800 sm:text-lg">{text}</p>
 
-      {cta.affiliate ? (
-        <p className="mt-6">
-          <a href={cta.href} rel={cta.rel} target="_blank" className="inline-block rounded-lg bg-teal-700 px-4 py-2 text-sm font-medium text-white hover:bg-teal-800">
-            Visit {name}
-          </a>
-          <span className="ml-3 text-sm text-stone-500">Affiliate link. It does not change our price-only ranking.</span>
-        </p>
-      ) : null}
+      <p className="mt-6">
+        <a href={cta.href} rel={cta.rel} target="_blank" className="inline-flex min-h-11 items-center rounded-lg bg-teal-700 px-4 text-sm font-medium text-white hover:bg-teal-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-700">
+          Go to {name}&rsquo;s {forName(d)} plans &rarr;
+        </a>
+        {cta.affiliate ? <span className="ml-3 text-sm text-stone-500">Affiliate link. It does not change our price-only ranking.</span> : null}
+      </p>
 
       {/* Promo-regel: alleen tonen als er een ECHTE, via env gezette code is (zie lib/providers.js). */}
       {promo ? (
