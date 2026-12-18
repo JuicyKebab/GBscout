@@ -187,13 +187,24 @@ export async function fetchPlans(slug) {
   const pageSlug = PAGE_SLUG[slug] || slug;
   const url = `${SITE}/esim-${pageSlug}/`;
 
-  const res = await politeFetch(url);
-  if (res.status === 404) throw new Error(`Saily: no page for "${slug}" (HTTP 404 at ${url})`);
-  if (res.status !== 200) throw new Error(`Saily HTTP ${res.status} for ${url}`);
-  const html = res.body;
-  if (!html.includes('currency')) throw new Error('Saily: unexpected page (no catalogue; markup changed or bot challenge)');
-
-  const plans = parsePlans(html, iso2);
+  // Twee pogingen: politeFetch stopt zodra er een catalogus-marker in de DOM staat, maar de RSC-flight
+  // streamt in stukken. Bij de eerste (koude) pagina van een run stond het blok met de landplannen er
+  // soms nog niet in, waardoor de Verenigde Staten (eerste slug) dagelijks faalde en tot 8 december
+  // bleef hangen. Een tweede laadbeurt heeft een warme sessie en levert het volledige blok.
+  let plans = [];
+  for (let attempt = 1; attempt <= 2 && !plans.length; attempt++) {
+    const res = await politeFetch(url);
+    if (res.status === 404) throw new Error(`Saily: no page for "${slug}" (HTTP 404 at ${url})`);
+    if (res.status !== 200) {
+      if (attempt === 2) throw new Error(`Saily HTTP ${res.status} for ${url}`);
+      continue;
+    }
+    if (!res.body.includes('currency')) {
+      if (attempt === 2) throw new Error('Saily: unexpected page (no catalogue; markup changed or bot challenge)');
+      continue;
+    }
+    plans = parsePlans(res.body, iso2);
+  }
   if (!plans.length) throw new Error(`Saily: no single-country USD plans parsed for "${slug}"`);
   plans.sort((x, y) => (x.unlimited - y.unlimited) || ((x.data_gb ?? 0) - (y.data_gb ?? 0)) || x.validity_days - y.validity_days);
 

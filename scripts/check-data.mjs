@@ -24,7 +24,7 @@ if (ageDays > MAX_AGE_DAYS) problems.push(`newest measurement is ${ageDays.toFix
 console.log(`data check: ${items.length} items, ${providers.size} providers, ${destinations.size} destinations, newest ${ageDays.toFixed(1)} days old`);
 // Per provider: valt een enkele scraper stil (Ubigi en Saily stonden eind november zo een week stil
 // terwijl de rest gewoon doorliep), dan blokkeert dat de deploy niet, maar het moet wel zichtbaar zijn
-// in de Actions-run. Hun items verdwijnen na de prune-termijn van de ingest (21 dagen) vanzelf.
+// in de Actions-run. Hun items verdwijnen na de prune-termijn van de ingest (4 dagen) vanzelf.
 const STALE_PROVIDER_DAYS = 2;
 const newestBy = new Map();
 for (const i of items) {

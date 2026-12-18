@@ -2,10 +2,13 @@
 //
 //   node scripts/ingest.mjs                                  alle providers x alle bestemmingen
 //   node scripts/ingest.mjs --providers airalo --slugs japan,italy
-//   node scripts/ingest.mjs --prune-days 21                  oudere items worden verwijderd
+//   node scripts/ingest.mjs --prune-days 4                   oudere items worden verwijderd
 //
 // Een mislukte combinatie laat het vorige item staan (met zijn oude fetched_at); items ouder dan
-// --prune-days (standaard 21) verdwijnen, zodat de site nooit verouderde prijzen als actueel toont.
+// --prune-days (standaard 4) verdwijnen. Kort gehouden omdat een pagina de datum van haar OUDSTE
+// bron toont: met 21 dagen hield een enkele vastgelopen combinatie (Saily VS stond op 8 december)
+// zowel een oude prijs als een oude datum op de pagina, terwijl de rest dagelijks ververst werd.
+// 4 dagen vangt een paar mislukte dagelijkse runs op zonder dat een prijs ouder dan dat zichtbaar blijft.
 import fs from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
@@ -85,7 +88,7 @@ async function main() {
   const skipped = available.filter((p) => ON_HOLD.has(p) && !providers.includes(p));
   if (skipped.length) console.log(`On hold (not fetched): ${skipped.join(", ")}\n`);
   const slugs = arg("slugs") ? arg("slugs").split(",") : ALL_SLUGS;
-  const pruneDays = Number(arg("prune-days") || 21);
+  const pruneDays = Number(arg("prune-days") || 4);
 
   const existing = await readExisting();
   const byKey = new Map((existing.items || []).map((i) => [`${i.provider}|${i.slug}`, i]));
