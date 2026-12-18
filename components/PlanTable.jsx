@@ -13,44 +13,66 @@ function operatorOf(r) {
   return r.name.split(":")[0].trim() || null;
 }
 
+// Eén markup voor mobiel en desktop. Vroeger stond elk plan twee keer in de HTML (kaarten voor
+// mobiel + tabel voor desktop, één van beide verborgen met CSS): een landenpagina telde zo ruim
+// 10.000 woorden aan dubbele rijen. Nu is het één tabel; onder `sm` wordt elke rij een kaart via
+// CSS-grid (prijs rechtsboven, knop over de volle breedte).
 function Rows({ rows, currency, mode, subid, startAt = 0, prev = null }) {
+  const unitLabel = mode === "unlimited" ? "per day" : "per GB";
   return rows.map((r, i) => {
     const link = outbound(r.provider, { url: r.sourceUrl, subid });
     // Vast: de laagste prijs per GB. Unlimited: de goedkoopste per reisduur (de tabel staat op duur).
     const before = i === 0 ? prev : rows[i - 1];
     const best = mode === "unlimited" ? !before || before.days !== r.days : startAt + i === 0;
     return (
-      <tr key={`${r.provider}-${r.dataGb}-${r.days}-${r.price}-${i}`} className={best ? "bg-teal-50" : ""}>
-        <td className="py-3 pr-4 font-medium text-stone-900">{providerName(r.provider)}</td>
-        <td className="py-3 pr-4 text-stone-700">
+      <tr
+        key={`${r.provider}-${r.dataGb}-${r.days}-${r.price}-${i}`}
+        className={`grid grid-cols-[1fr_auto] gap-x-3 py-3 sm:table-row sm:py-0 ${best ? "-mx-3 rounded-lg bg-teal-50 px-3 sm:mx-0 sm:rounded-none sm:px-0" : ""}`}
+      >
+        <td className="col-start-1 row-start-1 font-medium text-stone-900 sm:py-3 sm:pr-4">{providerName(r.provider)}</td>
+        <td className="col-start-1 row-start-2 text-sm text-stone-700 sm:py-3 sm:pr-4">
           {r.unlimited ? "Unlimited" : gb(r.dataGb)}
+          <span className="sm:hidden">, {days(r.days)}</span>
           {operatorOf(r) ? <span className="block text-xs text-stone-600">{operatorOf(r)}</span> : null}
         </td>
-        <td className="py-3 pr-4 text-stone-700 tabular-nums">{days(r.days)}</td>
-        <td className="py-3 pr-4 text-stone-900 tabular-nums">{money(r.price, currency)}</td>
-        <td className="py-3 pr-4 text-stone-900 tabular-nums">
-          {money(mode === "unlimited" ? r.perDay : r.perGb, currency)}
-          {best ? (
-            <span className="ml-2 rounded-full bg-teal-700 px-2 py-0.5 text-xs font-medium text-white">
-              {mode === "unlimited" ? "Cheapest" : "Lowest"}
-            </span>
-          ) : null}
-          {mode === "unlimited" && r.fairUseCap ? (
-            <span
-              className="ml-2 rounded-full bg-amber-100 px-2 py-0.5 text-xs font-medium text-amber-800"
-              title="The provider publishes a daily high-speed allowance; speed is throttled after it."
-            >
-              daily fair-use cap
-            </span>
-          ) : null}
+        <td className="hidden text-stone-700 tabular-nums sm:table-cell sm:py-3 sm:pr-4">{days(r.days)}</td>
+        <td className="col-start-2 row-start-1 text-right text-lg font-semibold text-stone-900 tabular-nums sm:py-3 sm:pr-4 sm:text-left sm:text-sm sm:font-normal">
+          {money(r.price, currency)}
         </td>
-        <td className="py-3 text-right">
+        <td className="col-start-2 row-start-2 text-right text-sm text-stone-900 tabular-nums sm:py-3 sm:pr-4 sm:text-left">
+          {money(mode === "unlimited" ? r.perDay : r.perGb, currency)}
+          <span className="sm:hidden"> {unitLabel}</span>
+        </td>
+        {best || (mode === "unlimited" && r.fairUseCap) ? (
+          <td className="col-span-2 row-start-3 mt-2 flex flex-wrap gap-2 sm:hidden">
+            {best ? (
+              <span className="rounded-full bg-teal-700 px-2 py-0.5 text-xs font-medium text-white">{mode === "unlimited" ? "Cheapest" : "Lowest"}</span>
+            ) : null}
+            {mode === "unlimited" && r.fairUseCap ? (
+              <span className="rounded-full bg-amber-100 px-2 py-0.5 text-xs font-medium text-amber-900">daily fair-use cap</span>
+            ) : null}
+          </td>
+        ) : null}
+        <td className="col-span-2 row-start-4 mt-3 sm:mt-0 sm:py-3 sm:text-right">
+          <span className="hidden sm:mr-3 sm:inline">
+            {best ? (
+              <span className="rounded-full bg-teal-700 px-2 py-0.5 text-xs font-medium text-white">{mode === "unlimited" ? "Cheapest" : "Lowest"}</span>
+            ) : null}
+            {mode === "unlimited" && r.fairUseCap ? (
+              <span
+                className="ml-2 rounded-full bg-amber-100 px-2 py-0.5 text-xs font-medium text-amber-800"
+                title="The provider publishes a daily high-speed allowance; speed is throttled after it."
+              >
+                daily fair-use cap
+              </span>
+            ) : null}
+          </span>
           <a
             href={link.href}
             rel={link.rel}
             target="_blank"
             aria-label={`Buy on ${providerName(r.provider)}, ${planLabel(r)} plan (opens in a new tab)`}
-            className="inline-flex min-h-11 items-center rounded-lg bg-teal-700 px-3 text-sm font-medium text-white hover:bg-teal-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-700"
+            className="inline-flex min-h-11 w-full items-center justify-center rounded-lg bg-teal-700 px-3 text-sm font-medium text-white hover:bg-teal-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-700 sm:w-auto"
           >
             Buy on {providerName(r.provider)} &rarr;
           </a>
@@ -60,73 +82,17 @@ function Rows({ rows, currency, mode, subid, startAt = 0, prev = null }) {
   });
 }
 
-function isBest(rows, i, mode, startAt, prev) {
-  const before = i === 0 ? prev : rows[i - 1];
-  return mode === "unlimited" ? !before || before.days !== rows[i].days : startAt + i === 0;
-}
-
-function Cards({ rows, currency, mode, subid, startAt = 0, prev = null }) {
-  const unitLabel = mode === "unlimited" ? "per day" : "per GB";
-  return (
-    <ul className="divide-y divide-stone-100">
-      {rows.map((r, i) => {
-        const link = outbound(r.provider, { url: r.sourceUrl, subid });
-        const best = isBest(rows, i, mode, startAt, prev);
-        return (
-          <li key={`${r.provider}-${r.dataGb}-${r.days}-${r.price}-${i}`} className={`py-3 ${best ? "bg-teal-50 -mx-3 px-3 rounded-lg" : ""}`}>
-            <div className="flex items-start justify-between gap-3">
-              <div>
-                <p className="font-medium text-stone-900">{providerName(r.provider)}</p>
-                <p className="text-sm text-stone-700">
-                  {r.unlimited ? "Unlimited" : gb(r.dataGb)}, {days(r.days)}
-                  {operatorOf(r) ? <span className="block text-xs text-stone-600">{operatorOf(r)}</span> : null}
-                </p>
-              </div>
-              <div className="text-right">
-                <p className="text-lg font-semibold text-stone-900 tabular-nums">{money(r.price, currency)}</p>
-                <p className="text-sm text-stone-700 tabular-nums">
-                  {money(mode === "unlimited" ? r.perDay : r.perGb, currency)} {unitLabel}
-                </p>
-              </div>
-            </div>
-            {best || (mode === "unlimited" && r.fairUseCap) ? (
-              <div className="mt-2 flex flex-wrap items-center gap-2">
-                {best ? (
-                  <span className="rounded-full bg-teal-700 px-2 py-0.5 text-xs font-medium text-white">
-                    {mode === "unlimited" ? "Cheapest" : "Lowest"}
-                  </span>
-                ) : null}
-                {mode === "unlimited" && r.fairUseCap ? (
-                  <span className="text-xs text-amber-900">
-                    <span className="rounded-full bg-amber-100 px-2 py-0.5 font-medium">daily fair-use cap</span>{" "}
-                    Speed is throttled after the daily allowance.
-                  </span>
-                ) : null}
-              </div>
-            ) : null}
-            <a
-              href={link.href}
-              rel={link.rel}
-              target="_blank"
-              aria-label={`Buy on ${providerName(r.provider)}, ${planLabel(r)} plan (opens in a new tab)`}
-              className="mt-3 inline-flex min-h-11 w-full items-center justify-center rounded-lg bg-teal-700 px-3 text-sm font-medium text-white hover:bg-teal-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-700"
-            >
-              Buy on {providerName(r.provider)} &rarr;
-            </a>
-          </li>
-        );
-      })}
-    </ul>
-  );
-}
-
 export default function PlanTable({ rows, currency, mode = "fixed", subid, caption, initial = 10 }) {
   if (!rows.length) return <p className="text-sm text-stone-600">No plans on file for this destination yet.</p>;
   const head = rows.slice(0, initial);
   const rest = rows.slice(initial);
   const unitLabel = mode === "unlimited" ? "Price per day" : "Price per GB";
+  // Alleen zeggen dat het affiliatelinks zijn als minstens één knop er echt een is.
+  const anyAffiliate = rows.some((r) => outbound(r.provider, {}).affiliate);
+  const tableClass = "block w-full text-sm sm:table sm:min-w-[40rem]";
+  const bodyClass = "block divide-y divide-stone-100 sm:table-row-group";
   const Header = (
-    <thead>
+    <thead className="hidden sm:table-header-group">
       <tr className="border-b border-stone-200 text-left text-xs uppercase text-stone-500">
         <th scope="col" className="py-2 pr-4 font-medium">Provider</th>
         <th scope="col" className="py-2 pr-4 font-medium">Data</th>
@@ -139,27 +105,16 @@ export default function PlanTable({ rows, currency, mode = "fixed", subid, capti
   );
   return (
     <>
-    <div className="rounded-xl border border-stone-200 bg-white px-3 py-2 sm:hidden">
-      <Cards rows={head} currency={currency} mode={mode} subid={subid} />
-      {rest.length ? (
-        <details className="border-t border-stone-100 py-2">
-          <summary className="cursor-pointer py-1 text-sm font-medium text-teal-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-700">
-            Show {rest.length} more plans
-          </summary>
-          <Cards rows={rest} currency={currency} mode={mode} subid={subid} startAt={initial} prev={head[head.length - 1]} />
-        </details>
-      ) : null}
-    </div>
     <div
       role="region"
       aria-label={`${caption}, scrollable table`}
       tabIndex={0}
-      className="relative hidden overflow-x-auto rounded-xl border border-stone-200 bg-white px-5 py-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-700 sm:block"
+      className="relative overflow-x-auto rounded-xl border border-stone-200 bg-white px-3 py-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-700 sm:px-5"
     >
-      <table className="w-full min-w-[40rem] text-sm">
+      <table className={tableClass}>
         <caption className="sr-only">{caption}</caption>
         {Header}
-        <tbody className="divide-y divide-stone-100">
+        <tbody className={bodyClass}>
           <Rows rows={head} currency={currency} mode={mode} subid={subid} />
         </tbody>
       </table>
@@ -168,10 +123,10 @@ export default function PlanTable({ rows, currency, mode = "fixed", subid, capti
           <summary className="cursor-pointer py-1 text-sm font-medium text-teal-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-700">
             Show {rest.length} more plans
           </summary>
-          <table className="mt-2 w-full min-w-[40rem] text-sm">
+          <table className={`mt-2 ${tableClass}`}>
             <caption className="sr-only">{caption} (continued)</caption>
             {Header}
-            <tbody className="divide-y divide-stone-100">
+            <tbody className={bodyClass}>
               <Rows rows={rest} currency={currency} mode={mode} subid={subid} startAt={initial} prev={head[head.length - 1]} />
             </tbody>
           </table>
@@ -179,11 +134,11 @@ export default function PlanTable({ rows, currency, mode = "fixed", subid, capti
       ) : null}
     </div>
     {mode === "unlimited" && rows.some((r) => r.fairUseCap) ? (
-      <p className="mt-2 hidden text-xs text-stone-600 sm:block">
+      <p className="mt-2 text-xs text-stone-600">
         Daily fair-use cap: the provider publishes a daily high-speed allowance, and speed is throttled after it.
       </p>
     ) : null}
-    <p className="mt-2 text-xs text-stone-600">Buy links are affiliate links; ranking uses price only.</p>
+    {anyAffiliate ? <p className="mt-2 text-xs text-stone-600">Some buy links are affiliate links; ranking uses price only.</p> : null}
     </>
   );
 }
