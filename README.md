@@ -27,7 +27,7 @@ Zonder prijsdata (of met maar 1 provider voor een bestemming) toont een bestemmi
 ## Data en ingest
 
 - Alle prijzen worden in een valuta vergeleken (`SITE.currency`, USD). Rijen in een andere valuta worden niet gerangschikt.
-- `ingest` laat een mislukte combinatie staan met zijn oude `fetched_at` en verwijdert items ouder dan 21 dagen (`--prune-days`), zodat de site geen verouderde prijzen als actueel toont. Elke pagina toont de datum van haar oudste prijs.
+- `ingest` laat een mislukte combinatie staan met zijn oude `fetched_at` en verwijdert items ouder dan 4 dagen (`--prune-days`), zodat de site geen verouderde prijzen als actueel toont. Elke pagina toont de datum van haar oudste prijs.
 - Providers met scraper: Airalo, Holafly, Ubigi, Yesim. Jetpac staat on hold (`ON_HOLD` in `scripts/ingest.mjs`) omdat de prijzen op de pagina afwijken van Jetpacs eigen API en niet vaststaat welke bij de kassa geldt. Saily is niet gescraped: Cloudflare weigert niet-browser-clients.
 - Unlimited-plannen worden op gangbare duren gehouden (1, 3, 5, 7, 10, 14, 15, 20, 30, 60, 90 dagen), voor alle providers gelijk.
 - De Airalo-scraper gebruikt de (ongedocumenteerde) API die Airalo's eigen website aanroept. Dat kan zonder aankondiging veranderen. De officiele routes zijn de Airalo Partner API of de Travelpayouts-feed (account nodig).

@@ -5,8 +5,8 @@ import FactsTable, { FairUseNotes } from "@/components/FactsTable";
 import FaqList from "@/components/FaqList";
 import JsonLd from "@/components/JsonLd";
 import { planLabel } from "@/components/PlanTable";
-import { getComparison, providersWithData, validPairs } from "@/lib/data";
-import { fullDate, money } from "@/lib/format";
+import { getComparison, getProviderOverview, providersWithData, validPairs } from "@/lib/data";
+import { fullDate, money, plural } from "@/lib/format";
 import { pairSlug, parsePair, providerName } from "@/lib/providers";
 import { breadcrumbJsonLd } from "@/lib/schema";
 
@@ -54,6 +54,21 @@ function summary(c) {
   return `${date ? `As of ${date}: ` : ""}${sentence}${m.note} Price is only one part of the choice: this comparison does not measure network quality or speed.`;
 }
 
+// Snel oordeel per provider: alleen feiten uit de data (gewonnen bestemmingen, laagste prijs per GB,
+// goedkoopste 7-daags onbeperkt, dekking). Geen smaakoordeel over netwerk of service.
+function pickPoints(c, p) {
+  const ov = getProviderOverview(p);
+  const m = METRIC[c.mode];
+  const points = [];
+  const cap = (t) => t.charAt(0).toUpperCase() + t.slice(1);
+  if (c.wins[p] > 0) points.push(`${cap(m.lower.replace(/^the /, ""))} in ${c.wins[p]} of ${c.shared.length} shared destinations`);
+  if (ov.lowestPerGb) points.push(`Data plans from ${money(ov.lowestPerGb.bestPerGb, ov.currency)} per GB (${ov.lowestPerGb.name})`);
+  else if (ov.hasUnlimited) points.push("Sells only unlimited plans, no fixed data");
+  if (ov.cheapestUnlimited7) points.push(`7-day unlimited from ${money(ov.cheapestUnlimited7.price, ov.currency)} (${ov.cheapestUnlimited7.destination})`);
+  points.push(`Covers ${plural(ov.destinations, "destination")} we track`);
+  return points;
+}
+
 export async function generateMetadata({ params }) {
   const { pair } = await params;
   const p = parsePair(pair);
@@ -64,7 +79,7 @@ export async function generateMetadata({ params }) {
   if (!c.hasPage) return { title: names, alternates: { canonical }, robots: { index: false, follow: true } };
   const what = c.mode === "unlimited7" ? "7-day unlimited plan prices" : "lowest price per GB";
   return {
-    title: `${names} (${new Date().getFullYear()}): eSIM prices compared in ${c.shared.length} destinations`,
+    title: `${names} (${new Date().getFullYear()}): which is cheaper in ${c.shared.length} destinations`,
     description: `${names}: ${what} compared across ${c.shared.length} destinations${c.fetchedAt ? `, prices checked ${fullDate(c.fetchedAt)}` : ""}.`,
     alternates: { canonical },
   };
@@ -95,6 +110,20 @@ export default async function ComparePage({ params }) {
         {providerName(a)} vs {providerName(b)}: eSIM prices compared in {c.shared.length} destinations
       </h1>
       <p className="mt-4 max-w-3xl text-base text-pretty text-stone-800 sm:text-lg">{text}</p>
+
+      <section aria-labelledby="verdict" className="mt-8">
+        <h2 id="verdict" className="sr-only">Quick verdict</h2>
+        <div className="grid gap-4 sm:grid-cols-2">
+          {[a, b].map((x) => (
+            <div key={x} className="rounded-xl border border-stone-200 bg-white p-5">
+              <p className="text-lg font-semibold text-stone-900">{providerName(x)} at a glance</p>
+              <ul className="mt-2 list-disc space-y-1 pl-5 text-sm text-pretty text-stone-700">
+                {pickPoints(c, x).map((t) => <li key={t}>{t}</li>)}
+              </ul>
+            </div>
+          ))}
+        </div>
+      </section>
 
       <section aria-labelledby="by-destination" className="mt-12">
         <h2 id="by-destination" className="text-2xl font-semibold text-balance text-stone-900">{m.column} by destination</h2>
