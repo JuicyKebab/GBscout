@@ -29,6 +29,9 @@ jobs:
       # heeft Google Chrome maar geen scherm: xvfb-run geeft een virtueel scherm.
       - name: Fetch current prices
         run: xvfb-run -a node scripts/ingest.mjs
+        env:
+          # Privefeed van Roam2Go: URL niet publiceren (publieke repo), daarom een secret.
+          ROAM2GO_FEED_URL: ${{ secrets.ROAM2GO_FEED_URL }}
 
       # Stopt de workflow als de data er dun of verouderd uitziet: dan blijft de vorige versie live.
       - name: Check the data before deploying
@@ -64,6 +67,7 @@ jobs:
           AFF_UBIGI: ${{ secrets.AFF_UBIGI }}
           AFF_HOLAFLY: ${{ secrets.AFF_HOLAFLY }}
           AFF_SAILY: ${{ secrets.AFF_SAILY }}
+          NEXT_PUBLIC_PROMO_ROAM2GO: GBSCOUT
 
       - name: Deploy to Cloudflare
         run: npx wrangler deploy

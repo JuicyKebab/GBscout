@@ -21,6 +21,7 @@
 //   node scripts/providers/saily.mjs japan [italy ...]
 import { pathToFileURL } from 'node:url';
 import { chromium } from 'playwright-core';
+import { ISO2 } from '../../lib/iso2.mjs';
 
 const SITE = 'https://saily.com';
 const MIN_INTERVAL_MS = 1500;
@@ -56,20 +57,6 @@ export async function teardown() {
 // Onze slug -> ISO2 (covered_countries gebruikt ISO2). Regio's (europe/asia/global) staan er NIET in:
 // Saily-regioplannen zijn niet vergelijkbaar met de landgebaseerde ranking, dus die bestemmingen
 // krijgen gewoon geen Saily-bron.
-const ISO2 = {
-  'united-states': 'US', japan: 'JP', 'united-kingdom': 'GB', italy: 'IT', china: 'CN', canada: 'CA',
-  mexico: 'MX', france: 'FR', thailand: 'TH', spain: 'ES', philippines: 'PH', india: 'IN', australia: 'AU',
-  vietnam: 'VN', turkey: 'TR', 'costa-rica': 'CR', portugal: 'PT', ireland: 'IE', 'south-korea': 'KR',
-  germany: 'DE', greece: 'GR', indonesia: 'ID', singapore: 'SG', taiwan: 'TW', 'new-zealand': 'NZ',
-  iceland: 'IS', colombia: 'CO', brazil: 'BR', peru: 'PE', 'hong-kong': 'HK', switzerland: 'CH', morocco: 'MA',
-  'dominican-republic': 'DO', egypt: 'EG', 'south-africa': 'ZA', israel: 'IL', uae: 'AE', jamaica: 'JM',
-  panama: 'PA', norway: 'NO', sweden: 'SE', 'saudi-arabia': 'SA', croatia: 'HR', chile: 'CL', ecuador: 'EC',
-  cuba: 'CU', albania: 'AL', kenya: 'KE', pakistan: 'PK', malaysia: 'MY', denmark: 'DK', cambodia: 'KH',
-  lebanon: 'LB', tanzania: 'TZ', jordan: 'JO', austria: 'AT', tunisia: 'TN', bahamas: 'BS', laos: 'LA',
-  'sri-lanka': 'LK', romania: 'RO', fiji: 'FJ', hungary: 'HU', russia: 'RU', 'puerto-rico': 'PR',
-  uzbekistan: 'UZ', argentina: 'AR', georgia: 'GE', maldives: 'MV', bolivia: 'BO', cyprus: 'CY',
-  poland: 'PL', qatar: 'QA', netherlands: 'NL',
-};
 
 // Enkele slugs wijken af van Saily's land-slug in de URL.
 const PAGE_SLUG = { uae: 'united-arab-emirates' };
