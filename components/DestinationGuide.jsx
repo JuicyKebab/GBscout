@@ -5,20 +5,30 @@ import { providerName } from "@/lib/providers";
 // uit data/plans.json (het network-veld per plan); de setup-stappen zijn universele eSIM-feiten.
 
 /** Per provider de unieke netwerken die we in de plannen van deze bestemming zagen. */
-function networksByProvider(offers) {
+// Eén plan noemt vaak meerdere netwerken ("KDDI, Softbank" of "KDDI/au"), en providers spellen
+// dezelfde operator op verschillende manieren ("NTT Docomo", "NTT docomo", "DOCOMO"). Splits per
+// operator en ontdubbel op een genormaliseerde sleutel; de eerst geziene schrijfwijze blijft staan.
+export function networksByProvider(offers, place = "") {
+  const placeKey = place.toLowerCase().replace(/[^a-z0-9]/g, "");
   const map = new Map();
   for (const r of offers.rows) {
     if (!r.network) continue;
-    if (!map.has(r.provider)) map.set(r.provider, new Set());
-    map.get(r.provider).add(r.network);
+    if (!map.has(r.provider)) map.set(r.provider, new Map());
+    const seen = map.get(r.provider);
+    for (const part of r.network.split(/\s*[,/]\s*/)) {
+      const name = part.trim();
+      let key = name.toLowerCase().replace(/^ntt\s+/, "").replace(/\s+mobile$/, "").replace(/[^a-z0-9]/g, "");
+      if (placeKey && key.endsWith(placeKey) && key.length > placeKey.length) key = key.slice(0, -placeKey.length);
+      if (key && !seen.has(key)) seen.set(key, name);
+    }
   }
   return [...map.entries()]
-    .map(([provider, nets]) => ({ provider, networks: [...nets].sort() }))
+    .map(([provider, nets]) => ({ provider, networks: [...nets.values()].sort((x, y) => x.localeCompare(y)) }))
     .sort((a, b) => providerName(a.provider).localeCompare(providerName(b.provider)));
 }
 
 export default function DestinationGuide({ offers, place }) {
-  const nets = networksByProvider(offers);
+  const nets = networksByProvider(offers, place);
 
   return (
     <section aria-labelledby="guide" className="mt-12 border-t border-stone-200 pt-10">

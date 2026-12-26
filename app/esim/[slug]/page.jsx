@@ -44,7 +44,7 @@ function answerText(d, o) {
   const date = fullDate(o.fetchedAt);
   const { lowestPerGb: l, cheapest5gb: c5, cheapestUnlimited: cu } = o.verdicts;
   const parts = [
-    `${date ? `As of ${date}, we` : "We"} list ${o.rows.length} plans from ${plural(o.providers.length, "provider")} for ${forName(d)}, ranked on price per GB.`,
+    `${date ? `As of ${date}, we` : "We"} compared ${o.rows.length} plans from ${plural(o.providers.length, "provider")} for ${forName(d)}, ranked on price per GB.`,
   ];
   if (l) parts.push(`The lowest is ${providerName(l.provider)} at ${money(l.perGb, o.currency)} per GB: its ${planLabel(l)} for ${money(l.price, o.currency)}.`);
   if (c5) parts.push(`For a bit more headroom, the cheapest plan with 5 GB or more and at least 7 days of validity is ${providerName(c5.provider)}, ${planLabel(c5)} at ${money(c5.price, o.currency)}.`);
