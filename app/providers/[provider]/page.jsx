@@ -8,7 +8,7 @@ import { ProviderFacts, FairUseNotes } from "@/components/FactsTable";
 import Byline from "@/components/Byline";
 import { getProviderOverview, providersWithData, getAlternatives } from "@/lib/data";
 import { fullDate, money, plural } from "@/lib/format";
-import { outbound, providerName, providerPromo, pairSlug, PAIRS } from "@/lib/providers";
+import { hasDestinationPages, outbound, providerName, providerPromo, pairSlug, PAIRS } from "@/lib/providers";
 import { breadcrumbJsonLd } from "@/lib/schema";
 
 export const dynamicParams = false;
@@ -146,8 +146,8 @@ export default async function ProviderPage({ params }) {
                     {o.hasFixed ? <td className="py-3 pr-4 tabular-nums text-stone-700">{r.bestPerGb != null ? `${money(r.bestPerGb, o.currency)}/GB` : "n/a"}</td> : null}
                     <td className="py-3 pr-4 tabular-nums text-stone-700">{money(r.cheapestPrice, o.currency)}</td>
                     <td className="py-3 text-right">
-                      <Link href={`/providers/${provider}/${r.slug}`} className="text-sm font-medium text-teal-800 underline-offset-2 hover:underline">
-                        {name} in {r.name}
+                      <Link href={hasDestinationPages(provider) ? `/providers/${provider}/${r.slug}` : `/esim/${r.slug}`} className="text-sm font-medium text-teal-800 underline-offset-2 hover:underline">
+                        {hasDestinationPages(provider) ? `${name} in ${r.name}` : `Compare for ${r.name}`}
                       </Link>
                     </td>
                   </tr>
@@ -161,7 +161,7 @@ export default async function ProviderPage({ params }) {
         </section>
       ) : null}
 
-      {o.rows.length ? (
+      {o.rows.length && hasDestinationPages(provider) ? (
         <section aria-labelledby="all-destinations" className="mt-12">
           <h2 id="all-destinations" className="text-lg font-semibold text-stone-900">All {name} destinations</h2>
           <p className="mt-2 text-sm text-stone-600">Every destination where we have verified {name} prices.</p>

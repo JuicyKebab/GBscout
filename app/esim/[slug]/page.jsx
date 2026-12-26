@@ -13,7 +13,7 @@ import { FairUseNotes } from "@/components/FactsTable";
 import { DESTINATIONS, getDestination, forName } from "@/lib/destinations";
 import { getOffers, providersWithData, shownRows } from "@/lib/data";
 import { days, fullDate, money, plural } from "@/lib/format";
-import { outbound, providerName } from "@/lib/providers";
+import { hasDestinationPages, outbound, providerName } from "@/lib/providers";
 import { breadcrumbJsonLd, itemListJsonLd } from "@/lib/schema";
 
 export const dynamicParams = false;
@@ -175,7 +175,7 @@ export default async function DestinationPage({ params }) {
           {shown.hiddenFixed > 0 ? (
             <p className="mt-2 text-xs text-stone-600">
               {shown.hiddenFixed} more plans are not shown because another plan gives at least as much data and validity for
-              less money. Each provider&rsquo;s full list is on its page below.
+              less money. Each provider&rsquo;s own site has its full list.
             </p>
           ) : null}
         </section>
@@ -194,7 +194,7 @@ export default async function DestinationPage({ params }) {
           {shown.hiddenUnlimited > 0 ? (
             <p className="mt-2 text-xs text-stone-600">
               Per trip length we show the three cheapest plans, plus one plan from each other provider; {shown.hiddenUnlimited} more are
-              on the provider pages below.
+              on the providers&rsquo; own sites.
             </p>
           ) : null}
           <FairUseNotes providers={o.providers} />
@@ -233,9 +233,9 @@ export default async function DestinationPage({ params }) {
 
       <section aria-labelledby="by-provider" className="mt-12">
         <h2 id="by-provider" className="text-lg font-semibold text-stone-900">{forName(d)} eSIM, by provider</h2>
-        <p className="mt-2 text-sm text-stone-600">Every plan from a single provider for {forName(d)}, with its price per GB and how it ranks.</p>
+        <p className="mt-2 text-sm text-stone-600">Every plan from one of the larger providers for {forName(d)}, with its price per GB and how it ranks.</p>
         <ul className="mt-3 flex flex-wrap gap-2">
-          {o.providers.map((p) => (
+          {o.providers.filter(hasDestinationPages).map((p) => (
             <li key={p}>
               <Link href={`/providers/${p}/${slug}`} className="inline-flex min-h-11 items-center rounded-lg border border-stone-200 bg-white px-3 text-sm hover:border-teal-700">
                 {providerName(p)} eSIM for {forName(d)}
