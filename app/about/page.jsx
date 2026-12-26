@@ -32,7 +32,8 @@ export default function AboutPage() {
         <p>
           {SITE.name} is not a reseller and does not sell eSIMs. {SITE.operatorName ? "I" : "We"} only list providers
           after verifying their prices, which is why you see a curated handful rather than a 200-brand directory. The
-          ranking uses price only. It is never influenced by commission.
+          ranking uses price only. It is never influenced by commission. Providers can apply on the{" "}
+          <Link href="/get-listed" className="underline underline-offset-2 hover:text-stone-900">get listed</Link> page.
         </p>
         <h2 className="pt-2 text-xl font-semibold text-stone-900">How {SITE.name} makes money</h2>
         <p>
