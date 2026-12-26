@@ -41,6 +41,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 // leesbare, vergelijkbare tabel houden we alleen de gangbare duren over, voor alle providers gelijk.
 // Gedeeld met het feedformaat (lib/feed-format.mjs), zodat de feed-checker dezelfde looptijden aanvaardt.
 import { UNLIMITED_DAYS } from "../lib/feed-format.mjs";
+import { dedupePlans } from "../lib/dedupe-plans.mjs";
 
 // Geen em-dashes in tekst die op de site komt (huisstijl): een provider die er een in een plannaam of
 // netwerknaam zet, krijgt een komma.
@@ -70,7 +71,7 @@ function cleanPlans(plans) {
         : {}),
     });
   }
-  return out;
+  return dedupePlans(out);
 }
 
 async function readExisting() {

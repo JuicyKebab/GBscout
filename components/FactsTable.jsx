@@ -18,10 +18,11 @@ function format(field) {
   if (v == null) return null;
   if (typeof v === "boolean") return { main: v ? "Yes" : "No" };
   if (typeof v === "object" && !Array.isArray(v)) {
-    const flag = ["allowed", "possible", "included"].find((k) => typeof v[k] === "boolean");
+    const flag = ["allowed", "possible", "included", "required"].find((k) => k in v);
     const detail = v.details || v.conditions || null;
-    if (flag) return { main: v[flag] ? "Yes" : "No", detail };
-    return { main: Object.values(v).map(String).join(", ") };
+    if (flag) return { main: v[flag] === true ? "Yes" : v[flag] === false ? "No" : "Not verified", detail };
+    const vals = Object.values(v).filter((x) => x != null);
+    return vals.length ? { main: vals.map(String).join(", ") } : null;
   }
   if (Array.isArray(v)) return { main: v.join(", ") };
   return { main: String(v) };

@@ -11,7 +11,7 @@ import RoamingCompare from "@/components/RoamingCompare";
 import Freshness from "@/components/Freshness";
 import { FairUseNotes } from "@/components/FactsTable";
 import { DESTINATIONS, getDestination, forName } from "@/lib/destinations";
-import { getOffers, providersWithData } from "@/lib/data";
+import { getOffers, providersWithData, shownRows } from "@/lib/data";
 import { days, fullDate, money, plural } from "@/lib/format";
 import { outbound, providerName } from "@/lib/providers";
 import { breadcrumbJsonLd, itemListJsonLd } from "@/lib/schema";
@@ -49,7 +49,7 @@ function answerText(d, o) {
   ];
   if (l) parts.push(`The lowest is ${providerName(l.provider)} at ${money(l.perGb, o.currency)} per GB: its ${planLabel(l)} for ${money(l.price, o.currency)}.`);
   if (c5) parts.push(`For a bit more headroom, the cheapest plan with 5 GB or more and at least 7 days of validity is ${providerName(c5.provider)}, ${planLabel(c5)} at ${money(c5.price, o.currency)}.`);
-  if (cu) parts.push(`The cheapest unlimited plan of 7 days or longer is ${providerName(cu.provider)} at ${money(cu.price, o.currency)} for ${days(cu.days)}.`);
+  if (cu) parts.push(`The cheapest unlimited plan of 7 days or longer, with at least 1 GB a day at full speed, is ${providerName(cu.provider)} at ${money(cu.price, o.currency)} for ${days(cu.days)}.`);
   parts.push("Prices move often, so check the provider's page before you buy.");
   return parts.join(" ");
 }
@@ -115,6 +115,7 @@ export default async function DestinationPage({ params }) {
   }
 
   const deVersion = destinationAlternates(slug)?.de || null;
+  const shown = shownRows(o);
   const faqs = faqsFor(d, o);
   const anyAffiliate = o.providers.some((p) => outbound(p, {}).affiliate);
   const subid = `esim-${slug}`;
@@ -176,8 +177,14 @@ export default async function DestinationPage({ params }) {
           <h2 id="fixed" className="text-2xl font-semibold text-balance text-stone-900">Fixed-data plans, ranked by price per GB</h2>
           <p className="mt-2 text-sm text-stone-600">The highlighted row has the lowest price per GB.</p>
           <div className="mt-4">
-            <FilteredPlanTable rows={o.fixed} currency={o.currency} subid={subid} caption={`eSIM plans for ${forName(d)} ranked by price per GB`} />
+            <FilteredPlanTable rows={shown.fixed} currency={o.currency} subid={subid} caption={`eSIM plans for ${forName(d)} ranked by price per GB`} />
           </div>
+          {shown.hiddenFixed > 0 ? (
+            <p className="mt-2 text-xs text-stone-600">
+              {shown.hiddenFixed} more plans are not shown because another plan gives at least as much data and validity for
+              less money. Each provider&rsquo;s full list is on its page below.
+            </p>
+          ) : null}
         </section>
       ) : null}
 
@@ -189,8 +196,14 @@ export default async function DestinationPage({ params }) {
             amount of data. Read the provider's terms.
           </p>
           <div className="mt-4">
-            <PlanTable rows={o.unlimited} currency={o.currency} mode="unlimited" subid={subid} caption={`Unlimited eSIM plans for ${forName(d)} by trip length`} />
+            <PlanTable rows={shown.unlimited} currency={o.currency} mode="unlimited" subid={subid} caption={`Unlimited eSIM plans for ${forName(d)} by trip length`} />
           </div>
+          {shown.hiddenUnlimited > 0 ? (
+            <p className="mt-2 text-xs text-stone-600">
+              Per trip length we show the three cheapest plans, plus one plan from each other provider; {shown.hiddenUnlimited} more are
+              on the provider pages below.
+            </p>
+          ) : null}
           <FairUseNotes providers={o.providers} />
         </section>
       ) : null}

@@ -64,6 +64,8 @@ export default function sitemap() {
     { url: absoluteUrl("/esim-price-changes"), lastModified, changeFrequency: "weekly", priority: 0.6 },
     { url: absoluteUrl("/esim-price-spread"), lastModified, changeFrequency: "weekly", priority: 0.6 },
     { url: absoluteUrl("/embed"), lastModified, changeFrequency: "monthly", priority: 0.4 },
+    { url: absoluteUrl("/mcp-server"), changeFrequency: "monthly", priority: 0.4 },
+    { url: absoluteUrl("/about"), changeFrequency: "yearly", priority: 0.3 },
     ...destinations,
     ...de,
     ...providers,

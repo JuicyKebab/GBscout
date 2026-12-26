@@ -9,7 +9,7 @@ import PlanTable, { planLabel } from "@/components/PlanTable";
 import FilteredPlanTable from "@/components/FilteredPlanTable";
 import Verdicts from "@/components/Verdicts";
 import Freshness from "@/components/Freshness";
-import { getOffers } from "@/lib/data";
+import { getOffers, shownRows } from "@/lib/data";
 import { offersInEur } from "@/lib/fx";
 import { deByDeSlug, money, days, fullDate } from "@/lib/i18n";
 import { deDestinationsWithPage } from "@/lib/de";
@@ -60,7 +60,7 @@ function answerText(d, o) {
   ];
   if (l) parts.push(`Am günstigsten ist ${providerName(l.provider)} mit ${money(l.perGb, "EUR", "de")} pro GB: der Tarif ${planLabel(l, "de")} für ${money(l.price, "EUR", "de")}.`);
   if (c5) parts.push(`Wenn du etwas mehr Puffer willst: Der günstigste Tarif mit mindestens 5 GB und 7 Tagen Laufzeit ist ${providerName(c5.provider)}, ${planLabel(c5, "de")} für ${money(c5.price, "EUR", "de")}.`);
-  if (cu) parts.push(`Der günstigste unbegrenzte Tarif ab 7 Tagen kommt von ${providerName(cu.provider)}: ${money(cu.price, "EUR", "de")} für ${days(cu.days, "de")}.`);
+  if (cu) parts.push(`Der günstigste unbegrenzte Tarif ab 7 Tagen mit mindestens 1 GB pro Tag bei voller Geschwindigkeit kommt von ${providerName(cu.provider)}: ${money(cu.price, "EUR", "de")} für ${days(cu.days, "de")}.`);
   parts.push("Die Preise ändern sich oft. Prüf den Preis beim Anbieter, bevor du kaufst.");
   return parts.join(" ");
 }
@@ -122,6 +122,7 @@ export default async function DeDestinationPage({ params }) {
   const anyAffiliate = o.providers.some((p) => outbound(p, {}).affiliate);
   const subid = `de-esim-${d.slug}`;
   const twoMetrics = o.fixed.length > 0 && o.unlimited.length > 0;
+  const shown = shownRows(o);
   const nets = networksByProvider(o);
   const others = deDestinationsWithPage().filter((x) => x.slug !== d.slug);
 
@@ -159,8 +160,14 @@ export default async function DeDestinationPage({ params }) {
           <h2 id="fest" className="text-2xl font-semibold text-balance text-stone-900">Tarife mit festem Datenvolumen, nach Preis pro GB</h2>
           <p className="mt-2 text-sm text-stone-600">Die markierte Zeile hat den günstigsten Preis pro GB.</p>
           <div className="mt-4">
-            <FilteredPlanTable rows={o.fixed} currency="EUR" subid={subid} caption={`eSIM-Tarife für ${d.phrase} nach Preis pro GB`} lang="de" />
+            <FilteredPlanTable rows={shown.fixed} currency="EUR" subid={subid} caption={`eSIM-Tarife für ${d.phrase} nach Preis pro GB`} lang="de" />
           </div>
+          {shown.hiddenFixed > 0 ? (
+            <p className="mt-2 text-xs text-stone-600">
+              {shown.hiddenFixed} weitere Tarife zeigen wir nicht, weil ein anderer Tarif mindestens genauso viel Datenvolumen und
+              Laufzeit für weniger Geld bietet.
+            </p>
+          ) : null}
         </section>
       ) : null}
 
@@ -172,8 +179,14 @@ export default async function DeDestinationPage({ params }) {
             täglichen Volumen gedrosselt. Lies die Bedingungen des Anbieters.
           </p>
           <div className="mt-4">
-            <PlanTable rows={o.unlimited} currency="EUR" mode="unlimited" subid={subid} caption={`Unbegrenzte eSIM-Tarife für ${d.phrase} nach Reisedauer`} lang="de" />
+            <PlanTable rows={shown.unlimited} currency="EUR" mode="unlimited" subid={subid} caption={`Unbegrenzte eSIM-Tarife für ${d.phrase} nach Reisedauer`} lang="de" />
           </div>
+          {shown.hiddenUnlimited > 0 ? (
+            <p className="mt-2 text-xs text-stone-600">
+              Pro Reisedauer zeigen wir die drei günstigsten Tarife und dazu einen Tarif von jedem weiteren Anbieter;{" "}
+              {shown.hiddenUnlimited} weitere lassen wir weg.
+            </p>
+          ) : null}
         </section>
       ) : null}
 

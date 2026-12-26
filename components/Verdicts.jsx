@@ -1,6 +1,6 @@
 import { money, T } from "@/lib/i18n";
 import { providerName } from "@/lib/providers";
-import { planLabel } from "./PlanTable";
+import { planLabel, unlimitedTerms } from "./PlanTable";
 
 function Card({ title, row, currency, line, note, lang }) {
   if (!row) return null;
@@ -9,6 +9,7 @@ function Card({ title, row, currency, line, note, lang }) {
       <p className="text-xs font-medium uppercase text-stone-500">{title}</p>
       <p className="mt-2 text-lg font-semibold text-stone-900">{providerName(row.provider)}</p>
       <p className="text-sm text-stone-700">{planLabel(row, lang)}</p>
+      {unlimitedTerms(row, lang) ? <p className="text-xs text-stone-600">{unlimitedTerms(row, lang)}</p> : null}
       <p className="mt-3 text-2xl font-semibold text-teal-800 tabular-nums">{money(row.price, currency, lang)}</p>
       <p className="mt-1 text-sm text-stone-600 tabular-nums">{line(row)}</p>
       {note ? <p className="mt-2 text-xs text-stone-600">{note}</p> : null}
