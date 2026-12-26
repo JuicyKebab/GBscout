@@ -8,8 +8,9 @@ import { providerName } from "@/lib/providers";
 // Eén plan noemt vaak meerdere netwerken ("KDDI, Softbank" of "KDDI/au"), en providers spellen
 // dezelfde operator op verschillende manieren ("NTT Docomo", "NTT docomo", "DOCOMO"). Splits per
 // operator en ontdubbel op een genormaliseerde sleutel; de eerst geziene schrijfwijze blijft staan.
-export function networksByProvider(offers, place = "") {
-  const placeKey = place.toLowerCase().replace(/[^a-z0-9]/g, "");
+// `slug` is de Engelse bestemmingsslug ("turkey"): "Vodafone Turkey" en "Vodafone" zijn hetzelfde netwerk.
+export function networksByProvider(offers, slug = "") {
+  const placeKey = slug.replace(/[^a-z0-9]/g, "");
   const map = new Map();
   for (const r of offers.rows) {
     if (!r.network) continue;
@@ -17,7 +18,7 @@ export function networksByProvider(offers, place = "") {
     const seen = map.get(r.provider);
     for (const part of r.network.split(/\s*[,/]\s*/)) {
       const name = part.trim();
-      let key = name.toLowerCase().replace(/^ntt\s+/, "").replace(/\s+mobile$/, "").replace(/[^a-z0-9]/g, "");
+      let key = name.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/^ntt\s+/, "").replace(/\s+mobile$/, "").replace(/[^a-z0-9]/g, "");
       if (placeKey && key.endsWith(placeKey) && key.length > placeKey.length) key = key.slice(0, -placeKey.length);
       if (key && !seen.has(key)) seen.set(key, name);
     }
@@ -27,8 +28,8 @@ export function networksByProvider(offers, place = "") {
     .sort((a, b) => providerName(a.provider).localeCompare(providerName(b.provider)));
 }
 
-export default function DestinationGuide({ offers, place }) {
-  const nets = networksByProvider(offers, place);
+export default function DestinationGuide({ offers, place, slug }) {
+  const nets = networksByProvider(offers, slug);
 
   return (
     <section aria-labelledby="guide" className="mt-12 border-t border-stone-200 pt-10">
