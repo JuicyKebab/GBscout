@@ -10,7 +10,7 @@ import { DestinationProviderFacts, FairUseNotes } from "@/components/FactsTable"
 import { getDestination, forName } from "@/lib/destinations";
 import { getProviderDestination, getProviderOverview, providerDestinationPairs, providersWithData, validPairs } from "@/lib/data";
 import { fullDate, money, plural } from "@/lib/format";
-import { outbound, providerName, providerPromo, pairSlug } from "@/lib/providers";
+import { hasDestinationPages, outbound, providerName, providerPromo, pairSlug } from "@/lib/providers";
 import { breadcrumbJsonLd, itemListJsonLd } from "@/lib/schema";
 
 export const dynamicParams = false;
@@ -229,7 +229,7 @@ export default async function ProviderDestinationPage({ params }) {
                   <tr key={x.provider} className={x.provider === provider ? "bg-teal-50" : ""}>
                     <td className="py-3 pr-4 tabular-nums text-stone-500">{i + 1}</td>
                     <th scope="row" className="py-3 pr-4 text-left font-medium text-stone-900">
-                      {x.provider === provider ? name : (
+                      {x.provider === provider ? name : !hasDestinationPages(x.provider) ? providerName(x.provider) : (
                         <Link href={`/providers/${x.provider}/${slug}`} className="underline-offset-2 hover:underline">
                           {providerName(x.provider)}
                         </Link>

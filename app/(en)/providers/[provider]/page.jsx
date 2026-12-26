@@ -6,9 +6,9 @@ import FaqList from "@/components/FaqList";
 import JsonLd from "@/components/JsonLd";
 import { ProviderFacts, FairUseNotes } from "@/components/FactsTable";
 import Byline from "@/components/Byline";
-import { getProviderOverview, providersWithData, getAlternatives } from "@/lib/data";
+import { getFacts, getProviderOverview, providersWithData, getAlternatives } from "@/lib/data";
 import { fullDate, money, plural } from "@/lib/format";
-import { outbound, providerName, providerPromo, pairSlug, PAIRS } from "@/lib/providers";
+import { hasDestinationPages, outbound, providerName, providerPromo, pairSlug, PAIRS } from "@/lib/providers";
 import { breadcrumbJsonLd } from "@/lib/schema";
 
 export const dynamicParams = false;
@@ -71,7 +71,9 @@ export default async function ProviderPage({ params }) {
 
   // Top bestemmingen voor deze provider (op prijs per GB als er vaste plannen zijn, anders op
   // goedkoopste plan). Elke rij linkt de bestemmingspagina (interne links naar de long-tail).
-  const tableRows = o.rows.filter((r) => (o.hasFixed ? r.bestPerGb != null : true)).slice(0, 12);
+  // Providers zonder eigen bestemmingspagina's tonen hier al hun bestemmingen: dit is hun enige pagina.
+  const tableRows = o.rows.filter((r) => (o.hasFixed ? r.bestPerGb != null : true)).slice(0, hasDestinationPages(provider) ? 12 : undefined);
+  const hasFacts = Boolean(getFacts()[provider]);
 
   const faqs = [
     {
@@ -87,7 +89,7 @@ export default async function ProviderPage({ params }) {
     {
       q: `Does ${name} offer unlimited data?`,
       a: o.hasUnlimited
-        ? `Yes. ${name} sells unlimited plans, which typically slow down after a daily amount of high-speed data. See the limits each provider states below.`
+        ? `Yes. ${name} sells unlimited plans, which typically slow down after a daily amount of high-speed data. ${hasFacts ? "See the limits it states below." : "Check its fair-use terms before you buy."}`
         : `On the destinations we track, we did not find unlimited plans from ${name}; it sells fixed-data plans. Check the provider's page for the latest.`,
     },
   ];
@@ -105,14 +107,12 @@ export default async function ProviderPage({ params }) {
       <Byline className="mt-1" />
       <p className="mt-4 max-w-3xl text-base text-pretty text-stone-800 sm:text-lg">{answerText(name, o)}</p>
 
-      {cta.affiliate ? (
-        <p className="mt-6">
-          <a href={cta.href} rel={cta.rel} target="_blank" className="inline-block rounded-lg bg-teal-700 px-4 py-2 text-sm font-medium text-white hover:bg-teal-800">
-            Visit {name}
-          </a>
-          <span className="ml-3 text-sm text-stone-500">Affiliate link. It does not change our price-only ranking.</span>
-        </p>
-      ) : null}
+      <p className="mt-6">
+        <a href={cta.href} rel={cta.rel} target="_blank" className="inline-block rounded-lg bg-teal-700 px-4 py-2 text-sm font-medium text-white hover:bg-teal-800">
+          Visit {name}
+        </a>
+        {cta.affiliate ? <span className="ml-3 text-sm text-stone-500">Affiliate link. It does not change our price-only ranking.</span> : null}
+      </p>
 
       {/* Promo-regel: alleen tonen als er een ECHTE, via env gezette code is (zie lib/providers.js). */}
       {promo ? (
@@ -127,14 +127,14 @@ export default async function ProviderPage({ params }) {
             {name} prices by destination{o.hasFixed ? ", best price per GB" : ""}
           </h2>
           <div className="relative mt-4 overflow-x-auto rounded-xl border border-stone-200 bg-white px-5 py-2">
-            <table className="w-full min-w-[28rem] text-sm">
+            <table className={`w-full text-sm ${hasDestinationPages(provider) ? "min-w-[28rem]" : ""}`}>
               <caption className="sr-only">{name} prices per destination</caption>
               <thead>
                 <tr className="border-b border-stone-200 text-left text-xs uppercase text-stone-500">
                   <th scope="col" className="py-2 pr-4 font-medium">Destination</th>
                   {o.hasFixed ? <th scope="col" className="py-2 pr-4 font-medium">Best price / GB</th> : null}
                   <th scope="col" className="py-2 pr-4 font-medium">From</th>
-                  <th scope="col" className="py-2 font-medium"><span className="sr-only">Link</span></th>
+                  {hasDestinationPages(provider) ? <th scope="col" className="py-2 font-medium"><span className="sr-only">Link</span></th> : null}
                 </tr>
               </thead>
               <tbody className="divide-y divide-stone-100">
@@ -145,11 +145,13 @@ export default async function ProviderPage({ params }) {
                     </th>
                     {o.hasFixed ? <td className="py-3 pr-4 tabular-nums text-stone-700">{r.bestPerGb != null ? `${money(r.bestPerGb, o.currency)}/GB` : "n/a"}</td> : null}
                     <td className="py-3 pr-4 tabular-nums text-stone-700">{money(r.cheapestPrice, o.currency)}</td>
-                    <td className="py-3 text-right">
-                      <Link href={`/providers/${provider}/${r.slug}`} className="text-sm font-medium text-teal-800 underline-offset-2 hover:underline">
-                        {name} in {r.name}
-                      </Link>
-                    </td>
+                    {hasDestinationPages(provider) ? (
+                      <td className="py-3 text-right">
+                        <Link href={`/providers/${provider}/${r.slug}`} className="text-sm font-medium text-teal-800 underline-offset-2 hover:underline">
+                          {name} in {r.name}
+                        </Link>
+                      </td>
+                    ) : null}
                   </tr>
                 ))}
               </tbody>
@@ -161,7 +163,7 @@ export default async function ProviderPage({ params }) {
         </section>
       ) : null}
 
-      {o.rows.length ? (
+      {o.rows.length && hasDestinationPages(provider) ? (
         <section aria-labelledby="all-destinations" className="mt-12">
           <h2 id="all-destinations" className="text-lg font-semibold text-stone-900">All {name} destinations</h2>
           <p className="mt-2 text-sm text-stone-600">Every destination where we have verified {name} prices.</p>
