@@ -13,6 +13,13 @@ function operatorOf(r) {
   return r.name.split(":")[0].trim() || null;
 }
 
+// Onbeperkte dagbundels en snelheidslimieten: "Unlimited (1 GB/day, then 128 kbps)" -> "1 GB/day, then 128 kbps".
+// Zonder deze regel leken een 500 MB/dag-bundel en een echt onbeperkt plan in de tabel identiek.
+export function unlimitedTerms(r) {
+  if (!r.unlimited) return null;
+  return /^Unlimited \((.+)\)$/.exec(r.name || "")?.[1] || null;
+}
+
 // Eén markup voor mobiel en desktop. Vroeger stond elk plan twee keer in de HTML (kaarten voor
 // mobiel + tabel voor desktop, één van beide verborgen met CSS): een landenpagina telde zo ruim
 // 10.000 woorden aan dubbele rijen. Nu is het één tabel; onder `sm` wordt elke rij een kaart via
@@ -34,6 +41,7 @@ function Rows({ rows, currency, mode, subid, startAt = 0, prev = null }) {
           {r.unlimited ? "Unlimited" : gb(r.dataGb)}
           <span className="sm:hidden">, {days(r.days)}</span>
           {operatorOf(r) ? <span className="block text-xs text-stone-600">{operatorOf(r)}</span> : null}
+          {unlimitedTerms(r) ? <span className="block text-xs text-stone-600">{unlimitedTerms(r)}</span> : null}
         </td>
         <td className="hidden text-stone-700 tabular-nums sm:table-cell sm:py-3 sm:pr-4">{days(r.days)}</td>
         <td className="col-start-2 row-start-1 text-right text-lg font-semibold text-stone-900 tabular-nums sm:py-3 sm:pr-4 sm:text-left sm:text-sm sm:font-normal">
