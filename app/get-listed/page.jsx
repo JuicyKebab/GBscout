@@ -1,6 +1,12 @@
 import Link from "next/link";
 import Breadcrumbs from "@/components/Breadcrumbs";
+import FeedChecker from "@/components/FeedChecker";
+import ApplyEmailLink from "@/components/ApplyEmailLink";
 import { SITE } from "@/lib/site";
+import { DESTINATIONS } from "@/lib/destinations";
+import { getOffers, providersWithData } from "@/lib/data";
+import { providerName } from "@/lib/providers";
+import { MAX_FEED_AGE_DAYS, REGION_MIN_COUNTRIES, UNLIMITED_DAYS } from "@/lib/feed-format.mjs";
 
 export const metadata = {
   title: "Get your eSIM listed on GBScout",
@@ -20,7 +26,8 @@ const EXAMPLE = `{
       "validity_days": 30,
       "price": 12.50,
       "network": "NTT Docomo",
-      "url": "https://example.com/esim/japan?ref=gbscout"
+      "url": "https://example.com/esim/japan/10gb?ref=gbscout",
+      "country_url": "https://example.com/esim/japan?ref=gbscout"
     },
     {
       "country": "JP",
@@ -30,24 +37,51 @@ const EXAMPLE = `{
       "speed_after_cap": "512 kbps",
       "validity_days": 7,
       "price": 9.90,
+      "discount_code": "GBSCOUT",
+      "price_with_code": 8.91,
       "network": "SoftBank",
-      "url": "https://example.com/esim/japan-unlimited?ref=gbscout"
+      "url": "https://example.com/esim/japan/unlimited?ref=gbscout"
+    },
+    {
+      "region": "europe",
+      "countries": ["AT", "BE", "BG", "CH", "CY", "CZ", "DE", "DK", "EE", "ES",
+                    "FI", "FR", "GB", "GR", "HR", "HU", "IE", "IS", "IT", "LT",
+                    "LU", "LV", "MT", "NL", "NO", "PL", "PT", "RO", "SE", "SI", "SK"],
+      "data_gb": 20,
+      "validity_days": 30,
+      "price": 24.00,
+      "url": "https://example.com/esim/europe/20gb?ref=gbscout"
     }
   ]
 }`;
 
+const DAYS = [...UNLIMITED_DAYS].join(", ");
+const REGIONS = Object.entries(REGION_MIN_COUNTRIES)
+  .map(([r, n]) => `${r} (at least ${n} countries)`)
+  .join(", ");
+
 const FIELDS = [
-  ["country", "Yes", "ISO 3166-1 alpha-2 code of the one country the plan covers, for example JP or US."],
+  ["currency", "Yes", "Always \"USD\". Prices are compared in US dollars only."],
+  ["updated_at", "Recommended", `When your prices were last updated (ISO 8601). A feed older than ${MAX_FEED_AGE_DAYS} days is not used.`],
+  ["country", "Country plans", "ISO 3166-1 alpha-2 code of the one country the plan covers, for example JP or US."],
+  ["region", "Regional plans", `One of ${REGIONS}. Use either country or region, not both.`],
+  ["countries", "Regional plans", "ISO codes of every country the regional plan covers."],
+  ["name", "No", "Plan name as shown on your site. Plans with calls or SMS are not compared with data-only plans."],
   ["data_gb", "Fixed plans", "Total data in GB. Use decimals for MB plans: 0.5 for 500 MB."],
   ["unlimited", "Unlimited plans", "true for plans without a total data cap."],
   ["daily_gb", "No", "High-speed data per day on an unlimited plan, if there is a daily limit."],
   ["after_cap", "No", "\"slowed\" if data continues at a lower speed after the daily limit, \"stops\" if it stops."],
   ["speed_after_cap", "No", "Speed after the daily limit, for example \"512 kbps\"."],
-  ["validity_days", "Yes", "Validity in whole days."],
+  ["validity_days", "Yes", `Validity in whole days. Unlimited plans are compared at ${DAYS} days.`],
   ["price", "Yes", "Price in USD that a traveller pays on your site, taxes included, before any discount code."],
+  ["discount_code", "No", "A code GBScout visitors can use. Give it together with price_with_code."],
+  ["price_with_code", "No", "Price in USD with the code applied. Must be lower than price."],
   ["network", "No", "Local network or networks, for example \"NTT Docomo\" or \"Docomo, SoftBank\"."],
   ["url", "Yes", "HTTPS page where the plan can be bought. It can carry your affiliate or referral code."],
+  ["country_url", "No", "HTTPS overview page for the whole country or region. Used as the main link to you when given."],
 ];
+
+const LINK = "underline underline-offset-2 hover:text-stone-900";
 
 function Section({ id, title, children }) {
   return (
@@ -64,6 +98,10 @@ export default function GetListedPage() {
     { name: "Get listed", path: "/get-listed" },
   ];
   const email = SITE.contactEmail;
+  const providers = providersWithData();
+  const destinationCount = DESTINATIONS.filter((d) => getOffers(d.slug).hasPage).length;
+  const names = providers.map(providerName);
+  const listed = names.length > 1 ? `${names.slice(0, -1).join(", ")} and ${names[names.length - 1]}` : names[0];
   return (
     <div className="mx-auto max-w-3xl px-4 py-10">
       <Breadcrumbs trail={trail} />
@@ -74,17 +112,22 @@ export default function GetListedPage() {
         Listing is free. Send us a public feed of your plans in the format below, and we check it against your own site before
         your plans go live. Every plan is ranked by price only, so a lower price per GB is the only way to rank higher.
       </p>
+      {providers.length ? (
+        <p className="mt-3 text-pretty text-stone-700">
+          {SITE.name} compares {providers.length} providers across {destinationCount} destinations, with prices updated daily: {listed}.
+        </p>
+      ) : null}
 
       <Section id="get" title="What you get">
         <ul className="list-disc space-y-2 pl-5">
-          <li>Your plans on every destination page where you sell a country plan, ranked by price per GB next to the other providers.</li>
+          <li>Your plans on every destination page where you sell a plan, ranked by price per GB next to the other providers.</li>
           <li>A provider page with your prices per destination, and a page per destination for your brand.</li>
           <li>Daily price updates from your feed, so the prices on {SITE.name} follow yours.</li>
-          <li>Your plans in the {SITE.name} <Link href="/mcp-server" className="underline underline-offset-2 hover:text-stone-900">MCP server</Link> and price data that AI assistants read.</li>
+          <li>Your plans in the {SITE.name} <Link href="/mcp-server" className={LINK}>MCP server</Link> and price data that AI assistants read.</li>
         </ul>
         <p>
           Outbound links to providers are marked as sponsored. Paying more commission does not change the order. How the ranking
-          works is on the <Link href="/methodology" className="underline underline-offset-2 hover:text-stone-900">methodology</Link> page.
+          works is on the <Link href="/methodology" className={LINK}>methodology</Link> page.
         </p>
       </Section>
 
@@ -97,7 +140,11 @@ export default function GetListedPage() {
       </Section>
 
       <Section id="format" title="Feed format">
-        <p>One JSON object with your plans. Prices are compared in US dollars only, so the currency must be USD.</p>
+        <p>
+          One JSON object with your plans. Country plans and regional plans (Europe, Asia, worldwide) can sit in the same feed.
+          The machine-readable version is the{" "}
+          <a href="/gbscout-feed.schema.json" className={LINK}>JSON Schema</a>.
+        </p>
         <pre style={{ background: "var(--color-paper-2)", border: "1px solid var(--color-rule)", padding: "14px 16px", overflowX: "auto", fontSize: "0.85rem" }}>{EXAMPLE}</pre>
         <div className="overflow-x-auto">
           <table className="mt-2 w-full text-left text-sm">
@@ -112,7 +159,7 @@ export default function GetListedPage() {
               {FIELDS.map(([f, req, desc]) => (
                 <tr key={f} className="border-b border-stone-200 align-top">
                   <td className="py-2 pr-4 font-mono text-stone-900">{f}</td>
-                  <td className="py-2 pr-4 whitespace-nowrap">{req}</td>
+                  <td className="py-2 pr-4">{req}</td>
                   <td className="py-2">{desc}</td>
                 </tr>
               ))}
@@ -121,12 +168,20 @@ export default function GetListedPage() {
         </div>
       </Section>
 
+      <Section id="check" title="Check your feed">
+        <p>
+          Paste your feed to see which plans {SITE.name} would compare and which rows would be left out, with the reason. It uses the
+          same rules as our import.
+        </p>
+        <FeedChecker />
+      </Section>
+
       <Section id="rules" title="Rules">
         <ul className="list-disc space-y-2 pl-5">
           <li>Prices in the feed match the prices on your site. We spot-check plans before they go live.</li>
-          <li>Only single-country plans are compared for now. Regional plans in the feed are ignored.</li>
+          <li>A regional plan is compared only if it covers enough countries: {REGIONS}.</li>
           <li>Daily plans whose data stops after the daily limit are not shown, because they have no total to compare.</li>
-          <li>If your feed cannot be read for several days, your plans are removed until it works again.</li>
+          <li>If your feed cannot be read for several days, or its updated_at is older than {MAX_FEED_AGE_DAYS} days, your plans are removed until it is current again.</li>
           <li>We may decline a listing, for example when prices cannot be verified.</li>
         </ul>
       </Section>
@@ -134,7 +189,7 @@ export default function GetListedPage() {
       <Section id="link" title="Linking to us">
         <p>
           A link from your site is not required. If you want to show your listing, you can link to your provider page or embed one of
-          our <Link href="/embed" className="underline underline-offset-2 hover:text-stone-900">free widgets</Link>.
+          our <Link href="/embed" className={LINK}>free widgets</Link>.
         </p>
       </Section>
 
@@ -142,11 +197,11 @@ export default function GetListedPage() {
         <p>
           {email ? (
             <>
-              Email <a href={`mailto:${email}?subject=Listing%20on%20GBScout`} className="underline underline-offset-2 hover:text-stone-900">{email}</a>{" "}
-              with your feed URL, your affiliate programme and your logo. We read every request.
+              Email <ApplyEmailLink email={email} className={LINK} /> with your feed URL, your affiliate programme and your logo. We read
+              every request.
             </>
           ) : (
-            <>Contact details are on the <Link href="/about" className="underline underline-offset-2 hover:text-stone-900">about page</Link>.</>
+            <>Contact details are on the <Link href="/about" className={LINK}>about page</Link>.</>
           )}
         </p>
       </Section>

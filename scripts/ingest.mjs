@@ -39,7 +39,8 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 // Sommige providers verkopen "unlimited" voor elke dag van 1 tot 90 (Yesim, Holafly). Voor een
 // leesbare, vergelijkbare tabel houden we alleen de gangbare duren over, voor alle providers gelijk.
-const UNLIMITED_DAYS = new Set([1, 3, 5, 7, 10, 14, 15, 20, 30, 60, 90]);
+// Gedeeld met het feedformaat (lib/feed-format.mjs), zodat de feed-checker dezelfde looptijden aanvaardt.
+import { UNLIMITED_DAYS } from "../lib/feed-format.mjs";
 
 // Geen em-dashes in tekst die op de site komt (huisstijl): een provider die er een in een plannaam of
 // netwerknaam zet, krijgt een komma.
@@ -63,6 +64,10 @@ function cleanPlans(plans) {
       price,
       plan_name: noDash(p.plan_name) || null,
       network: noDash(p.network) || null,
+      // Optioneel (feedformaat): prijs met kortingscode. Alleen bewaard als hij echt lager is.
+      ...(p.discount_code && Number(p.price_with_code) > 0 && Number(p.price_with_code) < price
+        ? { discount_code: String(p.discount_code), price_with_code: Number(p.price_with_code) }
+        : {}),
     });
   }
   return out;

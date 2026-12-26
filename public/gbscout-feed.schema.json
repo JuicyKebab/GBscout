@@ -1,0 +1,47 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://gbscout.com/gbscout-feed.schema.json",
+  "title": "GBScout provider feed",
+  "description": "Plans an eSIM provider publishes for GBScout. Version 1. See https://gbscout.com/get-listed",
+  "type": "object",
+  "required": ["currency", "plans"],
+  "properties": {
+    "provider": { "type": "string", "description": "Brand name." },
+    "currency": { "const": "USD", "description": "Prices are compared in US dollars only." },
+    "updated_at": { "type": "string", "format": "date-time", "description": "When the prices were last updated. Feeds older than 7 days are not used." },
+    "plans": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/plan" } }
+  },
+  "$defs": {
+    "plan": {
+      "type": "object",
+      "required": ["validity_days", "price", "url"],
+      "oneOf": [
+        { "required": ["country"], "not": { "required": ["region"] } },
+        { "required": ["region", "countries"], "not": { "required": ["country"] } }
+      ],
+      "anyOf": [
+        { "required": ["data_gb"], "properties": { "unlimited": { "const": false } } },
+        { "required": ["unlimited"], "properties": { "unlimited": { "const": true } } }
+      ],
+      "properties": {
+        "country": { "type": "string", "pattern": "^[A-Za-z]{2}$", "description": "ISO 3166-1 alpha-2 code of the one country the plan covers." },
+        "region": { "enum": ["europe", "asia", "global"], "description": "Regional plan. Europe needs at least 30 countries, Asia 10, global 80." },
+        "countries": { "type": "array", "items": { "type": "string", "pattern": "^[A-Za-z]{2}$" }, "description": "ISO codes of every country a regional plan covers." },
+        "name": { "type": "string", "description": "Plan name as shown on your site. Plans with calls or SMS are not compared." },
+        "data_gb": { "type": "number", "exclusiveMinimum": 0, "description": "Total data in GB. 0.5 for 500 MB." },
+        "unlimited": { "type": "boolean", "description": "true for plans without a total data cap." },
+        "daily_gb": { "type": "number", "exclusiveMinimum": 0, "description": "High-speed data per day on an unlimited plan." },
+        "after_cap": { "enum": ["slowed", "stops"], "description": "What happens after the daily limit." },
+        "speed_after_cap": { "type": "string", "description": "Speed after the daily limit, for example \"512 kbps\"." },
+        "validity_days": { "type": "integer", "minimum": 1, "description": "Unlimited plans are compared at 1, 3, 5, 7, 10, 14, 15, 20, 30, 60 and 90 days." },
+        "price": { "type": "number", "exclusiveMinimum": 0, "description": "Price in USD a traveller pays on your site, taxes included, before any discount code." },
+        "discount_code": { "type": "string", "minLength": 1, "description": "Optional code that GBScout visitors can use." },
+        "price_with_code": { "type": "number", "exclusiveMinimum": 0, "description": "Price in USD with discount_code applied. Must be below price." },
+        "network": { "type": "string", "description": "Local network or networks." },
+        "url": { "type": "string", "pattern": "^https://", "description": "Page where this plan can be bought, with your referral code." },
+        "country_url": { "type": "string", "pattern": "^https://", "description": "Optional overview page for the whole country or region. Used as the main link when given." }
+      },
+      "dependentRequired": { "price_with_code": ["discount_code"], "discount_code": ["price_with_code"] }
+    }
+  }
+}
