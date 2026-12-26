@@ -234,7 +234,7 @@ export default async function DestinationPage({ params }) {
         </p>
       ) : null}
 
-      <DestinationGuide offers={o} place={forName(d)} />
+      <DestinationGuide offers={o} place={forName(d)} slug={slug} />
 
       <FaqList faqs={faqs} />
 
