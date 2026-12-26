@@ -5,10 +5,11 @@ import { DESTINATIONS } from "@/lib/destinations";
 import { getPopular, getDatasetMeta, getOffers, validPairs } from "@/lib/data";
 import { money, plural } from "@/lib/format";
 import { pairSlug, providerName } from "@/lib/providers";
-import "./_rim/home.css";
+import { HOME_ALTERNATES } from "@/lib/de";
+import "../_rim/home.css";
 
 export const metadata = {
-  alternates: { canonical: "/" },
+  alternates: { canonical: "/", languages: HOME_ALTERNATES },
 };
 
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];

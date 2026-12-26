@@ -2,6 +2,7 @@
 
 import { useId, useState } from "react";
 import PlanTable from "@/components/PlanTable";
+import { T } from "@/lib/i18n";
 
 const GB_OPTIONS = [1, 3, 5, 10, 20];
 const DAY_OPTIONS = [7, 14, 30];
@@ -11,7 +12,8 @@ const selectClass =
 
 // Filtert de lijst op minimale data en minimale looptijd. De volgorde blijft strikt prijs per GB
 // (de rijen komen al gesorteerd binnen). Standaard: alles, zoals voorheen.
-export default function FilteredPlanTable({ rows, currency, subid, caption }) {
+export default function FilteredPlanTable({ rows, currency, subid, caption, lang = "en" }) {
+  const t = T[lang];
   const id = useId();
   const [minGb, setMinGb] = useState(0);
   const [minDays, setMinDays] = useState(0);
@@ -22,20 +24,20 @@ export default function FilteredPlanTable({ rows, currency, subid, caption }) {
     <div>
       <form className="mb-4 flex flex-wrap items-end gap-4" onSubmit={(e) => e.preventDefault()}>
         <div>
-          <label htmlFor={`${id}-gb`} className="block text-sm font-medium text-stone-800">Data needed</label>
+          <label htmlFor={`${id}-gb`} className="block text-sm font-medium text-stone-800">{t.dataNeeded}</label>
           <select id={`${id}-gb`} className={selectClass} value={minGb} onChange={(e) => setMinGb(Number(e.target.value))}>
-            <option value={0}>Any amount</option>
+            <option value={0}>{t.anyAmount}</option>
             {GB_OPTIONS.map((g) => (
-              <option key={g} value={g}>{g} GB or more</option>
+              <option key={g} value={g}>{t.gbOrMore(g)}</option>
             ))}
           </select>
         </div>
         <div>
-          <label htmlFor={`${id}-days`} className="block text-sm font-medium text-stone-800">Trip length</label>
+          <label htmlFor={`${id}-days`} className="block text-sm font-medium text-stone-800">{t.tripLength}</label>
           <select id={`${id}-days`} className={selectClass} value={minDays} onChange={(e) => setMinDays(Number(e.target.value))}>
-            <option value={0}>Any length</option>
+            <option value={0}>{t.anyLength}</option>
             {DAY_OPTIONS.map((d) => (
-              <option key={d} value={d}>{d} days or more</option>
+              <option key={d} value={d}>{t.daysOrMore(d)}</option>
             ))}
           </select>
         </div>
@@ -48,21 +50,19 @@ export default function FilteredPlanTable({ rows, currency, subid, caption }) {
             }}
             className="min-h-11 rounded-lg px-3 text-sm font-medium text-teal-800 underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-700"
           >
-            Clear filters
+            {t.clearFilters}
           </button>
         ) : null}
       </form>
       <p role="status" aria-live="polite" className="mb-3 text-sm text-stone-700">
-        Showing {filtered.length} of {rows.length} plans.
-        {active
-          ? " Filters only narrow the list; plans stay ordered by price per GB. The highlighted row is the lowest price per GB among the plans shown, not necessarily on the whole page."
-          : ""}
+        {t.showing(filtered.length, rows.length)}
+        {active ? t.filterNote : ""}
       </p>
       {filtered.length ? (
-        <PlanTable rows={filtered} currency={currency} mode="fixed" subid={subid} caption={caption} />
+        <PlanTable rows={filtered} currency={currency} mode="fixed" subid={subid} caption={caption} lang={lang} />
       ) : (
         <p className="rounded-xl border border-stone-200 bg-white px-4 py-3 text-sm text-stone-700">
-          No plans match these filters. Try a lower data amount or a shorter trip length.
+          {t.noMatch}
         </p>
       )}
     </div>

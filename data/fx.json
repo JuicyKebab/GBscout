@@ -1,0 +1,6 @@
+{
+  "base": "EUR",
+  "usd_per_eur": 1.0695,
+  "date": "2026-12-24",
+  "source": "https://www.ecb.europa.eu/stats/eurofxref/eurofxref-daily.xml"
+}

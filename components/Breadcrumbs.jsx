@@ -1,8 +1,8 @@
 import Link from "next/link";
 
-export default function Breadcrumbs({ trail }) {
+export default function Breadcrumbs({ trail, label = "Breadcrumb" }) {
   return (
-    <nav aria-label="Breadcrumb" className="text-sm text-stone-500">
+    <nav aria-label={label} className="text-sm text-stone-500">
       <ol className="flex flex-wrap items-center gap-x-2 gap-y-1">
         {trail.map((t, i) => (
           <li key={t.path} className="flex items-center gap-2">

@@ -1,20 +1,16 @@
-import { Instrument_Sans, Geist_Mono } from "next/font/google";
-import "./globals.css";
+import "../globals.css";
 import "vanilla-cookieconsent/dist/cookieconsent.css";
-import "./_rim/site.css";
+import "../_rim/site.css";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
 import CookieConsent from "@/components/CookieConsent";
 import JsonLd from "@/components/JsonLd";
 import { SITE } from "@/lib/site";
 import { organizationJsonLd } from "@/lib/schema";
+import { sans, mono } from "@/lib/fonts";
 
-// Rim-thema (Hallmark). Beide families via next/font/google: op build-tijd opgehaald en zelf gehost, dus geen
-// verzoek naar Google bij een bezoek. Instrument Sans (OFL) staat in voor Switzer: die mag (ITF FFL) niet in
-// deze publieke repo, en de productiebuild draait vanuit git (.github/workflows/refresh.yml).
-const sans = Instrument_Sans({ subsets: ["latin"], weight: ["400", "500"], variable: "--ff-sans", display: "swap" });
-const mono = Geist_Mono({ subsets: ["latin"], weight: ["400"], variable: "--ff-mono", display: "swap" });
-
+// Engelse root-layout. Twee root-layouts (app/(en) en app/(de)) zodat <html lang> per taal klopt;
+// de 404 voor onbekende URL's staat in app/global-not-found.jsx.
 const DESCRIPTION =
   "Compare eSIM plans by provider and destination. Every plan is ranked by price per GB, and every page shows when its prices were checked.";
 

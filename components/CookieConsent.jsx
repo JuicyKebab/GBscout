@@ -15,6 +15,44 @@ function applyConsent() {
 }
 
 const TR = {
+  de: {
+    consentModal: {
+      title: "Wir verwenden Cookies",
+      description:
+        "GBScout nutzt technisch notwendige Cookies. Mit deiner Zustimmung setzen wir außerdem Analyse-Cookies, um die Seite zu verbessern.",
+      acceptAllBtn: "Alle akzeptieren",
+      acceptNecessaryBtn: "Nur notwendige",
+      showPreferencesBtn: "Einstellungen",
+      footer: '<a href="/privacy" hreflang="en">Datenschutzerklärung (Englisch)</a>',
+    },
+    preferencesModal: {
+      title: "Cookie-Einstellungen",
+      acceptAllBtn: "Alle akzeptieren",
+      acceptNecessaryBtn: "Nur notwendige",
+      savePreferencesBtn: "Auswahl speichern",
+      closeIconLabel: "Schließen",
+      sections: [
+        {
+          title: "Verwendung von Cookies",
+          description: "Wir verwenden Cookies für die Grundfunktionen der Seite und um sie zu verbessern. Du kannst unten je Kategorie wählen.",
+        },
+        {
+          title: "Technisch notwendig",
+          description: "Für den Betrieb der Seite erforderlich. Kann nicht deaktiviert werden.",
+          linkedCategory: "necessary",
+        },
+        {
+          title: "Analyse",
+          description: "Hilft uns zu verstehen, wie die Seite genutzt wird, damit wir sie verbessern können.",
+          linkedCategory: "analytics",
+        },
+        {
+          title: "Mehr Informationen",
+          description: 'Fragen zu unseren Cookies? Lies die <a href="/privacy" hreflang="en">Datenschutzerklärung (Englisch)</a>.',
+        },
+      ],
+    },
+  },
   en: {
     consentModal: {
       title: "We use cookies",
@@ -59,7 +97,7 @@ const TR = {
   },
 };
 
-export default function CookieConsent() {
+export default function CookieConsent({ lang = "en" }) {
   useEffect(() => {
     CC.run({
       guiOptions: {
@@ -70,18 +108,18 @@ export default function CookieConsent() {
         necessary: { enabled: true, readOnly: true },
         analytics: {},
       },
-      language: { default: "en", translations: TR },
+      language: { default: lang, translations: TR },
       onFirstConsent: applyConsent,
       onConsent: applyConsent,
       onChange: applyConsent,
     });
-  }, []);
+  }, [lang]);
 
   return (
     <button
       type="button"
       className="gbs-cc-revisit"
-      aria-label="Cookie preferences"
+      aria-label={lang === "de" ? "Cookie-Einstellungen" : "Cookie preferences"}
       onClick={() => CC.showPreferences()}
     >
       Cookies

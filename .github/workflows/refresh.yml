@@ -45,11 +45,15 @@ jobs:
       - name: Rebuild embed data
         run: node scripts/build-embed-data.mjs
 
+      # ECB-koers voor de euroweergave op /de (mislukt het, dan blijft de vorige koers met haar datum staan).
+      - name: Fetch EUR/USD reference rate
+        run: node scripts/fetch-fx.mjs
+
       - name: Commit refreshed data
         run: |
           git config user.name "github-actions"
           git config user.email "github-actions@users.noreply.github.com"
-          git add data/plans.json data/price-history.json public/embed/esim-data.json
+          git add data/plans.json data/price-history.json public/embed/esim-data.json data/fx.json
           git diff --staged --quiet && echo "no data changes" && exit 0
           git commit -m "data: refresh prices + history"
           git pull --rebase --autostash -X ours origin main

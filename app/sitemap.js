@@ -2,6 +2,9 @@ import { absoluteUrl } from "@/lib/site";
 import { DESTINATIONS } from "@/lib/destinations";
 import { getDatasetMeta, getOffers, indexableProviderDestinations, providersWithAlternatives, providersWithData, validPairs } from "@/lib/data";
 import { pairSlug } from "@/lib/providers";
+import { deDestinationsWithPage, destinationAlternates, HOME_ALTERNATES } from "@/lib/de";
+
+const langs = (a) => (a ? { languages: Object.fromEntries(Object.entries(a).filter(([k]) => k !== "x-default").map(([k, v]) => [k, absoluteUrl(v)])) } : {});
 
 // Vereist voor `output: "export"` (statische build).
 export const dynamic = "force-static";
@@ -15,7 +18,19 @@ export default function sitemap() {
     lastModified,
     changeFrequency: "weekly",
     priority: 0.8,
+    alternates: langs(destinationAlternates(d.slug)),
   }));
+  // Duitse versies (/de): zelfde hreflang-paar als de Engelse pagina.
+  const de = [
+    { url: absoluteUrl("/de"), lastModified, changeFrequency: "weekly", priority: 0.8, alternates: langs(HOME_ALTERNATES) },
+    ...deDestinationsWithPage().map((d) => ({
+      url: absoluteUrl(`/de/esim/${d.de}`),
+      lastModified,
+      changeFrequency: "weekly",
+      priority: 0.7,
+      alternates: langs(destinationAlternates(d.slug)),
+    })),
+  ];
   const pairs = validPairs().map((p) => ({
     url: absoluteUrl(`/compare/${pairSlug(p)}`),
     lastModified,
@@ -43,13 +58,14 @@ export default function sitemap() {
     priority: 0.6,
   }));
   return [
-    { url: absoluteUrl("/"), lastModified, changeFrequency: "weekly", priority: 1 },
+    { url: absoluteUrl("/"), lastModified, changeFrequency: "weekly", priority: 1, alternates: langs(HOME_ALTERNATES) },
     { url: absoluteUrl("/esim"), lastModified, changeFrequency: "weekly", priority: 0.7 },
     { url: absoluteUrl("/esim-price-index"), lastModified, changeFrequency: "weekly", priority: 0.6 },
     { url: absoluteUrl("/esim-price-changes"), lastModified, changeFrequency: "weekly", priority: 0.6 },
     { url: absoluteUrl("/esim-price-spread"), lastModified, changeFrequency: "weekly", priority: 0.6 },
     { url: absoluteUrl("/embed"), lastModified, changeFrequency: "monthly", priority: 0.4 },
     ...destinations,
+    ...de,
     ...providers,
     ...providerDestinations,
     ...pairs,

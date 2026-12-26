@@ -15,6 +15,7 @@ import { getOffers, providersWithData } from "@/lib/data";
 import { days, fullDate, money, plural } from "@/lib/format";
 import { outbound, providerName } from "@/lib/providers";
 import { breadcrumbJsonLd, itemListJsonLd } from "@/lib/schema";
+import { destinationAlternates } from "@/lib/de";
 
 export const dynamicParams = false;
 
@@ -36,7 +37,7 @@ export async function generateMetadata({ params }) {
   return {
     title: `Best eSIM for ${forName(d)} (${new Date().getFullYear()}): ${plural(o.providers.length, "provider")} compared`,
     description: `Compare ${o.rows.length} eSIM plans for ${forName(d)}.${l ? ` Lowest price per GB: ${providerName(l.provider)} at ${money(l.perGb, o.currency)}.` : ""}${date ? ` Prices checked ${date}.` : ""}`,
-    alternates: { canonical },
+    alternates: { canonical, ...(destinationAlternates(slug) ? { languages: destinationAlternates(slug) } : {}) },
   };
 }
 
@@ -113,6 +114,7 @@ export default async function DestinationPage({ params }) {
     );
   }
 
+  const deVersion = destinationAlternates(slug)?.de || null;
   const faqs = faqsFor(d, o);
   const anyAffiliate = o.providers.some((p) => outbound(p, {}).affiliate);
   const subid = `esim-${slug}`;
@@ -148,6 +150,11 @@ export default async function DestinationPage({ params }) {
         Best eSIM for {forName(d)}: {plural(o.providers.length, "provider")} compared on price
       </h1>
       <Freshness fetchedAt={o.fetchedAt} className="mt-2" />
+      {deVersion ? (
+        <p className="mt-1 text-sm text-stone-500">
+          <Link href={deVersion} hrefLang="de" lang="de" className="underline underline-offset-2 hover:text-stone-900">Auf Deutsch, Preise in Euro</Link>
+        </p>
+      ) : null}
       {twoMetrics ? (
         <p className="mt-2 text-sm text-stone-600">
           Two honest numbers: <span className="font-medium text-stone-900">price per GB</span> for data plans,{" "}

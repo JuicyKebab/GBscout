@@ -6,6 +6,8 @@ const nextConfig = {
   // (holafly-vs-airalo -> airalo-vs-holafly) staan daarom in public/_redirects.
   output: "export",
   poweredByHeader: false,
+  // Twee root-layouts (app/(en), app/(de)): de 404 voor onbekende URL's komt uit app/global-not-found.jsx.
+  experimental: { globalNotFound: true },
 };
 
 export default nextConfig;
