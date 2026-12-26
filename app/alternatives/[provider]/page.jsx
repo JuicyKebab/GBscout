@@ -28,9 +28,11 @@ export async function generateMetadata({ params }) {
   const alts = getAlternatives(provider);
   const canonical = `/alternatives/${provider}`;
   if (!alts.length) return { title: `${providerName(provider)} alternatives`, alternates: { canonical }, robots: { index: false, follow: true } };
+  const names = alts.map((a) => providerName(a.provider));
+  const listed = names.length > 4 ? `${names.slice(0, 4).join(", ")} and ${names.length - 4} more` : names.join(", ");
   return {
-    title: `${providerName(provider)} alternatives (${new Date().getFullYear()}): ${alts.length} eSIM providers compared on price`,
-    description: `Compare ${providerName(provider)} with ${alts.map((a) => providerName(a.provider)).join(", ")} on price across the destinations they share.`,
+    title: `${providerName(provider)} alternatives (${new Date().getFullYear()}): ${alts.length} eSIM ${alts.length === 1 ? "provider" : "providers"} compared`,
+    description: `Compare ${providerName(provider)} with ${listed} on price across the destinations they share.`,
     alternates: { canonical },
   };
 }
