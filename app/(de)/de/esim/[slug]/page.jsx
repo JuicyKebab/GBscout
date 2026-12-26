@@ -10,6 +10,7 @@ import FilteredPlanTable from "@/components/FilteredPlanTable";
 import Verdicts from "@/components/Verdicts";
 import Freshness from "@/components/Freshness";
 import { getOffers, shownRows } from "@/lib/data";
+import { networksByProvider } from "@/components/DestinationGuide";
 import { offersInEur } from "@/lib/fx";
 import { deByDeSlug, money, days, fullDate } from "@/lib/i18n";
 import { deDestinationsWithPage } from "@/lib/de";
@@ -95,18 +96,6 @@ function faqsFor(d, o) {
   return faqs;
 }
 
-function networksByProvider(o) {
-  const map = new Map();
-  for (const r of o.rows) {
-    if (!r.network) continue;
-    if (!map.has(r.provider)) map.set(r.provider, new Set());
-    map.get(r.provider).add(r.network);
-  }
-  return [...map.entries()]
-    .map(([provider, nets]) => ({ provider, networks: [...nets].sort() }))
-    .sort((a, b) => providerName(a.provider).localeCompare(providerName(b.provider)));
-}
-
 const pill = "inline-flex min-h-11 items-center rounded-lg border border-stone-200 bg-white px-3 text-sm hover:border-teal-700";
 
 export default async function DeDestinationPage({ params }) {
@@ -123,7 +112,7 @@ export default async function DeDestinationPage({ params }) {
   const subid = `de-esim-${d.slug}`;
   const twoMetrics = o.fixed.length > 0 && o.unlimited.length > 0;
   const shown = shownRows(o);
-  const nets = networksByProvider(o);
+  const nets = networksByProvider(o, d.slug);
   const others = deDestinationsWithPage().filter((x) => x.slug !== d.slug);
 
   return (
@@ -227,7 +216,7 @@ export default async function DeDestinationPage({ params }) {
             <li>Prüf, ob dein Handy eSIM kann und keine SIM-Sperre hat. Die meisten Geräte ab 2019 unterstützen eSIM.</li>
             <li>Kauf den Tarif, der zu deiner Reisedauer und deinem Datenbedarf passt, und installier die eSIM per QR-Code oder App.</li>
             <li>
-              Richte sie zu Hause im WLAN ein, bevor du nach {d.phrase} fliegst. Die Laufzeit beginnt oft erst bei der ersten
+              Richte sie zu Hause im WLAN ein, bevor du {d.to || `nach ${d.name}`} fliegst. Die Laufzeit beginnt oft erst bei der ersten
               Verbindung im Ausland; wann genau, steht in den Bedingungen des Anbieters.
             </li>
             <li>
