@@ -39,8 +39,9 @@ export default function MethodologyPage() {
 
       <Section id="collect" title="What we collect">
         <p>
-          For each provider and destination we read the plans listed on the provider's public destination page: the data allowance,
-          the validity in days and the price. We do not buy plans or test them.
+          For each provider and destination we read the data allowance, the validity in days and the price of every plan, either from
+          the provider's public destination page or from a price feed the provider supplies. Feeds are checked
+          against the provider's site before they are used. We do not buy plans or test them.
         </p>
         <p>
           Every destination page shows the date its oldest price was checked. A page is only as fresh as its oldest price.

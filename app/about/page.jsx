@@ -5,7 +5,7 @@ import { SITE } from "@/lib/site";
 export const metadata = {
   title: "About",
   description:
-    "Who runs GBScout, why it exists, and how it makes money: a curated, price-only eSIM comparison that shows its work.",
+    "Who runs GBScout, why it exists, and how it makes money: an independent, price-only eSIM comparison that shows its work.",
   alternates: { canonical: "/about" },
 };
 
@@ -31,9 +31,10 @@ export default function AboutPage() {
         </p>
         <p>
           {SITE.name} is not a reseller and does not sell eSIMs. {SITE.operatorName ? "I" : "We"} only list providers
-          after verifying their prices, which is why you see a curated handful rather than a 200-brand directory. The
-          ranking uses price only. It is never influenced by commission. Providers can apply on the{" "}
-          <Link href="/get-listed" className="underline underline-offset-2 hover:text-stone-900">get listed</Link> page.
+          after checking their prices against the provider's own site. Any provider that publishes a correct feed of its plans can
+          apply on the{" "}
+          <Link href="/get-listed" className="underline underline-offset-2 hover:text-stone-900">get listed</Link> page; listing is
+          free and does not require an affiliate deal. The ranking uses price only. It is never influenced by commission.
         </p>
         <h2 className="pt-2 text-xl font-semibold text-stone-900">How {SITE.name} makes money</h2>
         <p>

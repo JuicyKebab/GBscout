@@ -8,7 +8,7 @@ const NAME = Object.fromEntries(DESTINATIONS.map((d) => [d.slug, d.name]));
 
 // Controleert een geplakte feed in de browser met dezelfde regels als de echte feedlezer.
 // Er wordt niets verstuurd: alles gebeurt lokaal.
-function analyse(text) {
+function analyse(text, domain) {
   let json;
   try {
     json = JSON.parse(text);
@@ -21,7 +21,7 @@ function analyse(text) {
   const reasons = new Map();
   let skipped = 0;
   json.plans.forEach((row, i) => {
-    const r = checkRow(row);
+    const r = checkRow(row, domain ? { domain } : {});
     if (r.plan) perDest.set(r.dest, (perDest.get(r.dest) || 0) + 1);
     else if (r.skip) skipped++;
     else {
@@ -40,6 +40,7 @@ function rowList(rows) {
 
 export default function FeedChecker() {
   const [text, setText] = useState("");
+  const [domain, setDomain] = useState("");
   const [result, setResult] = useState(null);
 
   return (
@@ -55,9 +56,22 @@ export default function FeedChecker() {
         style={{ background: "var(--color-paper-2)", border: "1px solid var(--color-rule)", padding: "10px 12px", color: "inherit" }}
         placeholder='{ "currency": "USD", "plans": [ ... ] }'
       />
+      <label htmlFor="feed-domain" className="block font-medium text-stone-900">Your domain (optional)</label>
+      <input
+        id="feed-domain"
+        type="text"
+        value={domain}
+        onChange={(e) => setDomain(e.target.value.trim().replace(/^https?:\/\//, "").replace(/\/.*$/, ""))}
+        spellCheck={false}
+        autoComplete="off"
+        className="w-full font-mono text-sm sm:w-80"
+        style={{ background: "var(--color-paper-2)", border: "1px solid var(--color-rule)", padding: "8px 12px", color: "inherit" }}
+        placeholder="example.com"
+      />
+      <p className="text-sm text-stone-600">With a domain, the checker also tests that every link points to it.</p>
       <button
         type="button"
-        onClick={() => setResult(analyse(text))}
+        onClick={() => setResult(analyse(text, domain))}
         disabled={!text.trim()}
         className="px-4 py-2 font-medium"
         style={{ background: "var(--color-ink)", color: "var(--color-paper)", opacity: text.trim() ? 1 : 0.5 }}

@@ -15,8 +15,8 @@ export default function SiteFooter() {
         <div className="rm-foot-cols">
           <div>
             <p>
-              Curated eSIM price comparison: we verify a handful of providers and rank every plan by price per GB. The
-              ranking uses price only. Some links are affiliate links; see the{" "}
+              eSIM price comparison: we check every provider's prices against its own site and rank every plan by price per
+              GB. The ranking uses price only. Some links are affiliate links; see the{" "}
               <Link href="/affiliate-disclosure">affiliate disclosure</Link>.
             </p>
             {SITE.operatorName ? (
