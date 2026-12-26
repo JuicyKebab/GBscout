@@ -5,15 +5,21 @@
 // Per bestemming loggen we de twee cijfers die de site als kop toont:
 //   gb  = laagste prijs per GB (vaste plannen, USD) -- dezelfde keuze als verdicts.lowestPerGb
 //   u7  = goedkoopste 7-daags unlimited plan (USD), of weggelaten
-// Alleen bestemmingen met >= 2 providers (USD) worden gelogd: dat zijn de gepubliceerde pagina's.
+// Alleen bestemmingen met >= 2 mand-providers (USD) worden gelogd.
 // Datumsleutel = de generated_at-datum van de dataset (idempotent: zelfde dag overschrijft).
 import fs from "node:fs";
 
 const CURRENCY = "USD";
 const MIN_PROVIDERS = 2;
 const KEEP_DAYS = 365; // oudere snapshots afkappen zodat het bestand niet onbeperkt groeit
-const PLANS = "data/plans.json";
-const OUT = "data/price-history.json";
+// Vaste mand: alleen de providers die sinds de eerste logdag (4 okt 2026) meedoen. Zonder mand
+// leest elke nieuwe provider als een prijsdaling: toen er 15 providers bijkwamen, zou Japan in
+// één dag "58% goedkoper" zijn geworden terwijl geen enkele prijs bewoog. De mand niet uitbreiden;
+// dat breekt de reeks opnieuw.
+export const INDEX_PROVIDERS = ["airalo", "holafly", "ubigi", "yesim"];
+// PLANS_FILE/OUT_FILE: alleen om de reeks uit git-historie opnieuw op te bouwen.
+const PLANS = process.env.PLANS_FILE || "data/plans.json";
+const OUT = process.env.OUT_FILE || "data/price-history.json";
 
 const round = (n) => Math.round(n * 100) / 100;
 
@@ -21,6 +27,7 @@ function snapshot(items) {
   const bySlug = new Map();
   for (const it of items) {
     if (it.currency !== CURRENCY) continue; // geen valuta's mengen (geen verzonnen koersen)
+    if (!INDEX_PROVIDERS.includes(it.provider)) continue;
     const g = bySlug.get(it.slug) || { providers: new Set(), fixed: [], unl7: [] };
     g.providers.add(it.provider);
     for (const p of it.plans || []) {

@@ -1,7 +1,8 @@
 import Link from "next/link";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import { SITE, absoluteUrl } from "@/lib/site";
-import { getPriceChanges } from "@/lib/data";
+import { getPriceChanges, PRICE_INDEX_BASKET } from "@/lib/data";
+import { providerName } from "@/lib/providers";
 import { fullDate } from "@/lib/format";
 
 export function generateMetadata() {
@@ -85,7 +86,9 @@ export default function PriceChanges() {
         eSIM price changes: {c.down.length} of {c.tracked} destinations got cheaper
       </h1>
       <p className="mt-4 max-w-2xl text-pretty text-stone-700">
-        We log the lowest eSIM price per GB for every destination once a day. Between {fullDate(c.first)} and{" "}
+        Once a day we log the lowest eSIM price per GB for every destination among the same four providers (
+        {PRICE_INDEX_BASKET.map(providerName).join(", ")}), so a provider we add later does not count as a price drop. Between{" "}
+        {fullDate(c.first)} and{" "}
         {fullDate(c.last)} ({c.days} logged days), <strong>{c.down.length}</strong> destinations got cheaper,{" "}
         <strong>{c.up.length}</strong> got pricier and <strong>{c.flat}</strong> did not move.
         {biggestDown ? <> The biggest drop was {biggestDown.name}, from {usd(biggestDown.from)} to {usd(biggestDown.to)} per GB ({pct(biggestDown.pct)}).</> : null}
