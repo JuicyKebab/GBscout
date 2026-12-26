@@ -1,7 +1,7 @@
 import Link from "next/link";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import { SITE, absoluteUrl } from "@/lib/site";
-import { getPriceIndex, getPriceTrend, getDatasetMeta } from "@/lib/data";
+import { getPriceIndex, getPriceTrend, getDatasetMeta, PRICE_INDEX_BASKET } from "@/lib/data";
 import { providerName } from "@/lib/providers";
 import { fullDate } from "@/lib/format";
 
@@ -70,8 +70,9 @@ export default function PriceIndex() {
       <div className="mt-6 rounded-xl border border-stone-200 bg-stone-50 px-5 py-4 text-sm text-stone-700">
         {trend.hasTrend ? (
           <p className="text-pretty">
-            <span className="font-semibold text-stone-900">The trend.</span> We log the lowest price per GB for every published
-            destination once a day. Across the {trend.tracked} destinations tracked on both ends, the median moved from{" "}
+            <span className="font-semibold text-stone-900">The trend.</span> Once a day we log the lowest price per GB for every
+            destination among the same four providers we have tracked since the first day ({PRICE_INDEX_BASKET.map(providerName).join(", ")}),
+            so a provider we add later does not show up as a price drop. Across the {trend.tracked} destinations tracked on both ends, the median moved from{" "}
             <strong>{money(trend.medianFirst, cur)}</strong> on {fullDate(trend.firstDate)} to{" "}
             <strong>{money(trend.medianLast, cur)}</strong> on {fullDate(trend.lastDate)}
             {Math.abs(trend.medianLast - trend.medianFirst) < 0.005 ? ", essentially flat" : ""}. Over that window{" "}
@@ -80,7 +81,7 @@ export default function PriceIndex() {
         ) : (
           <p className="text-pretty">
             <span className="font-semibold text-stone-900">The snapshot.</span> This is a current snapshot ranking. We log the
-            lowest price per GB for every published destination once a day
+            lowest price per GB for every destination once a day among a fixed set of providers
             {trend.firstDate ? `, starting ${fullDate(trend.firstDate)}` : ""}; a like-for-like trend will appear here once more
             days are on file.
           </p>
