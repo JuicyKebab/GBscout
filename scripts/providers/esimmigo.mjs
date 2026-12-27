@@ -100,6 +100,7 @@ export async function fetchPlans(slug) {
   const iso = ISO2[slug];
   if (!iso && slug !== "balkans") throw new Error(`eSIMMigo: no single-country plans for region "${slug}"`);
   const url = `${BASE}/${slug}`;
+  const link = `${url}?partner=gbscout`; // affiliate-ID (10%, 30 dagen); fetch blijft zonder
   const html = await getHtml(url);
   if (!html) throw new Error(`eSIMMigo has no page for "${slug}" (${url})`);
   const all = allPlans(rscPayload(html));
@@ -107,7 +108,7 @@ export async function fetchPlans(slug) {
   if (!iso) {
     const region = sameCoverage(all.filter((p) => p.coverageType === "REGIONAL" && /^balkans-/.test(p.slug)).map((p) => ({ plan: toPlan(p), countries: p.coverages })));
     if (!region) throw new Error(`eSIMMigo has no regional plan for "${slug}"`);
-    return { provider: "esimmigo", slug, source_url: url, fetched_at: new Date().toISOString(), currency: "USD", ...region };
+    return { provider: "esimmigo", slug, source_url: link, fetched_at: new Date().toISOString(), currency: "USD", ...region };
   }
   const seen = new Set();
   const plans = [];
@@ -121,7 +122,7 @@ export async function fetchPlans(slug) {
     plans.push(plan);
   }
   if (!plans.length) throw new Error(`eSIMMigo has no single-country plan for "${slug}"`);
-  return { provider: "esimmigo", slug, source_url: url, fetched_at: new Date().toISOString(), currency: "USD", plans };
+  return { provider: "esimmigo", slug, source_url: link, fetched_at: new Date().toISOString(), currency: "USD", plans };
 }
 
 if (process.argv[1]?.endsWith("esimmigo.mjs")) {
