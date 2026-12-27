@@ -3,14 +3,29 @@
 import { useEffect } from "react";
 import * as CC from "vanilla-cookieconsent";
 
-// Wire consent to Google Consent Mode v2. gtag is called only if present, so
-// this is a no-op until GA is added, and starts gating analytics the moment it is.
+const GA_ID = "G-1G88WEFC2G";
+
+// GA4 loads only after the visitor accepts analytics. Withdrawing consent later
+// switches analytics_storage back to denied (Consent Mode v2).
+function loadGa() {
+  window.dataLayer = window.dataLayer || [];
+  window.gtag = function gtag() { window.dataLayer.push(arguments); };
+  window.gtag("consent", "default", { analytics_storage: "granted", ad_storage: "denied", ad_user_data: "denied", ad_personalization: "denied" });
+  window.gtag("js", new Date());
+  window.gtag("config", GA_ID);
+  const s = document.createElement("script");
+  s.async = true;
+  s.src = `https://www.googletagmanager.com/gtag/js?id=${GA_ID}`;
+  document.head.appendChild(s);
+}
+
 function applyConsent() {
+  if (typeof window === "undefined") return;
   const analytics = CC.acceptedCategory("analytics");
-  if (typeof window !== "undefined" && typeof window.gtag === "function") {
-    window.gtag("consent", "update", {
-      analytics_storage: analytics ? "granted" : "denied",
-    });
+  if (typeof window.gtag === "function") {
+    window.gtag("consent", "update", { analytics_storage: analytics ? "granted" : "denied" });
+  } else if (analytics) {
+    loadGa();
   }
 }
 

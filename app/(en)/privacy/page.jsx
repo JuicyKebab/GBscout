@@ -8,9 +8,8 @@ export const metadata = {
   alternates: { canonical: "/privacy" },
 };
 
-// Zet hier de datum van de laatste inhoudelijke wijziging. Voeg je analytics of cookies toe,
-// pas dan ook de tekst hieronder aan: de zinnen "geen cookies" en "geen analytics" gelden nu.
-const UPDATED = "8 October 2026";
+// Zet hier de datum van de laatste inhoudelijke wijziging.
+const UPDATED = "27 December 2026";
 
 function Section({ id, title, children }) {
   return (
@@ -55,8 +54,14 @@ export default function PrivacyPage() {
 
       <Section id="collect" title="What we collect">
         <p>
-          We do not ask you for any personal data, and the site runs no analytics or advertising trackers of its own, so we do not
-          see which pages you read. Affiliate links set cookies only after you click them, which is covered below.
+          We do not ask you for any personal data and run no advertising trackers. Affiliate links set cookies only after you click
+          them, which is covered below.
+        </p>
+        <p>
+          If you accept analytics cookies in the cookie banner, we use Google Analytics 4 to count visits and see which pages are
+          read. Google then receives your IP address, browser type, the pages you view and a random identifier stored in a cookie.
+          Ad features and ad personalisation are off. If you choose "Necessary only", Google Analytics never loads. You can change
+          your choice at any time with the "Cookies" button at the bottom of the page. The legal basis is your consent.
         </p>
         <p>
           Like every website, the site is delivered by a hosting provider. Its servers record standard technical data when a page is
@@ -99,7 +104,7 @@ export default function PrivacyPage() {
 
       <Section id="changes" title="Changes">
         <p>
-          If this changes, for example if we add analytics or a newsletter, we update this page and the date at the top before the
+          If this changes, for example if we add a newsletter, we update this page and the date at the top before the
           change goes live.
         </p>
       </Section>
