@@ -22,7 +22,7 @@ export default function SiteFooterDe() {
               <Link href="/" hrefLang="en" lang="en">GBScout in English</Link>
             </p>
           </div>
-          <div>
+          <div className="rm-foot-wide">
             <p className="rm-foot-title">Reiseziele</p>
             <ul>
               {destinations.map((d) => (

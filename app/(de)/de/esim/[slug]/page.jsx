@@ -15,7 +15,7 @@ import { getOffers, shownRows, durationMatrix } from "@/lib/data";
 import { networksByProvider } from "@/components/DestinationGuide";
 import { offersInEur } from "@/lib/fx";
 import { deByDeSlug, money, days, fullDate } from "@/lib/i18n";
-import { deDestinationsWithPage } from "@/lib/de";
+import { deDestinationsWithPage, networkCounts } from "@/lib/de";
 import { outbound, providerName } from "@/lib/providers";
 import { breadcrumbJsonLd, itemListJsonLd } from "@/lib/schema";
 
@@ -91,6 +91,13 @@ function faqsFor(d, o) {
       a: "Ja. Turkcell, Türk Telekom und Vodafone haben am 1. April 2026 mit 5G begonnen, zuerst in den Zentren der 81 Provinzen. Ob dein Tarif 5G nutzt, hängt vom eSIM-Anbieter und von deinem Handy ab. Viele Reise-eSIMs laufen über 4G/LTE.",
     });
   }
+  if (d.slug === "albania") {
+    // Bron: Europese Commissie, 6 nov 2026 (onderhandelingen geopend); teltarif.de, 21 dec 2026. Bijwerken zodra er een datum is.
+    faqs.push({
+      q: "Gehört Albanien zum EU-Roaming?",
+      a: "Nein, noch nicht (Stand Dezember 2026). Die EU-Kommission hat im November 2026 Verhandlungen mit Albanien und fünf weiteren Westbalkan-Staaten eröffnet, um „Roam like at home“ dorthin auszuweiten. Ein Datum, ab dem das gilt, gibt es nicht. Bis dahin entscheidet dein Vertrag, was Daten in Albanien kosten.",
+    });
+  }
   const best = o.verdicts.lowestPerGb;
   const week = durationMatrix(o, [7], [3])[0].fixed[0];
   faqs.push({
@@ -151,13 +158,9 @@ export default async function DeDestinationPage({ params }) {
   const matrix = durationMatrix(o);
   const week = matrix.find((m) => m.days === 7)?.fixed[0] || null;
   const hasMatrix = matrix.some((m) => m.unlimited || m.fixed.some(Boolean));
-  // Turkije: hoeveel aanbieders noemen elk van de drie netten (uit hun eigen plandata).
-  const trNets = d.slug === "turkey"
-    ? [["Turkcell", /turkcell/i], ["Vodafone", /vodafone/i], ["Türk Telekom", /t[uü]rk tele[kc]om|avea/i]].map(([name, re]) => ({
-        name,
-        count: nets.filter((n) => n.networks.some((x) => re.test(x))).length,
-      }))
-    : [];
+  // Hoeveel aanbieders elk netwerk noemen (uit hun eigen plandata).
+  const { counts: netCounts, note: netNote } = networkCounts(d.slug, nets);
+  const netList = new Intl.ListFormat("de").format(netCounts.map((n) => `${n.count} ${n.name}`));
   const jumps = [
     hasMatrix && ["#reisedauer", "Nach Reisedauer"],
     o.fixed.length && ["#fest", "Alle Tarife"],
@@ -278,8 +281,13 @@ export default async function DeDestinationPage({ params }) {
               <p className="mt-2 max-w-3xl text-pretty text-stone-700">
                 Die Türkei hat drei Mobilfunknetze: Turkcell, Vodafone und Türk Telekom. Alle drei haben am 1. April 2026 mit 5G
                 begonnen, zuerst in den Zentren der 81 Provinzen. Von den {anbieternDat(nets.length)}, die ein Netz angeben, nennen{" "}
-                {trNets.map((n) => `${n.count} ${n.name}`).join(", ")}. Türk Telekom steht in manchen Tarifdaten noch unter
+                {netList}. Türk Telekom steht in manchen Tarifdaten noch unter
                 dem alten Namen Avea. Viele Anbieter nutzen mehr als ein Netz.
+              </p>
+            ) : netCounts.length > 1 ? (
+              <p className="mt-2 max-w-3xl text-pretty text-stone-700">
+                Von den {anbieternDat(nets.length)}, die für {d.phrase} ein Netz angeben, nennen {netList}. Viele Anbieter nutzen
+                mehr als ein Netz.{netNote ? ` ${netNote}` : ""}
               </p>
             ) : null}
             <p className="mt-2 max-w-3xl text-pretty text-stone-700">
