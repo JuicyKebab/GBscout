@@ -4,9 +4,10 @@ import { notFound } from "next/navigation";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import FaqList from "@/components/FaqList";
 import JsonLd from "@/components/JsonLd";
+import LapsedNotice from "@/components/LapsedNotice";
 import { ProviderFacts, FairUseNotes } from "@/components/FactsTable";
 import Byline from "@/components/Byline";
-import { getFacts, getProviderOverview, providersWithData, getAlternatives } from "@/lib/data";
+import { getFacts, getProviderOverview, providersWithData, getAlternatives, lapsedOf } from "@/lib/data";
 import { fullDate, money, plural } from "@/lib/format";
 import { hasDestinationPages, outbound, providerName, providerPromo, pairSlug, PAIRS } from "@/lib/providers";
 import { breadcrumbJsonLd } from "@/lib/schema";
@@ -106,6 +107,7 @@ export default async function ProviderPage({ params }) {
       {date ? <p className="mt-2 text-sm text-stone-500">Prices checked {date}.</p> : null}
       <Byline className="mt-1" />
       <p className="mt-4 max-w-3xl text-base text-pretty text-stone-800 sm:text-lg">{answerText(name, o)}</p>
+      <LapsedNotice lapsed={lapsedOf([provider])} />
 
       <p className="mt-6">
         <a href={cta.href} rel={cta.rel} target="_blank" className="inline-block rounded-lg bg-teal-700 px-4 py-2 text-sm font-medium text-white hover:bg-teal-800">

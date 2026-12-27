@@ -9,6 +9,11 @@
 // bron toont: met 21 dagen hield een enkele vastgelopen combinatie (Saily VS stond op 8 december)
 // zowel een oude prijs als een oude datum op de pagina, terwijl de rest dagelijks ververst werd.
 // 4 dagen vangt een paar mislukte dagelijkse runs op zonder dat een prijs ouder dan dat zichtbaar blijft.
+//
+// Wat zo verdwijnt gaat naar `stale` in plans.json (maximaal STALE_KEEP_DAYS). Niets rangschikt daarop:
+// lib/data.js gebruikt het alleen om de eigen pagina's van een provider online te houden, met een
+// melding, als zijn prijzen tijdelijk niet op te halen zijn. Zonder dit gaven die pagina's een 404 en
+// haalde Google ze uit de index (Saily, november 2026).
 import fs from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
@@ -30,6 +35,7 @@ const ALL_SLUGS = [
   "kosovo", "montenegro", "serbia", "bosnia-and-herzegovina", "north-macedonia", "balkans",
 ];
 const DELAY_MS = 1500;
+const STALE_KEEP_DAYS = 60;
 
 function arg(name) {
   const i = process.argv.indexOf(`--${name}`);
@@ -99,6 +105,7 @@ async function main() {
 
   const existing = await readExisting();
   const byKey = new Map((existing.items || []).map((i) => [`${i.provider}|${i.slug}`, i]));
+  const staleByKey = new Map((existing.stale || []).map((i) => [`${i.provider}|${i.slug}`, i]));
   let ok = 0;
   let failed = 0;
   let removed = 0;
@@ -114,6 +121,7 @@ async function main() {
           // Maldives: alleen nog een bundel met bellen/sms). Het oude item dan meteen weghalen in plaats van
           // een verouderde prijs tot de prune-termijn als actueel te blijven tonen.
           const had = byKey.delete(`${provider}|${slug}`);
+          staleByKey.delete(`${provider}|${slug}`);
           removed += had ? 1 : 0;
           console.log(`none   ${provider} ${slug}: no comparable data plans (${(res.plans || []).length} offered)${had ? ", old item removed" : ""}`);
           await sleep(DELAY_MS);
@@ -145,10 +153,17 @@ async function main() {
     .filter((i) => i.fetched_at && new Date(i.fetched_at).getTime() >= cutoff)
     .sort((a, b) => a.slug.localeCompare(b.slug) || a.provider.localeCompare(b.provider));
   const dropped = byKey.size - items.length;
+  const fresh = new Set(items.map((i) => `${i.provider}|${i.slug}`));
+  for (const [key, i] of byKey) if (!fresh.has(key)) staleByKey.set(key, i);
+  const staleCutoff = Date.now() - STALE_KEEP_DAYS * 86400000;
+  const stale = [...staleByKey.entries()]
+    .filter(([key, i]) => !fresh.has(key) && new Date(i.fetched_at).getTime() >= staleCutoff)
+    .map(([, i]) => i)
+    .sort((a, b) => a.slug.localeCompare(b.slug) || a.provider.localeCompare(b.provider));
 
   await fs.mkdir(path.dirname(OUT), { recursive: true });
-  await fs.writeFile(OUT, JSON.stringify({ generated_at: new Date().toISOString(), items }, null, 2) + "\n");
-  console.log(`\nDone: ${ok} ok, ${failed} failed, ${removed} removed (no comparable plans), ${dropped} pruned (older than ${pruneDays} days). ${items.length} items written.`);
+  await fs.writeFile(OUT, JSON.stringify({ generated_at: new Date().toISOString(), items, stale }, null, 2) + "\n");
+  console.log(`\nDone: ${ok} ok, ${failed} failed, ${removed} removed (no comparable plans), ${dropped} pruned (older than ${pruneDays} days). ${items.length} items written, ${stale.length} kept as stale.`);
   if (ok === 0 && failed > 0) process.exitCode = 1;
 }
 

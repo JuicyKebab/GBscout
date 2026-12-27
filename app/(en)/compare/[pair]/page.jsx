@@ -4,8 +4,9 @@ import Breadcrumbs from "@/components/Breadcrumbs";
 import FactsTable, { FairUseNotes } from "@/components/FactsTable";
 import FaqList from "@/components/FaqList";
 import JsonLd from "@/components/JsonLd";
+import LapsedNotice from "@/components/LapsedNotice";
 import { planLabel } from "@/components/PlanTable";
-import { getComparison, getProviderOverview, providersWithData, validPairs } from "@/lib/data";
+import { getComparison, getProviderOverview, lapsedOf, providersWithData, validPairs } from "@/lib/data";
 import { fullDate, money, plural } from "@/lib/format";
 import { pairSlug, parsePair, providerName } from "@/lib/providers";
 import { breadcrumbJsonLd } from "@/lib/schema";
@@ -110,6 +111,7 @@ export default async function ComparePage({ params }) {
         {providerName(a)} vs {providerName(b)}: eSIM prices compared in {c.shared.length} destinations
       </h1>
       <p className="mt-4 max-w-3xl text-base text-pretty text-stone-800 sm:text-lg">{text}</p>
+      <LapsedNotice lapsed={lapsedOf([a, b])} />
 
       <section aria-labelledby="verdict" className="mt-8">
         <h2 id="verdict" className="sr-only">Quick verdict</h2>

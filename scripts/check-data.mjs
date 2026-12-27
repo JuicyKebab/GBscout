@@ -36,6 +36,14 @@ for (const [p, t] of [...newestBy.entries()].sort()) {
   if (age > STALE_PROVIDER_DAYS) console.log(`::warning title=Stale provider::${p}: newest price is ${age.toFixed(1)} days old; its scraper is failing`);
 }
 
+// Providers die nu op hun laatst bekende prijzen draaien (zie `stale` in scripts/ingest.mjs).
+const staleBy = new Map();
+for (const i of d.stale || []) staleBy.set(i.provider, (staleBy.get(i.provider) || 0) + 1);
+for (const [p, n] of [...staleBy.entries()].sort()) {
+  const freshCount = items.filter((i) => i.provider === p).length;
+  if (n > freshCount) console.log(`::warning title=Lapsed provider::${p}: ${n} destinations only have old prices (${freshCount} fresh); its pages show a notice`);
+}
+
 if (problems.length) {
   console.error("DATA CHECK FAILED:\n - " + problems.join("\n - "));
   process.exit(1);

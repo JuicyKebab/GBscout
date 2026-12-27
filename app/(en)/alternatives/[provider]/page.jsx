@@ -3,7 +3,8 @@ import { notFound } from "next/navigation";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import FaqList from "@/components/FaqList";
 import JsonLd from "@/components/JsonLd";
-import { getAlternatives, providersWithAlternatives } from "@/lib/data";
+import LapsedNotice from "@/components/LapsedNotice";
+import { getAlternatives, lapsedOf, providersWithAlternatives } from "@/lib/data";
 import { fullDate } from "@/lib/format";
 import { PAIRS, PROVIDER_SLUGS, pairSlug, providerName } from "@/lib/providers";
 import { breadcrumbJsonLd } from "@/lib/schema";
@@ -68,6 +69,7 @@ export default async function AlternativesPage({ params }) {
         them it is cheaper. Providers that sell fixed-data plans are compared on lowest price per GB; the others on the price of a
         7-day unlimited plan. Network quality and speed are not part of this comparison.
       </p>
+      <LapsedNotice lapsed={lapsedOf([provider])} />
 
       <section aria-labelledby="table" className="mt-12">
         <h2 id="table" className="text-2xl font-semibold text-balance text-stone-900">Alternatives to {name} by price</h2>
