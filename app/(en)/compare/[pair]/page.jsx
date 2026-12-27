@@ -6,7 +6,7 @@ import FaqList from "@/components/FaqList";
 import JsonLd from "@/components/JsonLd";
 import LapsedNotice from "@/components/LapsedNotice";
 import { planLabel } from "@/components/PlanTable";
-import { getComparison, getProviderOverview, lapsedOf, providersWithData, validPairs } from "@/lib/data";
+import { getComparison, getProviderOverview, lapsedOf, providersWithAlternatives, providersWithData, validPairs } from "@/lib/data";
 import { fullDate, money, plural } from "@/lib/format";
 import { pairSlug, parsePair, providerName } from "@/lib/providers";
 import { breadcrumbJsonLd } from "@/lib/schema";
@@ -173,6 +173,13 @@ export default async function ComparePage({ params }) {
             <li key={x}>
               <Link href={`/providers/${x}`} className="inline-block rounded-lg border border-stone-200 bg-white px-3 py-1.5 text-sm hover:border-teal-700">
                 {providerName(x)} eSIM review
+              </Link>
+            </li>
+          ))}
+          {[a, b].filter((x) => providersWithAlternatives().includes(x)).map((x) => (
+            <li key={`alt-${x}`}>
+              <Link href={`/alternatives/${x}`} className="inline-block rounded-lg border border-stone-200 bg-white px-3 py-1.5 text-sm hover:border-teal-700">
+                {providerName(x)} alternatives
               </Link>
             </li>
           ))}
