@@ -29,7 +29,8 @@ export function legitFaq(provider) {
     const v = l.tp.value;
     parts.push(`Trustpilot showed ${v.rating} out of 5 from ${Number(v.review_count).toLocaleString("en-GB")} reviews${when(v.date) ? ` on ${when(v.date)}` : ""}.`);
   }
-  parts.push("That makes it an established seller, not a guarantee that a plan suits your trip: coverage and speed depend on the network at your destination, and your phone must be eSIM-capable and network-unlocked.");
+  const seller = l.year || l.tp ? "an established seller" : "a registered company";
+  parts.push(`That makes it ${seller}, not a guarantee that a plan suits your trip: coverage and speed depend on the network at your destination, and your phone must be eSIM-capable and network-unlocked.`);
   return { q: `Is ${name} legit and safe?`, a: parts.join(" ") };
 }
 
@@ -61,7 +62,7 @@ export default function LegitSection({ provider }) {
     <section aria-labelledby="legit" className="mt-12">
       <h2 id="legit" className="text-2xl font-semibold text-balance text-stone-900">Is {name} legit and safe?</h2>
       <p className="mt-2 max-w-3xl text-sm text-stone-600">
-        What we could check on {name}&apos;s own pages and on Trustpilot. Each line links to its source.
+        What we could check on {name}&apos;s own pages{v ? " and on Trustpilot" : ""}. Each line links to its source.
       </p>
       <dl className="mt-4 divide-y divide-stone-200 rounded-xl border border-stone-200 bg-white">
         {l.entity || l.country ? (
@@ -91,8 +92,8 @@ export default function LegitSection({ provider }) {
         ) : null}
       </dl>
       <p className="mt-3 max-w-3xl text-sm text-stone-600">
-        This tells you the seller is a real, established company. It does not tell you how good the network is where you
-        travel, and a rating near 4 out of 5 still means some customers had problems. We rank on price only; check that
+        This tells you the seller is a real, {l.year || v ? "established" : "registered"} company. It does not tell you how good the network is where you
+        travel{v ? ", and a rating near 4 out of 5 still means some customers had problems" : ""}. We rank on price only; check that
         your phone supports eSIM and is network-unlocked before you buy.
       </p>
     </section>

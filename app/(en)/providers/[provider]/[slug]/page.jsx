@@ -4,12 +4,13 @@ import { WESTERN_BALKANS } from "@/components/BalkanBlock";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import FaqList from "@/components/FaqList";
 import JsonLd from "@/components/JsonLd";
+import LapsedNotice from "@/components/LapsedNotice";
 import PlanTable, { planLabel } from "@/components/PlanTable";
 import Byline from "@/components/Byline";
 import Freshness from "@/components/Freshness";
 import { DestinationProviderFacts, FairUseNotes } from "@/components/FactsTable";
 import { getDestination, forName } from "@/lib/destinations";
-import { getProviderDestination, getProviderOverview, providerDestinationPairs, providersWithData, validPairs } from "@/lib/data";
+import { getProviderDestination, getProviderOverview, providerDestinationPairs, providersWithAlternatives, providersWithData, validPairs } from "@/lib/data";
 import { fullDate, money, plural } from "@/lib/format";
 import { hasDestinationPages, outbound, providerName, providerPromo, pairSlug } from "@/lib/providers";
 import { breadcrumbJsonLd, itemListJsonLd } from "@/lib/schema";
@@ -68,6 +69,7 @@ export async function generateMetadata({ params }) {
 // prijs per GB (vaste plannen); verkoopt de provider alleen onbeperkt (Holafly), dan op het 7-daagse
 // onbeperkte plan. Geen rivaal met vergelijkbaar plan: geen zin, nooit een verzonnen vergelijking.
 function rivalLine(name, d, pd) {
+  if (pd.lapsed.length) return ""; // oude prijzen vergelijken we niet met verse
   if (pd.cheapestPerGb && pd.ladderSize >= 2) {
     const best = pd.ladder[0];
     return pd.rank === 1
@@ -168,7 +170,7 @@ export default async function ProviderDestinationPage({ params }) {
       <h1 className="mt-6 max-w-3xl text-3xl font-semibold text-balance text-stone-900 sm:text-4xl">
         {name} eSIM for {forName(d)}: plans &amp; prices
       </h1>
-      <Freshness fetchedAt={pd.fetchedAt} className="mt-2" />
+      {pd.lapsed.length ? <LapsedNotice lapsed={pd.lapsed} className="mt-3" /> : <Freshness fetchedAt={pd.fetchedAt} className="mt-2" />}
       <Byline className="mt-1" />
       <p className="mt-4 max-w-3xl text-base text-pretty text-stone-800 sm:text-lg">{text}</p>
 
@@ -292,6 +294,13 @@ export default async function ProviderDestinationPage({ params }) {
               </Link>
             </li>
           ) : null}
+          {providersWithAlternatives().includes(provider) ? (
+            <li>
+              <Link href={`/alternatives/${provider}`} className="inline-block rounded-lg border border-stone-200 bg-white px-3 py-1.5 text-sm hover:border-teal-700">
+                {name} alternatives
+              </Link>
+            </li>
+          ) : null}
           {pair ? (
             <li>
               <Link href={`/compare/${pairSlug(pair)}`} className="inline-block rounded-lg border border-stone-200 bg-white px-3 py-1.5 text-sm hover:border-teal-700">
@@ -334,7 +343,7 @@ export default async function ProviderDestinationPage({ params }) {
           })),
         }}
       />
-      {pd.fixed.length ? (
+      {pd.fixed.length && !pd.lapsed.length ? (
         <JsonLd
           data={itemListJsonLd({
             name: `${name} eSIM plans for ${forName(d)} by price per GB`,

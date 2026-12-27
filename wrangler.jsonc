@@ -20,6 +20,9 @@
   "assets": {
     "directory": "./out",
     "binding": "ASSETS",
+    // Zonder dit serveert Cloudflare een bestaand bestand voordat worker.js draait, en stuurt www dus
+    // nooit door naar de apex. _next/* (gehashte JS/CSS) blijft rechtstreeks uit de cache komen.
+    "run_worker_first": ["/*", "!/_next/*"],
     // /esim/japan serveert out/esim/japan.html; /esim/japan/ werkt ook.
     "html_handling": "auto-trailing-slash",
     // Onbekende URL's krijgen out/404.html met een echte 404-status.

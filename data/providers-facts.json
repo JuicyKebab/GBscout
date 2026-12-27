@@ -1123,6 +1123,82 @@
         "seen": "2026-10-03",
         "note": "Official site pages still quote older figures (4.8/1000+ on the Japan page)."
       }
+    },
+    "roamless": {
+      "name": "Roamless",
+      "founded_year": {
+        "value": null,
+        "source": null,
+        "seen": null,
+        "note": "Not found on official pages read 2026-12-27."
+      },
+      "parent_company": {
+        "value": "Roamless Technologies Inc.",
+        "source": "https://roamless.com/terms-conditions",
+        "seen": "2026-12-27",
+        "note": "Contracting entity per the terms; registered in Delaware, United States."
+      },
+      "hq_country": {
+        "value": "United States",
+        "source": "https://roamless.com/terms-conditions",
+        "seen": "2026-12-27",
+        "note": "'a company registered in Delaware, United States'."
+      },
+      "destinations_count": {
+        "value": "200+ destinations",
+        "source": "https://help.roamless.com/en/articles/9974426-roamless-overview",
+        "seen": "2026-12-27"
+      },
+      "plan_fixed_data": {
+        "value": true,
+        "source": "https://help.roamless.com/en/articles/9974426-roamless-overview",
+        "seen": "2026-12-27",
+        "note": "'traditional data plans with 30-day validity'. Also sells pay-as-you-go credit, which we do not compare."
+      },
+      "plan_unlimited": {
+        "value": true,
+        "source": "https://help.roamless.com/en/articles/9974426-roamless-overview",
+        "seen": "2026-12-27"
+      },
+      "phone_number_calls_sms": {
+        "value": {
+          "included": null,
+          "details": "Calls and texts go through the Roamless app and are paid from your balance."
+        },
+        "source": "https://roamless.com",
+        "seen": "2026-12-27"
+      },
+      "hotspot": {
+        "value": null,
+        "source": null,
+        "seen": null,
+        "note": "Not found on official pages read 2026-12-27."
+      },
+      "unlimited_fair_use": {
+        "value": "3 GB of full-speed data every day, then a reduced speed until the next day.",
+        "source": "https://help.roamless.com/en/articles/9974426-roamless-overview",
+        "seen": "2026-12-27",
+        "note": "Reduced speed not stated in the text read."
+      },
+      "topup": {
+        "value": {
+          "possible": true,
+          "details": "You top up a Roamless balance in the app; one eSIM is used for all plans."
+        },
+        "source": "https://roamless.com",
+        "seen": "2026-12-27"
+      },
+      "refund_policy": {
+        "value": "All transactions are final and no refund is issued, unless the terms or the law say otherwise.",
+        "source": "https://roamless.com/terms-conditions",
+        "seen": "2026-12-27"
+      },
+      "validity_max_days": {
+        "value": null,
+        "source": null,
+        "seen": null,
+        "note": "Data plans last 30 days; the maximum for unlimited plans was not found."
+      }
     }
   }
 }

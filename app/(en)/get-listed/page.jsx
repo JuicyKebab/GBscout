@@ -5,7 +5,7 @@ import ApplyEmailLink from "@/components/ApplyEmailLink";
 import { SITE } from "@/lib/site";
 import { DESTINATIONS } from "@/lib/destinations";
 import { ISO2 } from "@/lib/iso2.mjs";
-import { getOffers, providersWithData } from "@/lib/data";
+import { getOffers, lapsedSince, providersWithData } from "@/lib/data";
 import { providerName } from "@/lib/providers";
 import { FEED_VERSION, MAX_FEED_AGE_DAYS, MAX_FEED_MB, REGIONS, UNLIMITED_DAYS } from "@/lib/feed-format.mjs";
 
@@ -98,7 +98,7 @@ export default function GetListedPage() {
     { name: "Get listed", path: "/get-listed" },
   ];
   const email = SITE.contactEmail;
-  const providers = providersWithData();
+  const providers = providersWithData().filter((p) => !lapsedSince(p));
   const covered = DESTINATIONS.filter((d) => getOffers(d.slug).hasPage);
   const countries = covered.filter((d) => ISO2[d.slug]).sort((a, b) => a.name.localeCompare(b.name));
   const regions = covered.filter((d) => !ISO2[d.slug]);
