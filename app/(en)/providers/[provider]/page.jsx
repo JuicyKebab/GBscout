@@ -34,7 +34,7 @@ export async function generateMetadata({ params }) {
     title: legitFaq(provider)
       ? `${name} review (${new Date().getFullYear()}): pros, cons and is it legit?`
       : `${name} eSIM review (${new Date().getFullYear()}): pros, cons and prices`,
-    description: `${name} pros and cons from real prices in ${o.destinations} destinations: where it is the cheapest, where it is not.${lead}`,
+    description: `${name} pros and cons, based on prices we check in ${o.destinations} destinations: where it is cheap and where you pay more.${lead}`,
     alternates: { canonical },
   };
 }

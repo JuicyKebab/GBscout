@@ -8,7 +8,10 @@ import { providerName } from "@/lib/providers";
 
 // "40% more" tot het dubbele, daarna "about 3 times the price": 585% leest als een fout.
 const more = (gapPct) => (gapPct < 100 ? `${Math.round(gapPct)}% more than` : `about ${Math.round(gapPct / 100 + 1)} times as much as`);
-const listNames = (rows, n = 3) => rows.slice(0, n).map((r) => r.name).join(", ");
+const listNames = (rows, n = 3) => {
+  const names = rows.slice(0, n).map((r) => r.name);
+  return names.length > 1 ? `${names.slice(0, -1).join(", ")} and ${names.at(-1)}` : names[0];
+};
 
 export function reviewPoints(provider) {
   const name = providerName(provider);
@@ -20,30 +23,30 @@ export function reviewPoints(provider) {
   const cons = [];
 
   if (s.cheapest.length) {
-    pros.push(`Cheapest ${unit} in ${s.cheapest.length} of the ${plural(s.compared, "destination")} we compare it in, including ${listNames(s.cheapest)}.`);
+    pros.push(`Lowest ${unit} of all providers we track in ${listNames(s.cheapest)}${s.cheapest.length > 3 ? ` and ${s.cheapest.length - 3} more` : ""}.`);
   }
   if (s.pricier.length) {
     const w = s.pricier[0];
     const v = s.mode === "perGb" ? `${money(w.mine, w.currency)}/GB vs ${money(w.cheapestOtherValue, w.currency)}/GB` : `${money(w.mine, w.currency)} vs ${money(w.cheapestOtherValue, w.currency)}`;
-    cons.push(`Not the cheapest in ${s.pricier.length} of ${plural(s.compared, "destination")}. The biggest gap is ${w.name}, where it costs ${more(w.gapPct)} ${providerName(w.cheapestOther)} (${v}).`);
+    cons.push(`Biggest gap: ${w.name}, where it costs ${more(w.gapPct)} ${providerName(w.cheapestOther)} (${v}).`);
   }
   if (s.topHalf && s.topHalf >= s.compared / 2) {
-    pros.push(`In the cheaper half of providers in ${s.topHalf} of ${plural(s.compared, "destination")}.`);
+    pros.push(`Cheaper than at least half the other providers in ${s.topHalf} of ${plural(s.compared, "destination")}.`);
   } else if (s.compared) {
-    cons.push(`In the more expensive half of providers in ${s.compared - s.topHalf} of ${plural(s.compared, "destination")}.`);
+    cons.push(`At least half the other providers are cheaper in ${s.compared - s.topHalf} of ${plural(s.compared, "destination")}.`);
   }
-  if (o.hasFixed && o.hasUnlimited) pros.push(`Sells both fixed-data and unlimited plans, so you can match the plan to your trip.`);
-  if (!o.hasFixed && o.hasUnlimited) cons.push(`No fixed-data plans in the destinations we track: on a short or light trip you still pay for unlimited.`);
-  if (o.hasUnlimited && fairUseCapped(provider)) cons.push(`Its unlimited plans slow down after a daily amount of high-speed data (fair use).`);
+  if (o.hasFixed && o.hasUnlimited) pros.push(`Sells fixed-data and unlimited plans.`);
+  if (!o.hasFixed && o.hasUnlimited) cons.push(`Only unlimited plans: you pay for unlimited data even if you need only a little.`);
+  if (o.hasUnlimited && fairUseCapped(provider)) cons.push(`Unlimited plans slow down once you pass a daily amount of high-speed data.`);
   if (tp?.rating >= 4) pros.push(`Rated ${tp.rating} out of 5 on Trustpilot from ${Number(tp.review_count).toLocaleString("en-GB")} reviews.`);
   if (tp?.rating && tp.rating < 3.5) cons.push(`Rated ${tp.rating} out of 5 on Trustpilot from ${Number(tp.review_count).toLocaleString("en-GB")} reviews.`);
 
   let verdict = null;
   if (s.compared) {
     const head = s.cheapest.length
-      ? `${name} is the cheapest option in ${s.cheapest.length} of ${plural(s.compared, "destination")} we compare it in.`
-      : `${name} is not the cheapest option in any of the ${plural(s.compared, "destination")} we compare it in.`;
-    const mid = s.medianRank ? ` In a typical destination it ranks #${s.medianRank} of ${s.medianOf} providers on ${unit}.` : "";
+      ? `We compared ${name} with other providers in ${plural(s.compared, "destination")}. It was the cheapest in ${s.cheapest.length}.`
+      : `We compared ${name} with other providers in ${plural(s.compared, "destination")}. It was not the cheapest in any of them.`;
+    const mid = s.medianRank ? ` On ${unit} it usually ranks around #${s.medianRank} of ${s.medianOf}.` : "";
     verdict = head + mid;
   }
   return { name, verdict, pros, cons, standing: s };
@@ -53,7 +56,7 @@ export function reviewPoints(provider) {
 export function downsidesFaq(provider) {
   const { name, cons } = reviewPoints(provider);
   if (!cons.length) return null;
-  return { q: `What are the downsides of ${name}?`, a: `${cons.join(" ")} We compare on price only, not network speed or support.` };
+  return { q: `What are the downsides of ${name}?`, a: `${cons.join(" ")} This is a price comparison: we did not test speed or support.` };
 }
 
 function List({ title, items, tone }) {
@@ -85,7 +88,7 @@ export default function ReviewVerdict({ provider }) {
         <List title="Cons" items={cons} tone="con" />
       </div>
       <p className="mt-3 max-w-3xl text-sm text-stone-500">
-        Based on the prices we check, not on test trips: we did not measure speed, coverage or support. How we rank:{" "}
+        Based on the prices we check. We did not test speed, coverage or support. More on how we rank in the{" "}
         <Link href="/methodology" className="underline underline-offset-2 hover:text-stone-900">methodology</Link>.
       </p>
     </section>
