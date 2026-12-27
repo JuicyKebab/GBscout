@@ -130,7 +130,7 @@ export default async function DeDestinationPage({ params }) {
       </p>
       {twoMetrics ? (
         <p className="mt-2 text-sm text-stone-600">
-          Zwei ehrliche Kennzahlen: <span className="font-medium text-stone-900">Preis pro GB</span> für Tarife mit festem
+          Wir vergleichen mit zwei Zahlen: <span className="font-medium text-stone-900">Preis pro GB</span> für Tarife mit festem
           Datenvolumen, <span className="font-medium text-stone-900">Preis pro Tag</span> für unbegrenzte Tarife.
         </p>
       ) : null}
@@ -229,9 +229,9 @@ export default async function DeDestinationPage({ params }) {
           <h3 className="text-lg font-semibold text-stone-900">Welche Tarifgröße passt</h3>
           <p className="mt-2 max-w-3xl text-pretty text-stone-800">
             Für einen kurzen Städtetrip ist ein kleiner Tarif mit festem Datenvolumen meist am günstigsten. Bei längeren Reisen
-            oder hohem Verbrauch lohnt der Blick auf den Preis pro GB statt auf den Gesamtpreis, denn größere Tarife kosten pro
+            oder hohem Verbrauch lohnt sich der Blick auf den Preis pro GB statt auf den Gesamtpreis, denn größere Tarife kosten pro
             Gigabyte oft weniger. Unbegrenzte Tarife lohnen sich vor allem, wenn du deinen Verbrauch nicht abschätzen kannst und
-            eine Woche oder länger unterwegs bist. Die drei Karten oben zeigen für {d.phrase} die günstigste Wahl für jeden Fall.
+            eine Woche oder länger unterwegs bist. Die drei Karten oben zeigen für {d.phrase} den günstigsten Tarif für jeden dieser Fälle.
           </p>
         </div>
       </section>
