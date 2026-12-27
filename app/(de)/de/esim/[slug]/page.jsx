@@ -200,6 +200,12 @@ export default async function DeDestinationPage({ params }) {
         eSIM für {d.phrase}: {anbieter(o.providers.length)} im Preisvergleich
       </h1>
       <Freshness fetchedAt={o.fetchedAt} className="mt-2" lang="de" />
+      {anyAffiliate ? (
+        <p className="mt-1 max-w-3xl text-sm text-stone-600">
+          Wenn du über Links auf dieser Seite kaufst, erhalten wir eventuell eine Provision. Das ändert nichts an der Reihenfolge,
+          die sich nur nach dem Preis richtet.
+        </p>
+      ) : null}
       <p className="mt-2 text-sm text-stone-600">
         Preise in Euro, umgerechnet aus US-Dollar zum EZB-Referenzkurs vom {fullDate(o.fx.date, "de")}.{" "}
         <Link href={`/esim/${d.slug}`} hrefLang="en" lang="en" className="underline underline-offset-2 hover:text-stone-900">
@@ -286,13 +292,6 @@ export default async function DeDestinationPage({ params }) {
             </p>
           ) : null}
         </section>
-      ) : null}
-
-      {anyAffiliate ? (
-        <p className="mt-6 text-sm text-stone-500">
-          Wenn du über Links auf dieser Seite kaufst, erhalten wir eventuell eine Provision. Das ändert nichts an der Reihenfolge,
-          die sich nur nach dem Preis richtet.
-        </p>
       ) : null}
 
       <section aria-labelledby="ratgeber" className="mt-12 border-t border-stone-200 pt-10">
