@@ -155,12 +155,13 @@
       },
       "trustpilot": {
         "value": {
-          "rating": 4.1,
-          "review_count": 45940,
-          "date": "2026-10-03"
+          "rating": 4.2,
+          "review_count": 55292,
+          "date": "2026-12-27"
         },
         "source": "https://www.trustpilot.com/review/airalo.com",
-        "seen": "2026-10-03"
+        "seen": "2026-12-27",
+        "note": "Refreshed from the Trustpilot page when counting review themes."
       }
     },
     "holafly": {
@@ -313,12 +314,12 @@
       "trustpilot": {
         "value": {
           "rating": 4.7,
-          "review_count": 113706,
-          "date": "2026-10-03"
+          "review_count": 124379,
+          "date": "2026-12-27"
         },
         "source": "https://www.trustpilot.com/review/holafly.com",
-        "seen": "2026-10-03",
-        "note": "Holafly homepage claims '113,575+' reviews; Trustpilot page notes past violations of its guidelines were addressed."
+        "seen": "2026-12-27",
+        "note": "Refreshed from the Trustpilot page when counting review themes."
       }
     },
     "saily": {
@@ -475,12 +476,12 @@
       "trustpilot": {
         "value": {
           "rating": 4.7,
-          "review_count": 31841,
-          "date": "2026-10-03"
+          "review_count": 36493,
+          "date": "2026-12-27"
         },
-        "source": "https://ie.trustpilot.com/review/saily.com",
-        "seen": "2026-10-03",
-        "note": "Fetched via ie.trustpilot.com (www. blocked with 403). A web-search summary reported 'TrustScore 4.5' and 31,823 reviews; the fetched page showed 4.7 and 31,841. Re-verify manually before publishing. Do not confuse with the '4.7 (97,400+ reviews)' shown on saily.com, which is a different aggregate."
+        "source": "https://www.trustpilot.com/review/saily.com",
+        "seen": "2026-12-27",
+        "note": "Refreshed from the Trustpilot page when counting review themes."
       }
     },
     "nomad": {
@@ -633,12 +634,13 @@
       },
       "trustpilot": {
         "value": {
-          "rating": 4.3,
-          "review_count": 44835,
-          "date": "2026-10-03"
+          "rating": 4.2,
+          "review_count": 50873,
+          "date": "2026-12-27"
         },
-        "source": "https://www.trustpilot.com/review/getnomad.app",
-        "seen": "2026-10-03"
+        "source": "https://www.trustpilot.com/review/nomadesim.com",
+        "seen": "2026-12-27",
+        "note": "Refreshed from the Trustpilot page when counting review themes."
       }
     },
     "ubigi": {
@@ -791,11 +793,12 @@
       "trustpilot": {
         "value": {
           "rating": 4.1,
-          "review_count": 47433,
-          "date": "2026-10-03"
+          "review_count": 56951,
+          "date": "2026-12-27"
         },
         "source": "https://www.trustpilot.com/review/ubigi.com",
-        "seen": "2026-10-03"
+        "seen": "2026-12-27",
+        "note": "Refreshed from the Trustpilot page when counting review themes."
       }
     },
     "yesim": {
@@ -949,12 +952,12 @@
       "trustpilot": {
         "value": {
           "rating": 4.3,
-          "review_count": 2967,
-          "date": "2026-10-03"
+          "review_count": 3805,
+          "date": "2026-12-27"
         },
         "source": "https://www.trustpilot.com/review/yesim.app",
-        "seen": "2026-10-03",
-        "note": "Fetched via summarizing tool; count rounded in page text to ~3,000."
+        "seen": "2026-12-27",
+        "note": "Refreshed from the Trustpilot page when counting review themes."
       }
     },
     "jetpac": {
@@ -1116,12 +1119,12 @@
       "trustpilot": {
         "value": {
           "rating": 4.7,
-          "review_count": 3535,
-          "date": "2026-10-03"
+          "review_count": 3743,
+          "date": "2026-12-27"
         },
         "source": "https://www.trustpilot.com/review/jetpacglobal.com",
-        "seen": "2026-10-03",
-        "note": "Official site pages still quote older figures (4.8/1000+ on the Japan page)."
+        "seen": "2026-12-27",
+        "note": "Refreshed from the Trustpilot page when counting review themes."
       }
     },
     "roamless": {
@@ -1198,6 +1201,16 @@
         "source": null,
         "seen": null,
         "note": "Data plans last 30 days; the maximum for unlimited plans was not found."
+      },
+      "trustpilot": {
+        "value": {
+          "rating": 4.5,
+          "review_count": 2083,
+          "date": "2026-12-27"
+        },
+        "source": "https://www.trustpilot.com/review/roamless.com",
+        "seen": "2026-12-27",
+        "note": "Refreshed from the Trustpilot page when counting review themes."
       }
     }
   }

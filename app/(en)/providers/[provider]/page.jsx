@@ -1,6 +1,7 @@
 import Link from "next/link";
 import LegitSection, { legitFaq } from "@/components/LegitSection";
 import ReviewVerdict, { downsidesFaq } from "@/components/ReviewVerdict";
+import ReviewThemes from "@/components/ReviewThemes";
 import { notFound } from "next/navigation";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import FaqList from "@/components/FaqList";
@@ -127,6 +128,8 @@ export default async function ProviderPage({ params }) {
       ) : null}
 
       <ReviewVerdict provider={provider} />
+
+      <ReviewThemes provider={provider} />
 
       {tableRows.length ? (
         <section aria-labelledby="prices" className="mt-12">

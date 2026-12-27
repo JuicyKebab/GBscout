@@ -1,0 +1,586 @@
+{
+  "nomad": {
+    "source": "https://www.trustpilot.com/review/nomadesim.com",
+    "seen": "2026-12-27",
+    "rating": 4.2,
+    "review_count": 50873,
+    "positive": {
+      "read": 30,
+      "themes": [
+        {
+          "theme": "Connection worked well during the trip",
+          "count": 14
+        },
+        {
+          "theme": "Easy to set up and use",
+          "count": 11
+        },
+        {
+          "theme": "Fair price and plenty of plan options",
+          "count": 4
+        }
+      ]
+    },
+    "negative": {
+      "read": 30,
+      "themes": [
+        {
+          "theme": "Weak coverage, no signal or very slow data",
+          "count": 13
+        },
+        {
+          "theme": "Connection dropped or stopped working after a few days",
+          "count": 11
+        },
+        {
+          "theme": "Support slow, unhelpful or refund refused",
+          "count": 5
+        },
+        {
+          "theme": "eSIM would not install or activate",
+          "count": 3
+        }
+      ]
+    }
+  },
+  "ubigi": {
+    "source": "https://www.trustpilot.com/review/ubigi.com",
+    "seen": "2026-12-27",
+    "rating": 4.1,
+    "review_count": 56951,
+    "positive": {
+      "read": 30,
+      "themes": [
+        {
+          "theme": "Easy to set up and use",
+          "count": 14
+        },
+        {
+          "theme": "Good coverage and reliable connection",
+          "count": 14
+        },
+        {
+          "theme": "Good value compared with roaming",
+          "count": 6
+        }
+      ]
+    },
+    "negative": {
+      "read": 30,
+      "themes": [
+        {
+          "theme": "Weak, slow or no signal",
+          "count": 9
+        },
+        {
+          "theme": "Connection kept dropping or was unstable",
+          "count": 8
+        },
+        {
+          "theme": "Support slow, bot-only or no refund",
+          "count": 7
+        },
+        {
+          "theme": "Unlimited plan slowed down or data used up faster than expected",
+          "count": 5
+        }
+      ]
+    }
+  },
+  "yesim": {
+    "source": "https://www.trustpilot.com/review/yesim.app",
+    "seen": "2026-12-27",
+    "rating": 4.3,
+    "review_count": 3805,
+    "positive": {
+      "read": 30,
+      "themes": [
+        {
+          "theme": "Connection reliable and coverage good",
+          "count": 19
+        },
+        {
+          "theme": "Easy to install, use and top up",
+          "count": 9
+        }
+      ]
+    },
+    "negative": {
+      "read": 30,
+      "themes": [
+        {
+          "theme": "eSIM did not work or gave no service at the destination",
+          "count": 10
+        },
+        {
+          "theme": "Slow speeds or unlimited plan throttled",
+          "count": 7
+        },
+        {
+          "theme": "Weak or unstable coverage in some places",
+          "count": 7
+        },
+        {
+          "theme": "Refund requests or disputed charges",
+          "count": 4
+        }
+      ]
+    }
+  },
+  "jetpac": {
+    "source": "https://www.trustpilot.com/review/jetpacglobal.com",
+    "seen": "2026-12-27",
+    "rating": 4.7,
+    "review_count": 3743,
+    "positive": {
+      "read": 30,
+      "themes": [
+        {
+          "theme": "Fast, helpful customer support",
+          "count": 28
+        },
+        {
+          "theme": "Support fixed an eSIM install or activation problem",
+          "count": 9
+        },
+        {
+          "theme": "Strong, reliable connection",
+          "count": 3
+        }
+      ]
+    },
+    "negative": {
+      "read": 30,
+      "themes": [
+        {
+          "theme": "Support slow, repetitive or unhelpful",
+          "count": 19
+        },
+        {
+          "theme": "eSIM stopped working or kept dropping",
+          "count": 17
+        },
+        {
+          "theme": "Poor service in China",
+          "count": 6
+        },
+        {
+          "theme": "Unlimited plan slowed after a daily high-speed allowance",
+          "count": 5
+        },
+        {
+          "theme": "Refunds, credits or billing not handled well",
+          "count": 4
+        }
+      ]
+    }
+  },
+  "roamless": {
+    "source": "https://www.trustpilot.com/review/roamless.com",
+    "seen": "2026-12-27",
+    "rating": 4.5,
+    "review_count": 2083,
+    "positive": {
+      "read": 30,
+      "themes": [
+        {
+          "theme": "Works across countries with good coverage",
+          "count": 11
+        },
+        {
+          "theme": "Easy to set up and use",
+          "count": 9
+        },
+        {
+          "theme": "Helpful, quick support",
+          "count": 9
+        },
+        {
+          "theme": "Fair price and pay-as-you-go flexibility",
+          "count": 6
+        }
+      ]
+    },
+    "negative": {
+      "read": 30,
+      "themes": [
+        {
+          "theme": "Data did not connect or kept dropping",
+          "count": 13
+        },
+        {
+          "theme": "Support unresponsive or refund and credit trouble",
+          "count": 9
+        },
+        {
+          "theme": "Too expensive compared with alternatives",
+          "count": 5
+        },
+        {
+          "theme": "Calls, texts or phone number did not work",
+          "count": 4
+        },
+        {
+          "theme": "Data or balance used up faster than expected",
+          "count": 3
+        }
+      ]
+    }
+  },
+  "roam2go": {
+    "source": "https://www.trustpilot.com/review/roam2go.com",
+    "seen": "2026-12-27",
+    "rating": 4.7,
+    "review_count": 143,
+    "positive": {
+      "read": 20,
+      "themes": [
+        {
+          "theme": "Connection worked well",
+          "count": 13
+        },
+        {
+          "theme": "Easy to install and activate",
+          "count": 10
+        },
+        {
+          "theme": "Helpful customer support",
+          "count": 5
+        }
+      ]
+    },
+    "negative": null
+  },
+  "shibasim": {
+    "source": "https://www.trustpilot.com/review/shibasim.net",
+    "seen": "2026-12-27",
+    "rating": 4.3,
+    "review_count": 18,
+    "positive": {
+      "read": 13,
+      "themes": [
+        {
+          "theme": "Connection was stable and reliable",
+          "count": 6
+        },
+        {
+          "theme": "Easy, trouble-free setup",
+          "count": 4
+        },
+        {
+          "theme": "Low price or good value",
+          "count": 4
+        }
+      ]
+    },
+    "negative": null
+  },
+  "telcomia": {
+    "source": "https://www.trustpilot.com/review/telcomia.com",
+    "seen": "2026-12-27",
+    "rating": 4.3,
+    "review_count": 42,
+    "positive": {
+      "read": 13,
+      "themes": [
+        {
+          "theme": "Connection was fast, stable or reliable",
+          "count": 7
+        },
+        {
+          "theme": "Installation and setup were easy",
+          "count": 4
+        },
+        {
+          "theme": "Support was quick and patient",
+          "count": 3
+        },
+        {
+          "theme": "Good price for the data",
+          "count": 3
+        }
+      ]
+    },
+    "negative": null
+  },
+  "esimx": {
+    "source": "https://www.trustpilot.com/review/esimx.com",
+    "seen": "2026-12-27",
+    "rating": 3.3,
+    "review_count": 55,
+    "positive": {
+      "read": 28,
+      "themes": [
+        {
+          "theme": "Connection and speed worked well in the destination",
+          "count": 14
+        },
+        {
+          "theme": "Simple, quick setup",
+          "count": 11
+        },
+        {
+          "theme": "Low prices and good value",
+          "count": 9
+        },
+        {
+          "theme": "Helpful, prompt customer support",
+          "count": 5
+        }
+      ]
+    },
+    "negative": {
+      "read": 19,
+      "themes": [
+        {
+          "theme": "Support did not reply to emails",
+          "count": 8
+        },
+        {
+          "theme": "Connection slow, unstable or dropped out",
+          "count": 8
+        },
+        {
+          "theme": "eSIM never worked or never activated",
+          "count": 7
+        },
+        {
+          "theme": "Refund promised or wanted but not received",
+          "count": 3
+        }
+      ]
+    }
+  },
+  "microesim": {
+    "source": "https://www.trustpilot.com/review/microesim.com",
+    "seen": "2026-12-27",
+    "rating": 4.6,
+    "review_count": 65,
+    "positive": {
+      "read": 35,
+      "themes": [
+        {
+          "theme": "Connection worked reliably in many countries",
+          "count": 16
+        },
+        {
+          "theme": "Low price per GB",
+          "count": 13
+        },
+        {
+          "theme": "Easy install and setup",
+          "count": 9
+        },
+        {
+          "theme": "Fast, friendly customer support and refunds",
+          "count": 5
+        }
+      ]
+    },
+    "negative": null
+  },
+  "abestesim": {
+    "source": "https://www.trustpilot.com/review/abestesim.com",
+    "seen": "2026-12-27",
+    "rating": 4.4,
+    "review_count": 56,
+    "positive": {
+      "read": 40,
+      "themes": [
+        {
+          "theme": "Connection and speed worked well, often 5G",
+          "count": 29
+        },
+        {
+          "theme": "Low prices and fair value",
+          "count": 16
+        },
+        {
+          "theme": "Quick, easy setup",
+          "count": 12
+        },
+        {
+          "theme": "Fast, friendly support",
+          "count": 3
+        }
+      ]
+    },
+    "negative": null
+  },
+  "alooui": {
+    "source": "https://www.trustpilot.com/review/alooui.com",
+    "seen": "2026-12-27",
+    "rating": 4.5,
+    "review_count": 13,
+    "positive": {
+      "read": 12,
+      "themes": [
+        {
+          "theme": "Easy and simple to use or set up",
+          "count": 3
+        },
+        {
+          "theme": "Worked as expected",
+          "count": 3
+        }
+      ]
+    },
+    "negative": null
+  },
+  "airalo": {
+    "source": "https://www.trustpilot.com/review/airalo.com",
+    "seen": "2026-12-27",
+    "rating": 4.2,
+    "review_count": 55292,
+    "positive": {
+      "read": 40,
+      "themes": [
+        {
+          "theme": "Easy to set up and use",
+          "count": 16
+        },
+        {
+          "theme": "Support was quick and solved the problem",
+          "count": 14
+        },
+        {
+          "theme": "Connection worked well in several countries",
+          "count": 9
+        },
+        {
+          "theme": "Good prices",
+          "count": 6
+        }
+      ]
+    },
+    "negative": {
+      "read": 40,
+      "themes": [
+        {
+          "theme": "eSIM did not connect, had no signal, or stopped working",
+          "count": 29
+        },
+        {
+          "theme": "Support was slow, unreachable, or only offered an AI chat",
+          "count": 7
+        },
+        {
+          "theme": "Hard to install, or hard to tell which eSIM is which",
+          "count": 5
+        },
+        {
+          "theme": "Refund refused",
+          "count": 3
+        },
+        {
+          "theme": "Auto-renew or extension did not work",
+          "count": 3
+        }
+      ]
+    }
+  },
+  "holafly": {
+    "source": "https://www.trustpilot.com/review/holafly.com",
+    "seen": "2026-12-27",
+    "rating": 4.7,
+    "review_count": 124379,
+    "positive": {
+      "read": 40,
+      "themes": [
+        {
+          "theme": "Support agents solved the problem, often fast",
+          "count": 22
+        },
+        {
+          "theme": "Stable, fast connection",
+          "count": 14
+        },
+        {
+          "theme": "Easy to install and use",
+          "count": 12
+        },
+        {
+          "theme": "Fair or good price",
+          "count": 4
+        }
+      ]
+    },
+    "negative": {
+      "read": 40,
+      "themes": [
+        {
+          "theme": "No connection, weak signal, or frequent drops",
+          "count": 25
+        },
+        {
+          "theme": "Support took long or gave generic answers, hours of chat",
+          "count": 14
+        },
+        {
+          "theme": "Install or activation difficult",
+          "count": 5
+        },
+        {
+          "theme": "Refund denied, reduced, or slow",
+          "count": 4
+        },
+        {
+          "theme": "Hotspot limit not clear before purchase",
+          "count": 3
+        }
+      ]
+    }
+  },
+  "saily": {
+    "source": "https://www.trustpilot.com/review/saily.com",
+    "seen": "2026-12-27",
+    "rating": 4.7,
+    "review_count": 36493,
+    "positive": {
+      "read": 38,
+      "themes": [
+        {
+          "theme": "Easy to set up and use",
+          "count": 20
+        },
+        {
+          "theme": "Fast to install and connect",
+          "count": 12
+        },
+        {
+          "theme": "Works and stays stable",
+          "count": 4
+        },
+        {
+          "theme": "Support was helpful",
+          "count": 3
+        }
+      ]
+    },
+    "negative": {
+      "read": 40,
+      "themes": [
+        {
+          "theme": "No data, weak coverage, or connection dropped",
+          "count": 17
+        },
+        {
+          "theme": "Refund or compensation refused or only partial",
+          "count": 12
+        },
+        {
+          "theme": "Setup or plan details confusing (steps, phone numbers)",
+          "count": 7
+        },
+        {
+          "theme": "Support was AI-only, generic, or did not respond",
+          "count": 6
+        },
+        {
+          "theme": "Network outage with poor communication",
+          "count": 4
+        }
+      ]
+    }
+  }
+}

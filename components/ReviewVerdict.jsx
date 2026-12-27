@@ -2,6 +2,7 @@ import Link from "next/link";
 import { getFacts, getProviderOverview, getProviderStanding, fairUseCapped } from "@/lib/data";
 import { money, plural } from "@/lib/format";
 import { providerName } from "@/lib/providers";
+import { topComplaint } from "./ReviewThemes";
 
 // Voor- en nadelen op de reviewpagina, puur uit onze prijsdata en de bronvermelde feiten.
 // Geen ervaringsclaims: we testen geen snelheid of support, en dat staat er ook.
@@ -55,8 +56,9 @@ export function reviewPoints(provider) {
 /** FAQ "What are the downsides of X?" uit dezelfde nadelen. Null zonder nadelen. */
 export function downsidesFaq(provider) {
   const { name, cons } = reviewPoints(provider);
-  if (!cons.length) return null;
-  return { q: `What are the downsides of ${name}?`, a: `${cons.join(" ")} This is a price comparison: we did not test speed or support.` };
+  const complaint = topComplaint(provider);
+  if (!cons.length && !complaint) return null;
+  return { q: `What are the downsides of ${name}?`, a: [...cons, complaint].filter(Boolean).join(" ") };
 }
 
 function List({ title, items, tone }) {
