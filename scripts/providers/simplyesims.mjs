@@ -115,7 +115,7 @@ export async function fetchPlans(slug) {
   return {
     provider: "simplyesims",
     slug,
-    source_url: ORIGIN + path,
+    source_url: `${ORIGIN}${path}?ref=gbscout`, // affiliate-ID (hun /r/gbscout/ wordt /?ref=gbscout), 30 dagen
     fetched_at: new Date().toISOString(),
     currency: "USD",
     plans,
