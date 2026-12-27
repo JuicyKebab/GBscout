@@ -7,6 +7,7 @@ import JsonLd from "@/components/JsonLd";
 import PlanTable, { planLabel } from "@/components/PlanTable";
 import FilteredPlanTable from "@/components/FilteredPlanTable";
 import TurkeyBlock from "@/components/TurkeyBlock";
+import BalkanBlock, { WESTERN_BALKANS, coveredBy } from "@/components/BalkanBlock";
 import Verdicts from "@/components/Verdicts";
 import RoamingCompare from "@/components/RoamingCompare";
 import Freshness from "@/components/Freshness";
@@ -71,6 +72,17 @@ function faqsFor(d, o) {
       q: "Are eSIMs banned in Turkey?",
       a: "No. eSIM technology is legal. Since July 2025 the regulator BTK has blocked the websites and apps of many foreign eSIM providers on Turkish networks, including Airalo, Holafly and Saily. Buy and install your eSIM before you fly.",
     });
+  }
+  if (d.slug === "balkans" || d.slug === "kosovo") {
+    const region = getOffers("balkans");
+    const n = Object.keys(region.coverage).length;
+    const withKosovo = coveredBy(region, "XK").map(providerName);
+    if (n) {
+      faqs.push({
+        q: "Does a Balkans eSIM work in Kosovo?",
+        a: `Usually not. Of the ${n} providers with a Balkans plan in our comparison, ${withKosovo.length ? `only ${withKosovo.join(" and ")} ${withKosovo.length === 1 ? "covers" : "cover"} Kosovo` : "none covers Kosovo"}. Check the country list before you buy. If Kosovo is missing, you need a separate eSIM there.`,
+      });
+    }
   }
   faqs.push({
     q: "Which providers do you compare for this destination?",
@@ -180,6 +192,12 @@ export default async function DestinationPage({ params }) {
       </p>
 
       {slug === "turkey" ? <TurkeyBlock offers={o} /> : null}
+      {slug === "balkans" ? (
+        <BalkanBlock
+          offers={o}
+          singles={WESTERN_BALKANS.map((c) => ({ iso: c.iso, href: `/esim/${c.slug}`, offers: getOffers(c.slug) })).filter((c) => c.offers.hasPage)}
+        />
+      ) : null}
 
       {o.fixed.length ? (
         <section aria-labelledby="fixed" className="mt-12">
@@ -248,7 +266,7 @@ export default async function DestinationPage({ params }) {
       <FaqList faqs={faqs} />
 
       <section aria-labelledby="by-provider" className="mt-12">
-        <h2 id="by-provider" className="text-lg font-semibold text-stone-900">{forName(d)} eSIM, by provider</h2>
+        <h2 id="by-provider" className="text-lg font-semibold text-stone-900">eSIM for {forName(d)}, by provider</h2>
         <p className="mt-2 text-sm text-stone-600">Every plan from one of the larger providers for {forName(d)}, with its price per GB and how it ranks.</p>
         <ul className="mt-3 flex flex-wrap gap-2">
           {o.providers.filter(hasDestinationPages).map((p) => (

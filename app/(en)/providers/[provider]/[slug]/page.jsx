@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { WESTERN_BALKANS } from "@/components/BalkanBlock";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import FaqList from "@/components/FaqList";
 import JsonLd from "@/components/JsonLd";
@@ -105,6 +106,11 @@ function answerText(name, d, pd) {
     const vs = rivalLine(name, d, pd);
     if (vs) parts.push(vs);
   }
+  const covered = pd.offers.coverage[pd.provider];
+  if (d.slug === "balkans" && covered) {
+    const missing = WESTERN_BALKANS.filter((c) => !covered.includes(c.iso)).map((c) => c.en);
+    parts.push(`The plan works in ${covered.length} countries. ${missing.length ? `It does not cover ${missing.join(" or ")}.` : "Kosovo is one of them, which most Balkans plans leave out."}`);
+  }
   parts.push("Prices move often, so check the provider's page before you buy. We rank on price only, not network quality or speed.");
   return parts.join(" ");
 }
@@ -168,7 +174,7 @@ export default async function ProviderDestinationPage({ params }) {
 
       <p className="mt-6">
         <a href={cta.href} rel={cta.rel} target="_blank" className="inline-flex min-h-11 items-center rounded-lg bg-teal-700 px-4 text-sm font-medium text-white hover:bg-teal-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-700">
-          Go to {name}&rsquo;s {forName(d)} plans &rarr;
+          {`Go to ${name}’s plans for ${forName(d)} →`}
         </a>
         {cta.affiliate ? <span className="ml-3 text-sm text-stone-500">Affiliate link. It does not change our price-only ranking.</span> : null}
       </p>

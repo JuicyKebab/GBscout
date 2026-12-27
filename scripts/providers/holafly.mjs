@@ -9,6 +9,7 @@
 // data/providers-facts.json). Er is dus nooit een vast aantal GB.
 //
 //   node scripts/providers/holafly.mjs japan
+import { codesFromNames } from "../lib/region.mjs";
 const UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36";
 const BASE = "https://esim.holafly.com";
 const CURRENCY = "USD";
@@ -106,7 +107,14 @@ export async function fetchPlans(slug) {
       plans.push({ data_gb: null, unlimited: true, validity_days: Number(v.days), price, plan_name: null, network: null });
     }
     if (!plans.length) throw new Error(`holafly ${slug}: no ${CURRENCY} unlimited plans parsed from ${url}`);
-    return { provider: "holafly", slug, source_url: url, fetched_at: new Date().toISOString(), currency: CURRENCY, plans };
+    let countries;
+    if (slug === "balkans") {
+      const text = html.replace(/<[^>]+>/g, "|");
+      const [, n, list] = text.match(/(\d+) destinations included:([\s\S]+?)More countries/) || [];
+      countries = codesFromNames((list || "").split("|").map((s) => s.trim()).filter(Boolean));
+      if (!n || countries.length !== Number(n)) throw new Error(`holafly balkans: country list not read (${countries.length} of ${n})`);
+    }
+    return { provider: "holafly", slug, ...(countries && { countries: countries.sort() }), source_url: url, fetched_at: new Date().toISOString(), currency: CURRENCY, plans };
   }
   throw new Error(`Holafly has no page for "${slug}" (last status ${lastStatus})`);
 }

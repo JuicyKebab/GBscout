@@ -10,11 +10,12 @@ import FilteredPlanTable from "@/components/FilteredPlanTable";
 import Verdicts from "@/components/Verdicts";
 import Freshness from "@/components/Freshness";
 import TurkeyBlock from "@/components/TurkeyBlock";
+import BalkanBlock, { WESTERN_BALKANS, coveredBy } from "@/components/BalkanBlock";
 import DurationMatrix from "@/components/DurationMatrix";
 import { getOffers, shownRows, durationMatrix } from "@/lib/data";
 import { networksByProvider } from "@/components/DestinationGuide";
 import { offersInEur } from "@/lib/fx";
-import { deByDeSlug, money, days, fullDate } from "@/lib/i18n";
+import { deByDeSlug, deBySlug, money, days, fullDate } from "@/lib/i18n";
 import { deDestinationsWithPage, networkCounts } from "@/lib/de";
 import { outbound, providerName } from "@/lib/providers";
 import { breadcrumbJsonLd, itemListJsonLd } from "@/lib/schema";
@@ -24,6 +25,9 @@ export const dynamicParams = false;
 export function generateStaticParams() {
   return deDestinationsWithPage().map((d) => ({ slug: d.de }));
 }
+
+const BALKAN_EU =
+  "In Kroatien, Slowenien, Griechenland, Bulgarien und Rumänien gilt das EU-Roaming, dort surfst du mit deinem deutschen Vertrag wie zu Hause. In Albanien, Bosnien und Herzegowina, Montenegro, Nordmazedonien, Serbien und im Kosovo gilt es nicht.";
 
 const anbieter = (n) => `${n} Anbieter`;
 const anbieternDat = (n) => `${n} ${n === 1 ? "Anbieter" : "Anbietern"}`;
@@ -70,6 +74,7 @@ function answerText(d, o) {
 }
 
 function faqsFor(d, o) {
+  const where = d.where || `in ${d.name}`;
   const fixedPrices = o.fixed.map((r) => r.price);
   const perGb = o.fixed.map((r) => r.perGb);
   const faqs = [{ q: `Welche eSIM ist für ${d.phrase} am günstigsten?`, a: answerText(d, o) }];
@@ -91,18 +96,30 @@ function faqsFor(d, o) {
       a: "Ja. Turkcell, Türk Telekom und Vodafone haben am 1. April 2026 mit 5G begonnen, zuerst in den Zentren der 81 Provinzen. Ob dein Tarif 5G nutzt, hängt vom eSIM-Anbieter und von deinem Handy ab. Viele Reise-eSIMs laufen über 4G/LTE.",
     });
   }
-  if (d.slug === "albania") {
+  const wbSix = WESTERN_BALKANS.some((c) => c.slug === d.slug);
+  if (d.slug === "balkans" || d.slug === "kosovo") {
+    const region = d.slug === "balkans" ? o : getOffers("balkans");
+    const n = Object.keys(region.coverage).length;
+    const withKosovo = coveredBy(region, "XK").map(providerName);
+    if (n) {
+      faqs.push({
+        q: "Funktioniert eine Balkan-eSIM auch im Kosovo?",
+        a: `Meistens nicht. ${withKosovo.length ? `Von ${n} Anbietern mit Balkan-Paket in unserem Vergleich ${withKosovo.length === 1 ? "deckt nur" : "decken nur"} ${withKosovo.join(" und ")} den Kosovo ab.` : `Keiner der ${n} Anbieter mit Balkan-Paket in unserem Vergleich deckt den Kosovo ab.`} Schau vor dem Kauf in die Länderliste des Pakets. Fehlt der Kosovo, brauchst du dort eine eigene eSIM.`,
+      });
+    }
+  }
+  if (wbSix) {
     // Bron: Europese Commissie, 6 nov 2026 (onderhandelingen geopend); teltarif.de, 21 dec 2026. Bijwerken zodra er een datum is.
     faqs.push({
-      q: "Gehört Albanien zum EU-Roaming?",
-      a: "Nein, noch nicht (Stand Dezember 2026). Die EU-Kommission hat im November 2026 Verhandlungen mit Albanien und fünf weiteren Westbalkan-Staaten eröffnet, um „Roam like at home“ dorthin auszuweiten. Ein Datum, ab dem das gilt, gibt es nicht. Bis dahin entscheidet dein Vertrag, was Daten in Albanien kosten.",
+      q: `Gilt das EU-Roaming auch ${where}?`,
+      a: `Nein, noch nicht (Stand Dezember 2026). Die EU-Kommission hat im November 2026 mit sechs Westbalkan-Ländern Verhandlungen eröffnet, um „Roam like at home“ dorthin auszuweiten: Albanien, Bosnien und Herzegowina, Kosovo, Montenegro, Nordmazedonien und Serbien. Ein Datum, ab dem das gilt, gibt es nicht. Bis dahin entscheidet dein Vertrag, was Daten ${where} kosten.`,
     });
   }
   const best = o.verdicts.lowestPerGb;
   const week = durationMatrix(o, [7], [3])[0].fixed[0];
   faqs.push({
     q: `Welche eSIM ist die beste für ${d.phrase}?`,
-    a: `Das hängt davon ab, was du brauchst. Wir vergleichen nur den Preis${best ? `: Pro GB ist ${providerName(best.provider)} zurzeit am günstigsten` : ""}. Über Tempo und Empfang entscheidet das Netz, in dem der Anbieter dich einbucht. Welche Netze die Anbieter für ${d.phrase} nennen, steht weiter oben auf dieser Seite.`,
+    a: `Das hängt davon ab, was du brauchst. Wir vergleichen nur den Preis${best ? `: Pro GB ist ${providerName(best.provider)} zurzeit am günstigsten` : ""}. Über Tempo und Empfang entscheidet das Netz, in dem der Anbieter dich einbucht. ${d.slug === "balkans" ? "Das ist in jedem Land ein anderes." : `Welche Netze die Anbieter für ${d.phrase} nennen, steht weiter oben auf dieser Seite.`}`,
   });
   if (fixedPrices.length) {
     const unl = o.unlimited.length ? ` Unbegrenzte Tarife gibt es ab ${money(Math.min(...o.unlimited.map((r) => r.price)), "EUR", "de")}.` : "";
@@ -113,7 +130,7 @@ function faqsFor(d, o) {
   }
   faqs.push({
     q: `Brauche ich für ${d.phrase} überhaupt eine eSIM?`,
-    a: `Für ${d.phrase} gilt die EU-Regelung „Roam like at home“ nicht. Mit einem deutschen Vertrag zahlst du dort je nach Tarif Roaming-Gebühren oder brauchst eine Zusatzoption deines Anbieters. Eine Reise-eSIM ist ein einmaliger Datentarif für die Reise, den du vorher kaufst. Prüf vor der Reise, was dein eigener Tarif für ${d.phrase} vorsieht.${week ? ` Zum Vergleich: Der günstigste Tarif mit mindestens 3 GB für eine Woche kostet hier ${money(week.price, "EUR", "de")}.` : ""}`,
+    a: d.slug === "balkans" ? `Das hängt von deiner Route ab. ${BALKAN_EU} Reist du nur in ein einziges Land, vergleich auch die Tarife für dieses Land.` : `Für ${d.phrase} gilt die EU-Regelung „Roam like at home“ nicht. Mit einem deutschen Vertrag zahlst du dort je nach Tarif Roaming-Gebühren oder brauchst eine Zusatzoption deines Anbieters. Eine Reise-eSIM ist ein einmaliger Datentarif für die Reise, den du vorher kaufst. Prüf vor der Reise, was dein eigener Tarif für ${d.phrase} vorsieht.${week ? ` Zum Vergleich: Der günstigste Tarif mit mindestens 3 GB für eine Woche kostet hier ${money(week.price, "EUR", "de")}.` : ""}`,
   });
   faqs.push({
     q: "Welche Anbieter vergleicht ihr für dieses Reiseziel?",
@@ -161,7 +178,11 @@ export default async function DeDestinationPage({ params }) {
   // Hoeveel aanbieders elk netwerk noemen (uit hun eigen plandata).
   const { counts: netCounts, note: netNote } = networkCounts(d.slug, nets);
   const netList = new Intl.ListFormat("de").format(netCounts.map((n) => `${n.name} (${n.count}-mal)`));
+  const singles = d.slug === "balkans"
+    ? WESTERN_BALKANS.map((c) => ({ iso: c.iso, href: `/de/esim/${deBySlug(c.slug)?.de}`, offers: offersInEur(getOffers(c.slug)) })).filter((c) => c.offers?.hasPage)
+    : [];
   const jumps = [
+    d.slug === "balkans" && ["#laender", "Welche Länder"],
     hasMatrix && ["#reisedauer", "Nach Reisedauer"],
     o.fixed.length && ["#fest", "Alle Tarife"],
     o.unlimited.length && ["#unbegrenzt", "Unbegrenzt"],
@@ -206,13 +227,15 @@ export default async function DeDestinationPage({ params }) {
       </nav>
 
       <p className="mt-6 rounded-xl border border-stone-200 bg-stone-50 px-4 py-3 text-sm text-pretty text-stone-700">
-        Für {d.phrase} gilt die EU-Roaming-Regelung nicht. Eine Reise-eSIM funktioniert mit jedem entsperrten Handy, das eSIM
+        {d.slug === "balkans" ? BALKAN_EU : `Für ${d.phrase} gilt die EU-Roaming-Regelung nicht.`} Eine Reise-eSIM funktioniert mit jedem entsperrten Handy, das eSIM
         unterstützt (iPhone XS oder neuer, die meisten Pixel- und Galaxy-Modelle ab 2019). Du bekommst nach dem Kauf einen
         QR-Code per E-Mail, scannst ihn und kannst die eSIM schon zu Hause einrichten. Deine normale SIM-Karte bleibt im Handy.
         {d.alias ? ` ${d.alias}` : ""}
       </p>
 
       {d.slug === "turkey" ? <TurkeyBlock offers={o} lang="de" id="sperre" /> : null}
+
+      {d.slug === "balkans" ? <BalkanBlock offers={o} singles={singles} lang="de" id="laender" /> : null}
 
       {hasMatrix ? (
         <section aria-labelledby="reisedauer" className="mt-12">

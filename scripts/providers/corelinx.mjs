@@ -11,6 +11,7 @@
 //   node scripts/providers/corelinx.mjs japan
 import { readFile } from "node:fs/promises";
 import { ISO2 } from "../../lib/iso2.mjs";
+import { sameCoverage } from "../lib/region.mjs";
 
 const FEED_URL = process.env.CORELINX_FEED_URL || "https://corelinx.net/api/public/affiliate-feed/plans?code=GBSCOUT";
 const UA = "GBScoutBot/1.0";
@@ -38,8 +39,9 @@ async function loadFeed() {
 
 const PAGE_SLUG = { "hong-kong": "hong-kong", uae: "united-arab-emirates" };
 
-// Alleen landplannen voor precies dit land; regioplannen nemen we niet mee.
+// Alleen landplannen voor precies dit land; van de regioplannen nemen we alleen de Balkan mee.
 function pick(plans, slug) {
+  if (slug === "balkans") return plans.filter((p) => p.destination_type === "region" && p.region_name === "Balkans");
   const iso = ISO2[slug];
   if (!iso) return [];
   return plans.filter((p) => p.destination_type === "country" && p.country_code === iso);
@@ -56,7 +58,8 @@ export async function fetchPlans(slug) {
   const matched = pick(feed, slug);
   if (!matched.length) throw new Error(`Corelinx has no plan for "${slug}"`);
 
-  const plans = [];
+  let plans = [];
+  const coverage = [];
   for (const p of matched) {
     const price = Number(p.price_usd);
     if (!(price > 0)) continue;
@@ -71,13 +74,17 @@ export async function fetchPlans(slug) {
       plan_name: unlimited ? unlimitedName(p) : null,
       network: Array.isArray(p.networks) ? p.networks.join(", ") : null,
     });
+    coverage.push({ plan: plans.at(-1), countries: p.countries });
   }
+  const region = slug === "balkans" ? sameCoverage(coverage) : null;
+  if (region) plans = region.plans;
   return {
     provider: "corelinx",
     slug,
     source_url: `https://corelinx.net/packages/${PAGE_SLUG[slug] || slug}?aff=GBSCOUT`,
     fetched_at: new Date().toISOString(),
     currency: CURRENCY,
+    ...(region && { countries: region.countries }),
     plans,
   };
 }

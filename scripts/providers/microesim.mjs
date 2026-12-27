@@ -16,6 +16,7 @@
 //
 //   node scripts/providers/microesim.mjs japan
 import { ISO2 } from "../../lib/iso2.mjs";
+import { sameCoverage } from "../lib/region.mjs";
 
 const BASE = "https://microesim.com";
 const UA = "Mozilla/5.0 (compatible; GBScoutBot/1.0)";
@@ -33,6 +34,8 @@ const ALIASES = {
   vietnam: ["Vietnam", "Viet Nam"],
   russia: ["Russia", "Russian Federation"],
   bahamas: ["Bahamas", "The Bahamas"],
+  "bosnia-and-herzegovina": ["Bosnia and Herzegovina"],
+  "north-macedonia": ["Republic of North Macedonia", "North Macedonia"],
 };
 const names = (slug) => ALIASES[slug] || [slug.split("-").map((w) => w[0].toUpperCase() + w.slice(1)).join(" ")];
 
@@ -95,9 +98,10 @@ async function loadProduct(handle) {
   return { sku, js };
 }
 
+// iso = null: regiobundel, geeft dan [{ plan, countries }] terug.
 function toPlans({ sku, js }, iso) {
-  if (sku.product?.country_code !== iso) return [];
-  const nets = Object.fromEntries((sku.network_sets || []).map((n) => [n.id, (n.networks || []).map((x) => x.name)]));
+  if (iso && sku.product?.country_code !== iso) return [];
+  const nets = Object.fromEntries((sku.network_sets || []).map((n) => [n.id, (n.networks || []).map((x) => x.name.replace(/\s*（/g, " (").replace(/）/g, ")"))]));
   const detail = Object.fromEntries((sku.skus || []).map((s) => [String(s.variant_id), s]));
   const out = [];
   for (const v of js.variants) {
@@ -105,7 +109,8 @@ function toPlans({ sku, js }, iso) {
     if (!v.available || !d) continue;
     const cov = d.coverages || [];
     const codes = cov.flatMap((c) => c.codes || []);
-    if (!codes.length || codes.some((c) => c !== iso)) continue;
+    if (!codes.length || (iso && codes.some((c) => c !== iso))) continue;
+    const before = out.length;
     const price = v.price / 100;
     const days = parseInt(d.service_day, 10);
     if (!(price > 0) || !(days > 0)) continue;
@@ -122,14 +127,21 @@ function toPlans({ sku, js }, iso) {
       const speed = fmtSpeed(d.fup);
       out.push({ data_gb: null, unlimited: true, plan_name: speed ? `Unlimited (${speed})` : null, ...base });
     }
+    if (!iso && out.length > before) out.push({ plan: out.pop(), countries: codes });
   }
   return out;
 }
 
 export async function fetchPlans(slug) {
   const iso = ISO2[slug];
-  if (!iso) throw new Error(`microesim: no single-country plans for region "${slug}"`);
+  if (!iso && slug !== "balkans") throw new Error(`microesim: no single-country plans for region "${slug}"`);
   const catalog = await loadCatalog();
+  if (!iso) {
+    const p = catalog.find((x) => /^balkans-\d+-countries-esim$/.test(x.handle));
+    const region = p && sameCoverage(toPlans(await loadProduct(p.handle), null));
+    if (!region) throw new Error(`microesim has no regional plan for "${slug}"`);
+    return { provider: "microesim", slug, source_url: `${BASE}/products/${p.handle}`, fetched_at: new Date().toISOString(), currency: "USD", ...region };
+  }
   const candidates = catalog.filter((p) => isCandidate(p, slug));
   const best = new Map();
   const count = {};
