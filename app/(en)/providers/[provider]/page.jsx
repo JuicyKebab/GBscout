@@ -1,5 +1,6 @@
 import Link from "next/link";
 import LegitSection, { legitFaq } from "@/components/LegitSection";
+import ReviewVerdict, { downsidesFaq } from "@/components/ReviewVerdict";
 import { notFound } from "next/navigation";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import FaqList from "@/components/FaqList";
@@ -31,9 +32,9 @@ export async function generateMetadata({ params }) {
       : "";
   return {
     title: legitFaq(provider)
-      ? `${name} review (${new Date().getFullYear()}): is it legit? ${o.destinations} destinations priced`
-      : `${name} eSIM review (${new Date().getFullYear()}): prices across ${o.destinations} destinations`,
-    description: `What ${name} costs, where it covers, and how it compares.${lead} Prices checked and ranked by price per GB.`,
+      ? `${name} review (${new Date().getFullYear()}): pros, cons and is it legit?`
+      : `${name} eSIM review (${new Date().getFullYear()}): pros, cons and prices`,
+    description: `${name} pros and cons from real prices in ${o.destinations} destinations: where it is the cheapest, where it is not.${lead}`,
     alternates: { canonical },
   };
 }
@@ -97,12 +98,14 @@ export default async function ProviderPage({ params }) {
 
   const legit = legitFaq(provider);
   if (legit) faqs.splice(1, 0, legit);
+  const downsides = downsidesFaq(provider);
+  if (downsides) faqs.splice(1, 0, downsides);
 
   return (
     <div className="mx-auto max-w-5xl px-4 py-10">
       <Breadcrumbs trail={trail} />
       <h1 className="mt-6 max-w-3xl text-3xl font-semibold text-balance text-stone-900 sm:text-4xl">
-        {name} eSIM review: prices across {plural(o.destinations, "destination")}
+        {name} eSIM review: pros, cons and prices across {plural(o.destinations, "destination")}
       </h1>
       {date ? <p className="mt-2 text-sm text-stone-500">Prices checked {date}.</p> : null}
       <Byline className="mt-1" />
@@ -122,6 +125,8 @@ export default async function ProviderPage({ params }) {
           Use code <span className="font-semibold text-stone-900">{promo}</span> at {name}.
         </p>
       ) : null}
+
+      <ReviewVerdict provider={provider} />
 
       {tableRows.length ? (
         <section aria-labelledby="prices" className="mt-12">
