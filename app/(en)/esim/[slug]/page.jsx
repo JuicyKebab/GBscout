@@ -170,6 +170,11 @@ export default async function DestinationPage({ params }) {
         Best eSIM for {forName(d)}: {plural(o.providers.length, "provider")} compared on price
       </h1>
       <Freshness fetchedAt={o.fetchedAt} className="mt-2" />
+      {anyAffiliate ? (
+        <p className="mt-1 max-w-3xl text-sm text-stone-600">
+          We may earn a commission if you buy through links on this page. It does not change the ranking, which uses price only.
+        </p>
+      ) : null}
       {deVersion ? (
         <p className="mt-1 text-sm text-stone-500">
           <Link href={deVersion} hrefLang="de" lang="de" className="underline underline-offset-2 hover:text-stone-900">Auf Deutsch, Preise in Euro</Link>
@@ -252,12 +257,6 @@ export default async function DestinationPage({ params }) {
         <p className="mt-6 text-sm text-stone-500">
           Not ranked: {o.excluded.map(providerName).join(", ")}. Their prices are shown in a different currency and we do not
           convert currencies.
-        </p>
-      ) : null}
-
-      {anyAffiliate ? (
-        <p className="mt-6 text-sm text-stone-500">
-          We may earn a commission if you buy through links on this page. It does not change the ranking, which uses price only.
         </p>
       ) : null}
 

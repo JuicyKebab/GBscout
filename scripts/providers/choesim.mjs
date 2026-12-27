@@ -56,7 +56,9 @@ export async function fetchPlans(slug) {
   return {
     provider: "choesim",
     slug,
-    source_url: `https://choesim.com/country/${iso.toLowerCase()}/`,
+    // Affiliate-link: /r/CODE zet hun cookie zelf. Met ?ref= op /country/xx/ valt de code weg, want die
+    // pagina stuurt door naar /country/<naam>/ zonder de parameter.
+    source_url: `https://choesim.com/r/ANTHONYS50?to=/country/${iso.toLowerCase()}/`,
     fetched_at: new Date().toISOString(),
     currency: "USD",
     plans,
