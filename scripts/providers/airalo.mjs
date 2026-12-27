@@ -34,6 +34,7 @@ const SLUGS = {
   ),
   // Onze slug wijkt af van Airalo's land-slug:
   uae: { kind: 'countries', api: 'united-arab-emirates', page: '/united-arab-emirates-esim' },
+  'north-macedonia': country('macedonia'),
 };
 
 let lastRequest = 0;

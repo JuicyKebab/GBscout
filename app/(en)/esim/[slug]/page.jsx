@@ -7,6 +7,7 @@ import JsonLd from "@/components/JsonLd";
 import PlanTable, { planLabel } from "@/components/PlanTable";
 import FilteredPlanTable from "@/components/FilteredPlanTable";
 import TurkeyBlock from "@/components/TurkeyBlock";
+import BalkanBlock, { WESTERN_BALKANS } from "@/components/BalkanBlock";
 import Verdicts from "@/components/Verdicts";
 import RoamingCompare from "@/components/RoamingCompare";
 import Freshness from "@/components/Freshness";
@@ -180,6 +181,12 @@ export default async function DestinationPage({ params }) {
       </p>
 
       {slug === "turkey" ? <TurkeyBlock offers={o} /> : null}
+      {slug === "balkans" ? (
+        <BalkanBlock
+          offers={o}
+          singles={WESTERN_BALKANS.map((c) => ({ iso: c.iso, href: `/esim/${c.slug}`, offers: getOffers(c.slug) })).filter((c) => c.offers.hasPage)}
+        />
+      ) : null}
 
       {o.fixed.length ? (
         <section aria-labelledby="fixed" className="mt-12">

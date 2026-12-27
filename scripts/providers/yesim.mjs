@@ -26,6 +26,7 @@
 //   2. cross-checking every scraped price against Yesim's own list (warning in the Actions run).
 // A feed that cannot be read never stops the scrape: both uses are skipped then.
 
+import { sameCoverage } from '../lib/region.mjs';
 import { pathToFileURL } from 'node:url';
 import { DESTINATIONS } from '../../lib/destinations.js';
 
@@ -39,6 +40,7 @@ const SLUGS = {
   europe: '/regions/europe-esim/', // "Europe & UK", 33 destinations
   asia: '/regions/asia-esim/',
   global: '/global/global-package-esim/',
+  balkans: '/regions/balkans-esim/',
   ...Object.fromEntries(
     [
       'japan', 'united-states', 'united-kingdom', 'italy', 'china', 'canada', 'mexico', 'france',
@@ -212,13 +214,18 @@ export async function fetchPlans(slug, { currency = 'USD' } = {}) {
   for (const p of [...(pp.standardPlans ?? []), ...(pp.unlimitedPlans ?? [])]) {
     if (p.free === true || seen.has(p.id)) continue;
     seen.add(p.id);
-    plans.push(normalize(p, rate));
+    plans.push({ ...normalize(p, rate), ...(slug === 'balkans' && { iso: (p.destinations ?? []).map((d) => d.direction?.iso) }) });
   }
   if (!plans.length) throw new Error(`Yesim returned no plans for "${slug}"`);
   await crossCheck(slug, path, plans);
   for (const p of plans) delete p.eur;
   plans.sort((x, y) => (x.unlimited - y.unlimited) || ((x.data_gb ?? 0) - (y.data_gb ?? 0)) || x.validity_days - y.validity_days);
 
+  if (slug === 'balkans') {
+    const region = sameCoverage(plans.map(({ iso, ...plan }) => ({ plan, countries: iso.filter(Boolean) })));
+    if (!region) throw new Error('Yesim: no country list on the Balkans plans');
+    return { provider: 'yesim', slug, source_url: url, fetched_at: new Date().toISOString(), currency: cur.code, ...region };
+  }
   return { provider: 'yesim', slug, source_url: url, fetched_at: new Date().toISOString(), currency: cur.code, plans };
 }
 

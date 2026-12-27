@@ -13,6 +13,7 @@
 //
 //   node scripts/providers/esimmigo.mjs japan
 import { ISO2 } from "../../lib/iso2.mjs";
+import { sameCoverage } from "../lib/region.mjs";
 
 const BASE = "https://esimmigo.com/esims";
 const UA = "Mozilla/5.0 (compatible; GBScoutBot/1.0)";
@@ -97,12 +98,17 @@ function toPlan(p) {
 
 export async function fetchPlans(slug) {
   const iso = ISO2[slug];
-  if (!iso) throw new Error(`eSIMMigo: no single-country plans for region "${slug}"`);
+  if (!iso && slug !== "balkans") throw new Error(`eSIMMigo: no single-country plans for region "${slug}"`);
   const url = `${BASE}/${slug}`;
   const html = await getHtml(url);
   if (!html) throw new Error(`eSIMMigo has no page for "${slug}" (${url})`);
   const all = allPlans(rscPayload(html));
   if (!all.length) throw new Error(`eSIMMigo: no plan data found on ${url}`);
+  if (!iso) {
+    const region = sameCoverage(all.filter((p) => p.coverageType === "REGIONAL" && /^balkans-/.test(p.slug)).map((p) => ({ plan: toPlan(p), countries: p.coverages })));
+    if (!region) throw new Error(`eSIMMigo has no regional plan for "${slug}"`);
+    return { provider: "esimmigo", slug, source_url: url, fetched_at: new Date().toISOString(), currency: "USD", ...region };
+  }
   const seen = new Set();
   const plans = [];
   for (const p of all) {

@@ -21,7 +21,7 @@ import { pathToFileURL } from 'node:url';
 
 const BASE = 'https://cellulardata.ubigi.com';
 // Our slug -> Ubigi page slug where they differ (default: the same slug).
-const PAGE = { 'hong-kong': 'hong-kong-sar-china', uae: 'united-arab-emirates', global: 'world' };
+const PAGE = { 'hong-kong': 'hong-kong-sar-china', uae: 'united-arab-emirates', global: 'world', 'bosnia-and-herzegovina': 'bosnia-herzegovina' };
 const UA =
   'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0.0.0 Safari/537.36';
 const MIN_INTERVAL_MS = 1500;
@@ -106,6 +106,11 @@ const SLUGS = {
   "poland": { countries: 'POL', iso: 'pol' },
   "qatar": { countries: 'QAT', iso: 'qat' },
   "netherlands": { countries: 'NLD', iso: 'nld' },
+  "kosovo": { countries: 'XKX', iso: 'xkx' },
+  "montenegro": { countries: 'MNE', iso: 'mne' },
+  "serbia": { countries: 'SRB', iso: 'srb' },
+  "bosnia-and-herzegovina": { countries: 'BIH', iso: 'bih' },
+  "north-macedonia": { countries: 'MKD', iso: 'mkd' },
   // regions: Ubigi sells "Europe" (38 countries incl. UK), "Europe Extended" (55), "Asia" (26),
   // "World" and "Best ..." variants. We map to the plain-named ones.
   europe: { title: 'Europe' },

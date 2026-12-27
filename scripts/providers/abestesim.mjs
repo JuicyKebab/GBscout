@@ -16,6 +16,7 @@
 //
 //   node scripts/providers/abestesim.mjs japan
 import { ISO2 } from "../../lib/iso2.mjs";
+import { codesFromNames, sameCoverage } from "../lib/region.mjs";
 
 const BASE = "https://abestesim.com";
 const UA = "Mozilla/5.0 (compatible; GBScoutBot/1.0)";
@@ -32,6 +33,8 @@ const ALIASES = {
   vietnam: ["Vietnam", "Viet Nam"],
   russia: ["Russia", "Russian Federation"],
   bahamas: ["Bahamas", "The Bahamas"],
+  "bosnia-and-herzegovina": ["Bosnia and Herzegovina"],
+  "north-macedonia": ["Republic of North Macedonia", "North Macedonia"],
 };
 const names = (slug) => ALIASES[slug] || [slug.split("-").map((w) => w[0].toUpperCase() + w.slice(1)).join(" ")];
 
@@ -163,6 +166,16 @@ async function productPlans(handle) {
 }
 
 export async function fetchPlans(slug) {
+  if (slug === "balkans") {
+    const handle = "esim-balkans";
+    const text = (await get(`${BASE}/products/${handle}?currency=USD`, "html")).replace(/<[^>]+>/g, " ").replace(/&amp;/g, "&").replace(/\s+/g, " ");
+    const list = text.match(/Supported Countries & Regions (.+?) Speed /)?.[1];
+    if (!list) throw new Error("abesteSIM: country list missing on the Balkans product");
+    const countries = codesFromNames(list.split(","));
+    const region = sameCoverage((await productPlans(handle)).map((plan) => ({ plan, countries })));
+    if (!region) throw new Error("abesteSIM has no plan for the Balkans");
+    return { provider: "abestesim", slug, source_url: `${BASE}/products/${handle}?currency=USD`, fetched_at: new Date().toISOString(), currency: "USD", ...region };
+  }
   if (!ISO2[slug]) throw new Error(`abesteSIM: no single-country plans for region "${slug}"`);
   const catalog = await loadCatalog();
   const candidates = catalog.filter((p) => isCandidate(p, slug));

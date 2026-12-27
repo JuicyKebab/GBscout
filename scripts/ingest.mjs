@@ -27,6 +27,7 @@ const ALL_SLUGS = [
   "denmark", "cambodia", "lebanon", "tanzania", "jordan", "austria", "tunisia", "bahamas", "laos",
   "sri-lanka", "romania", "fiji", "hungary", "russia", "puerto-rico", "uzbekistan", "argentina", "georgia",
   "maldives", "bolivia", "cyprus", "poland", "qatar", "netherlands",
+  "kosovo", "montenegro", "serbia", "bosnia-and-herzegovina", "north-macedonia", "balkans",
 ];
 const DELAY_MS = 1500;
 
@@ -124,6 +125,7 @@ async function main() {
           source_url: res.source_url,
           fetched_at: res.fetched_at,
           currency: res.currency,
+          ...(res.countries && { countries: res.countries }), // alleen regiobundels: gedekte landen (ISO2)
           plans,
         });
         ok += 1;

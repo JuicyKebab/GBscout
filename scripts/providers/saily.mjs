@@ -59,7 +59,7 @@ export async function teardown() {
 // krijgen gewoon geen Saily-bron.
 
 // Enkele slugs wijken af van Saily's land-slug in de URL.
-const PAGE_SLUG = { uae: 'united-arab-emirates' };
+const PAGE_SLUG = { uae: 'united-arab-emirates', 'north-macedonia': 'macedonia' };
 
 let lastRequest = 0;
 // Haalt de pagina via headful Chrome op. Geeft { status, body } terug. Wacht tot de plan-catalogus
