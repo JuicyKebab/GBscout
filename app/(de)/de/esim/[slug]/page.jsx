@@ -9,7 +9,8 @@ import PlanTable, { planLabel } from "@/components/PlanTable";
 import FilteredPlanTable from "@/components/FilteredPlanTable";
 import Verdicts from "@/components/Verdicts";
 import Freshness from "@/components/Freshness";
-import { getOffers, shownRows } from "@/lib/data";
+import DurationMatrix from "@/components/DurationMatrix";
+import { getOffers, shownRows, durationMatrix } from "@/lib/data";
 import { networksByProvider } from "@/components/DestinationGuide";
 import { offersInEur } from "@/lib/fx";
 import { deByDeSlug, money, days, fullDate } from "@/lib/i18n";
@@ -74,10 +75,23 @@ function faqsFor(d, o) {
   if (d.slug === "turkey") {
     faqs.push({
       q: "Ist eine eSIM in der Türkei erlaubt?",
-      a: "Ja, die eSIM-Technik ist nicht verboten. Die türkische Aufsichtsbehörde BTK hat aber am 10. Juli 2025 den Zugang zu acht internationalen eSIM-Anbietern gesperrt, darunter Airalo, Holafly und Saily. Kauf und installier die eSIM deshalb zu Hause, bevor du fliegst.",
+      a: "Ja, die eSIM-Technik ist nicht verboten. Die türkische Aufsichtsbehörde BTK sperrt aber seit dem 10. Juli 2025 die Webseiten und Apps internationaler eSIM-Anbieter, anfangs acht, darunter Airalo, Holafly und Saily. Kauf und installier die eSIM deshalb zu Hause, bevor du fliegst.",
+    });
+    faqs.push({
+      q: "Funktioniert meine eSIM in der Türkei, wenn ich sie vorher installiere?",
+      a: "Nach Angaben mehrerer Anbieter ja: Gesperrt sind ihre Webseiten und Apps in türkischen Netzen, nicht die Verbindung einer schon installierten eSIM. Schwierig wird es, wenn du erst in der Türkei kaufen, aktivieren oder Datenvolumen nachbuchen willst. Nimm deshalb lieber gleich einen Tarif, der für die ganze Reise reicht. Selbst getestet haben wir das nicht.",
+    });
+    faqs.push({
+      q: "Muss ich mein Handy in der Türkei registrieren?",
+      a: "Für einen Urlaub mit einer Reise-eSIM nicht. Die türkische Registrierungspflicht (IMEI) betrifft ausländische Handys, die länger als 120 Tage mit einer türkischen SIM-Karte genutzt werden. Die Tarife in diesem Vergleich sind Roaming-Tarife ausländischer Anbieter und keine türkischen SIM-Karten.",
+    });
+    faqs.push({
+      q: "Gibt es in der Türkei 5G?",
+      a: "Ja. Turkcell, Türk Telekom und Vodafone haben am 1. April 2026 mit 5G begonnen, zuerst in den Zentren der 81 Provinzen. Ob dein Tarif 5G nutzt, hängt vom eSIM-Anbieter und von deinem Handy ab. Viele Reise-eSIMs laufen über 4G/LTE.",
     });
   }
   const best = o.verdicts.lowestPerGb;
+  const week = durationMatrix(o, [7], [3])[0].fixed[0];
   faqs.push({
     q: `Welche eSIM ist die beste für ${d.phrase}?`,
     a: `Das hängt davon ab, was du brauchst. Wir vergleichen nur den Preis${best ? `: Pro GB ist ${providerName(best.provider)} zurzeit am günstigsten` : ""}. Über Tempo und Empfang entscheidet das Netz, in dem der Anbieter dich einbucht. Welche Netze die Anbieter für ${d.phrase} nennen, steht weiter oben auf dieser Seite.`,
@@ -91,7 +105,7 @@ function faqsFor(d, o) {
   }
   faqs.push({
     q: `Brauche ich für ${d.phrase} überhaupt eine eSIM?`,
-    a: `Für ${d.phrase} gilt die EU-Regelung „Roam like at home“ nicht. Mit einem deutschen Vertrag zahlst du dort je nach Tarif Roaming-Gebühren oder brauchst eine Zusatzoption deines Anbieters. Eine Reise-eSIM ist ein einmaliger Datentarif für die Reise, den du vorher kaufst. Prüf vor der Reise, was dein eigener Tarif für ${d.phrase} vorsieht.`,
+    a: `Für ${d.phrase} gilt die EU-Regelung „Roam like at home“ nicht. Mit einem deutschen Vertrag zahlst du dort je nach Tarif Roaming-Gebühren oder brauchst eine Zusatzoption deines Anbieters. Eine Reise-eSIM ist ein einmaliger Datentarif für die Reise, den du vorher kaufst. Prüf vor der Reise, was dein eigener Tarif für ${d.phrase} vorsieht.${week ? ` Zum Vergleich: Der günstigste Tarif mit mindestens 3 GB für eine Woche kostet hier ${money(week.price, "EUR", "de")}.` : ""}`,
   });
   faqs.push({
     q: "Welche Anbieter vergleicht ihr für dieses Reiseziel?",
@@ -133,6 +147,25 @@ export default async function DeDestinationPage({ params }) {
   const twoMetrics = o.fixed.length > 0 && o.unlimited.length > 0;
   const shown = shownRows(o);
   const nets = networksByProvider(o, d.slug);
+  const matrix = durationMatrix(o);
+  const week = matrix.find((m) => m.days === 7)?.fixed[0] || null;
+  const hasMatrix = matrix.some((m) => m.unlimited || m.fixed.some(Boolean));
+  // Turkije: hoeveel aanbieders noemen elk van de drie netten (uit hun eigen plandata).
+  const trNets = d.slug === "turkey"
+    ? [["Turkcell", /turkcell/i], ["Vodafone", /vodafone/i], ["Türk Telekom", /t[uü]rk tele[kc]om|avea/i]].map(([name, re]) => ({
+        name,
+        count: nets.filter((n) => n.networks.some((x) => re.test(x))).length,
+      }))
+    : [];
+  const jumps = [
+    hasMatrix && ["#reisedauer", "Nach Reisedauer"],
+    o.fixed.length && ["#fest", "Alle Tarife"],
+    o.unlimited.length && ["#unbegrenzt", "Unbegrenzt"],
+    d.slug === "turkey" && ["#sperre", "eSIM-Sperre"],
+    nets.length && ["#netze", "Netze"],
+    d.slug === "turkey" && ["#roaming", "Roaming oder eSIM"],
+    ["#faq", "Fragen"],
+  ].filter(Boolean);
   const others = deDestinationsWithPage().filter((x) => x.slug !== d.slug);
 
   return (
@@ -158,6 +191,16 @@ export default async function DeDestinationPage({ params }) {
 
       <Verdicts offers={o} lang="de" />
 
+      <nav aria-label="Auf dieser Seite" className="mt-6">
+        <ul className="flex flex-wrap gap-2">
+          {jumps.map(([href, label]) => (
+            <li key={href}>
+              <a href={href} className={pill}>{label}</a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+
       <p className="mt-6 rounded-xl border border-stone-200 bg-stone-50 px-4 py-3 text-sm text-pretty text-stone-700">
         Für {d.phrase} gilt die EU-Roaming-Regelung nicht. Eine Reise-eSIM funktioniert mit jedem entsperrten Handy, das eSIM
         unterstützt (iPhone XS oder neuer, die meisten Pixel- und Galaxy-Modelle ab 2019). Du bekommst nach dem Kauf einen
@@ -166,11 +209,11 @@ export default async function DeDestinationPage({ params }) {
       </p>
 
       {d.slug === "turkey" ? (
-        <section aria-labelledby="sperre" className="mt-6 rounded-xl border border-stone-300 bg-white px-4 py-4">
+        <section aria-labelledby="sperre" className="mt-6 scroll-mt-4 rounded-xl border border-stone-300 bg-white px-4 py-4">
           <h2 id="sperre" className="text-lg font-semibold text-stone-900">eSIM-Sperre in der Türkei: vor der Abreise kaufen</h2>
           <p className="mt-2 text-sm text-pretty text-stone-700">
-            Die türkische Aufsichtsbehörde BTK hat am 10. Juli 2025 den Zugang zu acht internationalen eSIM-Anbietern gesperrt,
-            darunter Airalo, Holafly und Saily. Einen Grund hat die Behörde nicht veröffentlicht (
+            Die türkische Aufsichtsbehörde BTK hat am 10. Juli 2025 den Zugang zu acht internationalen eSIM-Anbietern gesperrt.
+            Aus diesem Vergleich standen Airalo, Holafly und Saily auf der Liste. Einen Grund hat die Behörde nicht veröffentlicht (
             <a href="https://www.mobiflip.de/tuerkei-blockiert-zugang-zu-zahlreichen-esim-diensten/" rel="noopener nofollow" target="_blank" className="underline underline-offset-2 hover:text-stone-900">
               mobiFlip, 11. Juli 2025
             </a>
@@ -178,15 +221,33 @@ export default async function DeDestinationPage({ params }) {
           </p>
           <p className="mt-2 text-sm text-pretty text-stone-700">
             In der Türkei kannst du die Webseiten und Apps dieser Anbieter deshalb unter Umständen nicht öffnen. Kauf und
-            installier die eSIM also zu Hause, bevor du fliegst. Mehrere Anbieter schreiben, dass eine vorher installierte
-            eSIM in der Türkei weiter funktioniert; selbst geprüft haben wir das nicht. Ob die Sperre noch gilt, kann sich
-            ändern. Schau vor der Reise auf die Seite deines Anbieters.
+            installier die eSIM also zu Hause, bevor du fliegst, und nimm einen Tarif, der für die ganze Reise reicht:
+            Nachbuchen kann vor Ort scheitern. Mehrere Anbieter schreiben, dass eine vorher installierte eSIM in der Türkei
+            weiter funktioniert; selbst geprüft haben wir das nicht. Ratgeber vom Juli und Oktober 2026 beschreiben die
+            Sperre als weiter gültig, inzwischen für deutlich mehr Anbieter. Eine offizielle Liste gibt es nicht. Schau vor
+            der Reise auf die Seite deines Anbieters.
           </p>
         </section>
       ) : null}
 
+      {hasMatrix ? (
+        <section aria-labelledby="reisedauer" className="mt-12">
+          <h2 id="reisedauer" className="scroll-mt-4 text-2xl font-semibold text-balance text-stone-900">
+            eSIM für {d.phrase}: der günstigste Tarif für 7, 10, 14 und 30 Tage
+          </h2>
+          <p className="mt-2 max-w-3xl text-sm text-pretty text-stone-600">
+            Jedes Feld zeigt den günstigsten Tarif, der die ganze Reise abdeckt und mindestens das genannte Datenvolumen hat.
+            Manchmal ist das ein Tarif mit längerer Laufzeit, weil er weniger kostet als der kürzere. Bei „Unbegrenzt“ zählen
+            nur Tarife ohne Tageslimit oder mit mindestens 1 GB pro Tag bei voller Geschwindigkeit.
+          </p>
+          <div className="mt-4">
+            <DurationMatrix matrix={matrix} subid={subid} caption={`Günstigster eSIM-Tarif für ${d.phrase} nach Reisedauer und Datenvolumen`} />
+          </div>
+        </section>
+      ) : null}
+
       {o.fixed.length ? (
-        <section aria-labelledby="fest" className="mt-12">
+        <section aria-labelledby="fest" className="mt-12 scroll-mt-4">
           <h2 id="fest" className="text-2xl font-semibold text-balance text-stone-900">Tarife mit festem Datenvolumen, nach Preis pro GB</h2>
           <p className="mt-2 text-sm text-stone-600">Die markierte Zeile hat den günstigsten Preis pro GB.</p>
           <div className="mt-4">
@@ -202,7 +263,7 @@ export default async function DeDestinationPage({ params }) {
       ) : null}
 
       {o.unlimited.length ? (
-        <section aria-labelledby="unbegrenzt" className="mt-12">
+        <section aria-labelledby="unbegrenzt" className="mt-12 scroll-mt-4">
           <h2 id="unbegrenzt" className="text-2xl font-semibold text-balance text-stone-900">Unbegrenzte Tarife, nach Reisedauer</h2>
           <p className="mt-2 text-sm text-stone-600">
             Wähl die Anzahl der Tage; der günstigste Tarif für jede Dauer ist markiert. Unbegrenzte Tarife werden oft nach einem
@@ -231,7 +292,15 @@ export default async function DeDestinationPage({ params }) {
         <h2 id="ratgeber" className="text-2xl font-semibold text-balance text-stone-900">Mit eSIM unterwegs: {d.name}</h2>
         {nets.length ? (
           <div className="mt-5">
-            <h3 className="text-lg font-semibold text-stone-900">In welchen Netzen du surfst</h3>
+            <h3 id="netze" className="scroll-mt-4 text-lg font-semibold text-stone-900">In welchen Netzen du surfst</h3>
+            {d.slug === "turkey" ? (
+              <p className="mt-2 max-w-3xl text-pretty text-stone-700">
+                Die Türkei hat drei Mobilfunknetze: Turkcell, Vodafone und Türk Telekom. Alle drei haben am 1. April 2026 mit 5G
+                begonnen, zuerst in den Zentren der 81 Provinzen. Von den {anbieternDat(nets.length)}, die ein Netz angeben, nennen{" "}
+                {trNets.map((n) => `${n.count} ${n.name}`).join(", ")}. Türk Telekom steht in manchen Tarifdaten noch unter
+                dem alten Namen Avea. Viele Anbieter nutzen mehr als ein Netz.
+              </p>
+            ) : null}
             <p className="mt-2 max-w-3xl text-pretty text-stone-700">
               Eine eSIM nutzt ein lokales Mobilfunknetz. Netzabdeckung und Tempo hängen also vom Netzbetreiber ab, nicht vom
               Anbieter der eSIM. Diese Netze nennen die Anbieter für {d.phrase}:
@@ -248,6 +317,22 @@ export default async function DeDestinationPage({ params }) {
             <p className="mt-2 text-sm text-stone-500">
               Die Netznamen stammen aus den Tarifdaten der Anbieter. Der Preis pro GB sagt nichts über Tempo oder Abdeckung aus;
               das entscheidet das Netz.
+            </p>
+          </div>
+        ) : null}
+        {d.slug === "turkey" ? (
+          <div className="mt-8">
+            <h3 id="roaming" className="scroll-mt-4 text-lg font-semibold text-stone-900">Roaming mit deutschem Vertrag oder eSIM</h3>
+            <p className="mt-2 max-w-3xl text-pretty text-stone-800">
+              Die Türkei gehört nicht zur EU-Roaming-Zone. Dein Inklusivvolumen aus Deutschland gilt dort in der Regel nicht,
+              und ohne Zusatzoption rechnen die Netzbetreiber nach Verbrauch oder über Tages- und Wochenpässe ab. Der
+              gesetzliche Kostenschutz stoppt die Datenverbindung im Ausland bei 59,50 Euro pro Monat, solange du ihn nicht
+              abgeschaltet hast.
+            </p>
+            <p className="mt-2 max-w-3xl text-pretty text-stone-800">
+              Manche Verträge enthalten inzwischen ein eigenes Datenvolumen für Länder außerhalb der EU; die Telekom nennt das
+              Roaming-Jahresvolumen. Schau in die Preisliste deines Tarifs, ob die Türkei dazugehört und was ein Pass kostet.
+              {week ? ` Zum Vergleich: Der günstigste Tarif auf dieser Seite mit mindestens 3 GB für eine Woche kostet ${money(week.price, "EUR", "de")} (${providerName(week.provider)}).` : ""}
             </p>
           </div>
         ) : null}
