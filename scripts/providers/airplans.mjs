@@ -104,7 +104,7 @@ export async function fetchPlans(slug) {
   return {
     provider: "airplans",
     slug,
-    source_url: url,
+    source_url: `${url}?ref=gbscout`, // affiliate-ID, 30 dagen cookie
     fetched_at: new Date().toISOString(),
     currency: "USD",
     plans,
