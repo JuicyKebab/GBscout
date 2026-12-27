@@ -123,7 +123,7 @@ export async function fetchPlans(slug) {
   return {
     provider: "redex",
     slug,
-    source_url: `${BASE}/esim/${route}/`,
+    source_url: `${BASE}/esim/${route}/?partnerId=63`, // affiliate-ID, hun site onthoudt hem op elke pagina
     fetched_at: new Date().toISOString(),
     currency: "USD",
     plans,
