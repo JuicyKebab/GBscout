@@ -101,7 +101,7 @@ async function loadProduct(handle) {
 // iso = null: regiobundel, geeft dan [{ plan, countries }] terug.
 function toPlans({ sku, js }, iso) {
   if (iso && sku.product?.country_code !== iso) return [];
-  const nets = Object.fromEntries((sku.network_sets || []).map((n) => [n.id, (n.networks || []).map((x) => x.name)]));
+  const nets = Object.fromEntries((sku.network_sets || []).map((n) => [n.id, (n.networks || []).map((x) => x.name.replace(/\s*（/g, " (").replace(/）/g, ")"))]));
   const detail = Object.fromEntries((sku.skus || []).map((s) => [String(s.variant_id), s]));
   const out = [];
   for (const v of js.variants) {

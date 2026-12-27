@@ -21,7 +21,7 @@ const TEXT = {
   en: {
     heading: "Check the country list before you buy",
     intro: (n, kosovo) =>
-      `Every provider draws the Balkans differently. Of the ${n} providers with a Balkans plan, ${kosovo.length ? `only ${kosovo.join(" and ")} ${kosovo.length === 1 ? "covers" : "cover"} Kosovo` : "none covers Kosovo"}. The ranking on this page does not account for that: a cheap plan may leave out a country on your route.`,
+      `Providers don't agree on which countries count as the Balkans. Of the ${n} providers with a Balkans plan, ${kosovo.length ? `only ${kosovo.join(" and ")} ${kosovo.length === 1 ? "covers" : "cover"} Kosovo` : "none covers Kosovo"}. We rank on price alone, so a cheap plan can still miss a country on your route.`,
     caption: "Balkan eSIM plans: countries covered and countries left out",
     provider: "Provider",
     countries: "Countries",
@@ -37,7 +37,7 @@ const TEXT = {
   de: {
     heading: "Prüf vor dem Kauf die Länderliste",
     intro: (n, kosovo) =>
-      `Jeder Anbieter versteht unter „Balkan“ etwas anderes. Von den ${n} Anbietern mit Balkan-Paket ${kosovo.length ? `${kosovo.length === 1 ? "deckt nur" : "decken nur"} ${kosovo.join(" und ")} den Kosovo ab` : "deckt keiner den Kosovo ab"}. Die Reihenfolge auf dieser Seite berücksichtigt das nicht: Einem günstigen Paket kann ein Land auf deiner Route fehlen.`,
+      `Jeder Anbieter versteht unter „Balkan“ etwas anderes. Von den ${n} Anbietern mit Balkan-Paket ${kosovo.length ? `${kosovo.length === 1 ? "deckt nur" : "decken nur"} ${kosovo.join(" und ")} den Kosovo ab` : "deckt keiner den Kosovo ab"}. Wir sortieren nur nach dem Preis. Auch beim günstigsten Paket kann also ein Land fehlen, durch das du fährst.`,
     caption: "Balkan-eSIMs: enthaltene und fehlende Länder",
     provider: "Anbieter",
     countries: "Länder",
@@ -45,7 +45,7 @@ const TEXT = {
     none: "alle sechs dabei",
     plan: "Günstigster Tarif ab 5 GB und 7 Tagen",
     noPlan: "nur unbegrenzt",
-    note: "Geprüft haben wir sechs Länder außerhalb der EU-Roaming-Zone: Albanien, Bosnien und Herzegowina, Kosovo, Montenegro, Nordmazedonien und Serbien. Die Listen stammen aus den Tarifdaten der Anbieter.",
+    note: "Wir prüfen sechs Länder außerhalb der EU-Roaming-Zone: Albanien, Bosnien und Herzegowina, Kosovo, Montenegro, Nordmazedonien und Serbien. Die Listen stammen aus den Tarifdaten der Anbieter.",
     singleHeading: "Nur ein Land? Dann vergleich den Einzelpreis",
     singleCaption: "Günstigster eSIM-Tarif pro Balkanland",
     country: "Land",
