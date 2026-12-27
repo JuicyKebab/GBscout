@@ -136,7 +136,8 @@ export default async function ComparePage({ params }) {
     { name: `${providerName(a)} vs ${providerName(b)}`, path: `/compare/${pair}` },
   ];
   const text = summary(c);
-  const picks = advice(c, getComparison(a, b, ["unlimited7"]));
+  // Geen advies op oude prijzen: dan staat er alleen de melding en de laatst bekende tabel.
+  const picks = lapsedOf([a, b]).length ? [] : advice(c, getComparison(a, b, ["unlimited7"]));
   const faqs = [
     { q: `Is ${providerName(a)} cheaper than ${providerName(b)}?`, a: text },
     { q: "How do you compare the two providers?", a: m.method },
@@ -152,14 +153,14 @@ export default async function ComparePage({ params }) {
       <LapsedNotice lapsed={lapsedOf([a, b])} />
 
       <section aria-labelledby="verdict" className="mt-8">
-        <h2 id="verdict" className="text-2xl font-semibold text-balance text-stone-900">Which one should you pick?</h2>
-        <ul className="mt-3 max-w-3xl list-disc space-y-2 pl-5 text-base text-pretty text-stone-800">
+        <h2 id="verdict" className="text-2xl font-semibold text-balance text-stone-900">{picks.length ? "Which one should you pick?" : "At a glance"}</h2>
+        {picks.length ? <ul className="mt-3 max-w-3xl list-disc space-y-2 pl-5 text-base text-pretty text-stone-800">
           {picks.map((x) => (
             <li key={x.text}>
               <strong className="font-semibold text-stone-900">Pick {x.pick}</strong> {x.text}
             </li>
           ))}
-        </ul>
+        </ul> : null}
         <div className="mt-6 grid gap-4 sm:grid-cols-2">
           {[a, b].map((x) => (
             <div key={x} className="rounded-xl border border-stone-200 bg-white p-5">
