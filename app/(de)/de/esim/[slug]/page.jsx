@@ -63,7 +63,7 @@ function answerText(d, o) {
     `${date ? `Stand ${date}: Wir` : "Wir"} vergleichen ${tarife(o.rows.length)} von ${anbieternDat(o.providers.length)} für ${d.phrase}, sortiert nach dem Preis pro GB.`,
   ];
   if (l) parts.push(`Am günstigsten ist ${providerName(l.provider)} mit ${money(l.perGb, "EUR", "de")} pro GB: der Tarif ${planLabel(l, "de")} für ${money(l.price, "EUR", "de")}.`);
-  if (c5) parts.push(`Wenn du etwas mehr Puffer willst: Der günstigste Tarif mit mindestens 5 GB und 7 Tagen Laufzeit ist ${providerName(c5.provider)}, ${planLabel(c5, "de")} für ${money(c5.price, "EUR", "de")}.`);
+  if (c5) parts.push(`Mindestens 5 GB und 7 Tage Laufzeit bekommst du am günstigsten bei ${providerName(c5.provider)}: ${planLabel(c5, "de")} für ${money(c5.price, "EUR", "de")}.`);
   if (cu) parts.push(`Der günstigste unbegrenzte Tarif ab 7 Tagen mit mindestens 1 GB pro Tag bei voller Geschwindigkeit kommt von ${providerName(cu.provider)}: ${money(cu.price, "EUR", "de")} für ${days(cu.days, "de")}.`);
   parts.push("Die Preise ändern sich oft. Prüf den Preis beim Anbieter, bevor du kaufst.");
   return parts.join(" ");
@@ -160,7 +160,7 @@ export default async function DeDestinationPage({ params }) {
   const hasMatrix = matrix.some((m) => m.unlimited || m.fixed.some(Boolean));
   // Hoeveel aanbieders elk netwerk noemen (uit hun eigen plandata).
   const { counts: netCounts, note: netNote } = networkCounts(d.slug, nets);
-  const netList = new Intl.ListFormat("de").format(netCounts.map((n) => `${n.count} ${n.name}`));
+  const netList = new Intl.ListFormat("de").format(netCounts.map((n) => `${n.name} (${n.count}-mal)`));
   const jumps = [
     hasMatrix && ["#reisedauer", "Nach Reisedauer"],
     o.fixed.length && ["#fest", "Alle Tarife"],
@@ -208,7 +208,7 @@ export default async function DeDestinationPage({ params }) {
       <p className="mt-6 rounded-xl border border-stone-200 bg-stone-50 px-4 py-3 text-sm text-pretty text-stone-700">
         Für {d.phrase} gilt die EU-Roaming-Regelung nicht. Eine Reise-eSIM funktioniert mit jedem entsperrten Handy, das eSIM
         unterstützt (iPhone XS oder neuer, die meisten Pixel- und Galaxy-Modelle ab 2019). Du bekommst nach dem Kauf einen
-        QR-Code per E-Mail, scannst ihn und kannst die eSIM schon zu Hause einrichten. Kein SIM-Tausch, kein Shop.
+        QR-Code per E-Mail, scannst ihn und kannst die eSIM schon zu Hause einrichten. Deine normale SIM-Karte bleibt im Handy.
         {d.alias ? ` ${d.alias}` : ""}
       </p>
 
@@ -273,21 +273,21 @@ export default async function DeDestinationPage({ params }) {
       ) : null}
 
       <section aria-labelledby="ratgeber" className="mt-12 border-t border-stone-200 pt-10">
-        <h2 id="ratgeber" className="text-2xl font-semibold text-balance text-stone-900">Mit eSIM unterwegs: {d.name}</h2>
+        <h2 id="ratgeber" className="text-2xl font-semibold text-balance text-stone-900">Mit der eSIM {d.to || `nach ${d.name}`}</h2>
         {nets.length ? (
           <div className="mt-5">
             <h3 id="netze" className="scroll-mt-4 text-lg font-semibold text-stone-900">In welchen Netzen du surfst</h3>
             {d.slug === "turkey" ? (
               <p className="mt-2 max-w-3xl text-pretty text-stone-700">
                 Die Türkei hat drei Mobilfunknetze: Turkcell, Vodafone und Türk Telekom. Alle drei haben am 1. April 2026 mit 5G
-                begonnen, zuerst in den Zentren der 81 Provinzen. Von den {anbieternDat(nets.length)}, die ein Netz angeben, nennen{" "}
-                {netList}. Türk Telekom steht in manchen Tarifdaten noch unter
+                begonnen, zuerst in den Zentren der 81 Provinzen. {anbieter(nets.length)} geben an, welches Netz sie nutzen. Genannt
+                werden {netList}. Türk Telekom steht in manchen Tarifdaten noch unter
                 dem alten Namen Avea. Viele Anbieter nutzen mehr als ein Netz.
               </p>
             ) : netCounts.length > 1 ? (
               <p className="mt-2 max-w-3xl text-pretty text-stone-700">
-                Von den {anbieternDat(nets.length)}, die für {d.phrase} ein Netz angeben, nennen {netList}. Viele Anbieter nutzen
-                mehr als ein Netz.{netNote ? ` ${netNote}` : ""}
+                {anbieter(nets.length)} geben an, welches Netz sie für {d.phrase} nutzen. Genannt werden {netList}. Viele
+                nutzen mehrere Netze.{netNote ? ` ${netNote}` : ""}
               </p>
             ) : null}
             <p className="mt-2 max-w-3xl text-pretty text-stone-700">
@@ -304,8 +304,7 @@ export default async function DeDestinationPage({ params }) {
               ))}
             </ul>
             <p className="mt-2 text-sm text-stone-500">
-              Die Netznamen stammen aus den Tarifdaten der Anbieter. Der Preis pro GB sagt nichts über Tempo oder Abdeckung aus;
-              das entscheidet das Netz.
+              Die Netznamen stammen aus den Tarifdaten der Anbieter.
             </p>
           </div>
         ) : null}
@@ -343,10 +342,10 @@ export default async function DeDestinationPage({ params }) {
         <div className="mt-8">
           <h3 className="text-lg font-semibold text-stone-900">Welche Tarifgröße passt</h3>
           <p className="mt-2 max-w-3xl text-pretty text-stone-800">
-            Für einen kurzen Städtetrip ist ein kleiner Tarif mit festem Datenvolumen meist am günstigsten. Bei längeren Reisen
-            oder hohem Verbrauch lohnt sich der Blick auf den Preis pro GB statt auf den Gesamtpreis, denn größere Tarife kosten pro
-            Gigabyte oft weniger. Unbegrenzte Tarife lohnen sich vor allem, wenn du deinen Verbrauch nicht abschätzen kannst und
-            eine Woche oder länger unterwegs bist. Die drei Karten oben zeigen für {d.phrase} den günstigsten Tarif für jeden dieser Fälle.
+            Für ein paar Tage reicht meist ein kleiner Tarif mit festem Datenvolumen. Bist du länger unterwegs oder brauchst du
+            viele Daten, vergleich den Preis pro GB, denn große Tarife sind pro Gigabyte oft günstiger. Ein unbegrenzter Tarif
+            passt vor allem, wenn du eine Woche oder länger bleibst und nicht weißt, wie viel du verbrauchst. Oben auf der Seite
+            steht für {d.phrase} der jeweils günstigste Tarif.
           </p>
         </div>
       </section>
