@@ -6,6 +6,7 @@ import FaqList from "@/components/FaqList";
 import JsonLd from "@/components/JsonLd";
 import PlanTable, { planLabel } from "@/components/PlanTable";
 import FilteredPlanTable from "@/components/FilteredPlanTable";
+import TurkeyBlock from "@/components/TurkeyBlock";
 import Verdicts from "@/components/Verdicts";
 import RoamingCompare from "@/components/RoamingCompare";
 import Freshness from "@/components/Freshness";
@@ -63,6 +64,12 @@ function faqsFor(d, o) {
     faqs.push({
       q: `How much does an eSIM for ${forName(d)} cost?`,
       a: `The fixed-data plans we found cost between ${money(Math.min(...fixedPrices), o.currency)} and ${money(Math.max(...fixedPrices), o.currency)}, which works out to ${money(Math.min(...perGb), o.currency)} to ${money(Math.max(...perGb), o.currency)} per GB.${unl}`,
+    });
+  }
+  if (d.slug === "turkey") {
+    faqs.push({
+      q: "Are eSIMs banned in Turkey?",
+      a: "No. eSIM technology is legal. Since July 2025 the regulator BTK has blocked the websites and apps of many foreign eSIM providers on Turkish networks, including Airalo, Holafly and Saily. Buy and install your eSIM before you fly.",
     });
   }
   faqs.push({
@@ -171,6 +178,8 @@ export default async function DestinationPage({ params }) {
         it by scanning a QR code emailed right after purchase, so there is no SIM swap and no store visit, and you can set
         it up before you fly.
       </p>
+
+      {slug === "turkey" ? <TurkeyBlock offers={o} /> : null}
 
       {o.fixed.length ? (
         <section aria-labelledby="fixed" className="mt-12">
