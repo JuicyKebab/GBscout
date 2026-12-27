@@ -9,7 +9,7 @@ const ALTERNATIVES_IN_FOOTER = ["airalo", "holafly", "saily"];
 // Rim-footer (app/_rim/site.css): het woordmerk groot boven de echte index van de site.
 export default function SiteFooter() {
   const destinations = getPopular(8).filter((d) => d.hasPage);
-  const pairs = validPairs().slice(0, 6);
+  const pairs = validPairs().slice(0, 7);
   const providers = providersWithData();
   const alternatives = ALTERNATIVES_IN_FOOTER.filter((p) => providersWithAlternatives().includes(p));
   return (

@@ -70,6 +70,43 @@ function pickPoints(c, p) {
   return points;
 }
 
+// "A, B and C"
+const listOf = (names) => (names.length > 1 ? `${names.slice(0, -1).join(", ")} and ${names.at(-1)}` : names[0]);
+
+// Keuzehulp bovenaan: per situatie wie je kiest, alleen op prijs en uit dezelfde data als de tabel.
+function advice(c, unlimited) {
+  const { a, b, shared, wins, mode } = c;
+  const m = METRIC[mode];
+  const n = shared.length;
+  const items = [];
+  const where = (rows, p) => rows.filter((s) => s.winner === p).map((s) => s.destination.name);
+  const names = (list) => (list.length <= 6 ? listOf(list) : `${list.slice(0, 5).join(", ")} and ${list.length - 5} more`);
+  if (wins[a] !== wins[b]) {
+    const lead = wins[a] > wins[b] ? a : b;
+    const trail = lead === a ? b : a;
+    // Onder 60% is het geen duidelijke winnaar: dan geen algemeen advies, wel per bestemming.
+    const clear = wins[lead] / n >= 0.6;
+    items.push({
+      pick: providerName(lead),
+      text: clear
+        ? `if price decides. It has ${m.lower} in ${wins[lead]} of ${n} destinations.`
+        : `if your destination is one of the ${wins[lead]} of ${n} where it has ${m.lower}. It is close overall, so check the table below first.`,
+    });
+    if (wins[trail] > 0) items.push({ pick: providerName(trail), text: `if you are going to a destination where it is cheaper: ${names(where(shared, trail))}.` });
+  } else {
+    for (const p of [a, b]) if (wins[p] > 0) items.push({ pick: providerName(p), text: `for ${names(where(shared, p))}, where it has ${m.lower}.` });
+  }
+  if (mode === "perGb" && unlimited.hasPage && unlimited.wins[a] !== unlimited.wins[b]) {
+    const u = unlimited.wins[a] > unlimited.wins[b] ? a : b;
+    items.push({ pick: providerName(u), text: `if you want unlimited data. Its 7-day unlimited plan is cheaper in ${unlimited.wins[u]} of ${unlimited.shared.length} destinations. Such plans can slow down after a set amount of data.` });
+  }
+  if (mode === "unlimited7") {
+    const fixed = [a, b].filter((p) => getProviderOverview(p).hasFixed);
+    if (fixed.length === 1) items.push({ pick: providerName(fixed[0]), text: `if you only need a few GB. It sells fixed-data plans; ${providerName(fixed[0] === a ? b : a)} sells only unlimited ones.` });
+  }
+  return items;
+}
+
 export async function generateMetadata({ params }) {
   const { pair } = await params;
   const p = parsePair(pair);
@@ -99,6 +136,7 @@ export default async function ComparePage({ params }) {
     { name: `${providerName(a)} vs ${providerName(b)}`, path: `/compare/${pair}` },
   ];
   const text = summary(c);
+  const picks = advice(c, getComparison(a, b, ["unlimited7"]));
   const faqs = [
     { q: `Is ${providerName(a)} cheaper than ${providerName(b)}?`, a: text },
     { q: "How do you compare the two providers?", a: m.method },
@@ -114,8 +152,15 @@ export default async function ComparePage({ params }) {
       <LapsedNotice lapsed={lapsedOf([a, b])} />
 
       <section aria-labelledby="verdict" className="mt-8">
-        <h2 id="verdict" className="sr-only">Quick verdict</h2>
-        <div className="grid gap-4 sm:grid-cols-2">
+        <h2 id="verdict" className="text-2xl font-semibold text-balance text-stone-900">Which one should you pick?</h2>
+        <ul className="mt-3 max-w-3xl list-disc space-y-2 pl-5 text-base text-pretty text-stone-800">
+          {picks.map((x) => (
+            <li key={x.text}>
+              <strong className="font-semibold text-stone-900">Pick {x.pick}</strong> {x.text}
+            </li>
+          ))}
+        </ul>
+        <div className="mt-6 grid gap-4 sm:grid-cols-2">
           {[a, b].map((x) => (
             <div key={x} className="rounded-xl border border-stone-200 bg-white p-5">
               <p className="text-lg font-semibold text-stone-900">{providerName(x)} at a glance</p>
