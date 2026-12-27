@@ -1,13 +1,17 @@
 import Link from "next/link";
 import { SITE } from "@/lib/site";
-import { getPopular, validPairs, providersWithData } from "@/lib/data";
+import { getPopular, validPairs, providersWithAlternatives, providersWithData } from "@/lib/data";
 import { pairSlug, providerName } from "@/lib/providers";
+
+// De merken waarvoor mensen een alternatief zoeken (zoekvolume VS, dec 2026: Airalo 210, Holafly 110, Saily 50).
+const ALTERNATIVES_IN_FOOTER = ["airalo", "holafly", "saily"];
 
 // Rim-footer (app/_rim/site.css): het woordmerk groot boven de echte index van de site.
 export default function SiteFooter() {
   const destinations = getPopular(8).filter((d) => d.hasPage);
   const pairs = validPairs().slice(0, 6);
   const providers = providersWithData();
+  const alternatives = ALTERNATIVES_IN_FOOTER.filter((p) => providersWithAlternatives().includes(p));
   return (
     <footer className="rm-foot">
       <div className="rm-container">
@@ -48,6 +52,9 @@ export default function SiteFooter() {
                 <li key={pairSlug(p)}>
                   <Link href={`/compare/${pairSlug(p)}`}>{providerName(p[0])} vs {providerName(p[1])}</Link>
                 </li>
+              ))}
+              {alternatives.map((p) => (
+                <li key={p}><Link href={`/alternatives/${p}`}>{providerName(p)} alternatives</Link></li>
               ))}
             </ul>
             {providers.length ? (

@@ -9,7 +9,7 @@ import Byline from "@/components/Byline";
 import Freshness from "@/components/Freshness";
 import { DestinationProviderFacts, FairUseNotes } from "@/components/FactsTable";
 import { getDestination, forName } from "@/lib/destinations";
-import { getProviderDestination, getProviderOverview, providerDestinationPairs, providersWithData, validPairs } from "@/lib/data";
+import { getProviderDestination, getProviderOverview, providerDestinationPairs, providersWithAlternatives, providersWithData, validPairs } from "@/lib/data";
 import { fullDate, money, plural } from "@/lib/format";
 import { hasDestinationPages, outbound, providerName, providerPromo, pairSlug } from "@/lib/providers";
 import { breadcrumbJsonLd, itemListJsonLd } from "@/lib/schema";
@@ -289,6 +289,13 @@ export default async function ProviderDestinationPage({ params }) {
             <li>
               <Link href={`/providers/${provider}`} className="inline-block rounded-lg border border-stone-200 bg-white px-3 py-1.5 text-sm hover:border-teal-700">
                 {name} eSIM review
+              </Link>
+            </li>
+          ) : null}
+          {providersWithAlternatives().includes(provider) ? (
+            <li>
+              <Link href={`/alternatives/${provider}`} className="inline-block rounded-lg border border-stone-200 bg-white px-3 py-1.5 text-sm hover:border-teal-700">
+                {name} alternatives
               </Link>
             </li>
           ) : null}
