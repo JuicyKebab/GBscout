@@ -43,7 +43,8 @@ export async function generateMetadata({ params }) {
   const l = o.verdicts.lowestPerGb;
   const date = fullDate(o.fetchedAt, "de");
   return {
-    title: `eSIM für ${d.phrase} (${new Date().getFullYear()}): ${anbieter(o.providers.length)} im Preisvergleich`,
+    // Zoekvorm vooraan ("eSIM Türkei"): zo typen mensen het, en zo beginnen de titels die in Duitsland ranken.
+    title: `eSIM ${d.search || d.name}: ${anbieter(o.providers.length)} im Preisvergleich (${new Date().getFullYear()})`,
     description: `${tarife(o.rows.length)} für ${d.phrase} verglichen.${l ? ` Günstigster Preis pro GB: ${providerName(l.provider)} mit ${money(l.perGb, "EUR", "de")}.` : ""}${date ? ` Preise geprüft am ${date}.` : ""}`,
     alternates: {
       canonical: `/de/esim/${d.de}`,
@@ -70,6 +71,17 @@ function faqsFor(d, o) {
   const fixedPrices = o.fixed.map((r) => r.price);
   const perGb = o.fixed.map((r) => r.perGb);
   const faqs = [{ q: `Welche eSIM ist für ${d.phrase} am günstigsten?`, a: answerText(d, o) }];
+  if (d.slug === "turkey") {
+    faqs.push({
+      q: "Ist eine eSIM in der Türkei erlaubt?",
+      a: "Ja, die eSIM-Technik ist nicht verboten. Die türkische Aufsichtsbehörde BTK hat aber am 10. Juli 2025 den Zugang zu acht internationalen eSIM-Anbietern gesperrt, darunter Airalo, Holafly und Saily. Kauf und installier die eSIM deshalb zu Hause, bevor du fliegst.",
+    });
+  }
+  const best = o.verdicts.lowestPerGb;
+  faqs.push({
+    q: `Welche eSIM ist die beste für ${d.phrase}?`,
+    a: `Das hängt davon ab, was du brauchst. Wir vergleichen nur den Preis${best ? `: Pro GB ist ${providerName(best.provider)} zurzeit am günstigsten` : ""}. Über Tempo und Empfang entscheidet das Netz, in dem der Anbieter dich einbucht. Welche Netze die Anbieter für ${d.phrase} nennen, steht weiter oben auf dieser Seite.`,
+  });
   if (fixedPrices.length) {
     const unl = o.unlimited.length ? ` Unbegrenzte Tarife gibt es ab ${money(Math.min(...o.unlimited.map((r) => r.price)), "EUR", "de")}.` : "";
     faqs.push({
@@ -88,6 +100,14 @@ function faqsFor(d, o) {
   faqs.push({
     q: "Warum stehen die Preise in Euro?",
     a: `Die Anbieter verkaufen diese Tarife in US-Dollar. Wir rechnen sie zum Referenzkurs der Europäischen Zentralbank vom ${fullDate(o.fx.date, "de")} um (1 € = ${String(o.fx.usd_per_eur).replace(".", ",")} US-Dollar). Der Betrag beim Kauf kann leicht abweichen, je nachdem, in welcher Währung der Anbieter abrechnet und welchen Kurs deine Bank verwendet.`,
+  });
+  faqs.push({
+    q: "Wann sollte ich die eSIM aktivieren?",
+    a: "Installier sie zu Hause im WLAN. Bei vielen Tarifen beginnt die Laufzeit erst mit der ersten Verbindung im Reiseland, bei manchen schon beim Installieren. Was für deinen Tarif gilt, steht in den Bedingungen des Anbieters.",
+  });
+  faqs.push({
+    q: "Was ist der Nachteil einer Reise-eSIM?",
+    a: "Die Tarife in diesem Vergleich sind reine Datentarife ohne Telefonnummer. Anrufe und SMS laufen über Apps wie WhatsApp. Dein Handy muss eSIM unterstützen und entsperrt sein, und unbegrenzte Tarife werden oft nach einem täglichen Volumen gedrosselt.",
   });
   faqs.push({
     q: "Brauche ich ein entsperrtes Handy?",
@@ -142,7 +162,28 @@ export default async function DeDestinationPage({ params }) {
         Für {d.phrase} gilt die EU-Roaming-Regelung nicht. Eine Reise-eSIM funktioniert mit jedem entsperrten Handy, das eSIM
         unterstützt (iPhone XS oder neuer, die meisten Pixel- und Galaxy-Modelle ab 2019). Du bekommst nach dem Kauf einen
         QR-Code per E-Mail, scannst ihn und kannst die eSIM schon zu Hause einrichten. Kein SIM-Tausch, kein Shop.
+        {d.alias ? ` ${d.alias}` : ""}
       </p>
+
+      {d.slug === "turkey" ? (
+        <section aria-labelledby="sperre" className="mt-6 rounded-xl border border-stone-300 bg-white px-4 py-4">
+          <h2 id="sperre" className="text-lg font-semibold text-stone-900">eSIM-Sperre in der Türkei: vor der Abreise kaufen</h2>
+          <p className="mt-2 text-sm text-pretty text-stone-700">
+            Die türkische Aufsichtsbehörde BTK hat am 10. Juli 2025 den Zugang zu acht internationalen eSIM-Anbietern gesperrt,
+            darunter Airalo, Holafly und Saily. Einen Grund hat die Behörde nicht veröffentlicht (
+            <a href="https://www.mobiflip.de/tuerkei-blockiert-zugang-zu-zahlreichen-esim-diensten/" rel="noopener nofollow" target="_blank" className="underline underline-offset-2 hover:text-stone-900">
+              mobiFlip, 11. Juli 2025
+            </a>
+            ). Gesperrt ist der Zugang zu den Anbietern, nicht die eSIM-Technik.
+          </p>
+          <p className="mt-2 text-sm text-pretty text-stone-700">
+            In der Türkei kannst du die Webseiten und Apps dieser Anbieter deshalb unter Umständen nicht öffnen. Kauf und
+            installier die eSIM also zu Hause, bevor du fliegst. Mehrere Anbieter schreiben, dass eine vorher installierte
+            eSIM in der Türkei weiter funktioniert; selbst geprüft haben wir das nicht. Ob die Sperre noch gilt, kann sich
+            ändern. Schau vor der Reise auf die Seite deines Anbieters.
+          </p>
+        </section>
+      ) : null}
 
       {o.fixed.length ? (
         <section aria-labelledby="fest" className="mt-12">
