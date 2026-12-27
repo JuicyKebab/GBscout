@@ -9,6 +9,7 @@ import PlanTable, { planLabel } from "@/components/PlanTable";
 import FilteredPlanTable from "@/components/FilteredPlanTable";
 import Verdicts from "@/components/Verdicts";
 import Freshness from "@/components/Freshness";
+import TurkeyBlock from "@/components/TurkeyBlock";
 import DurationMatrix from "@/components/DurationMatrix";
 import { getOffers, shownRows, durationMatrix } from "@/lib/data";
 import { networksByProvider } from "@/components/DestinationGuide";
@@ -75,7 +76,7 @@ function faqsFor(d, o) {
   if (d.slug === "turkey") {
     faqs.push({
       q: "Ist eine eSIM in der Türkei erlaubt?",
-      a: "Ja, die eSIM-Technik ist nicht verboten. Die türkische Aufsichtsbehörde BTK sperrt aber seit dem 10. Juli 2025 die Webseiten und Apps internationaler eSIM-Anbieter, anfangs acht, darunter Airalo, Holafly und Saily. Kauf und installier die eSIM deshalb zu Hause, bevor du fliegst.",
+      a: "Ja, die eSIM-Technik ist nicht verboten. Die türkische Aufsichtsbehörde BTK sperrt aber seit Juli 2025 die Webseiten und Apps vieler internationaler eSIM-Anbieter, darunter Airalo, Holafly und Saily. Kauf und installier die eSIM deshalb zu Hause, bevor du fliegst.",
     });
     faqs.push({
       q: "Funktioniert meine eSIM in der Türkei, wenn ich sie vorher installiere?",
@@ -208,27 +209,7 @@ export default async function DeDestinationPage({ params }) {
         {d.alias ? ` ${d.alias}` : ""}
       </p>
 
-      {d.slug === "turkey" ? (
-        <section aria-labelledby="sperre" className="mt-6 scroll-mt-4 rounded-xl border border-stone-300 bg-white px-4 py-4">
-          <h2 id="sperre" className="text-lg font-semibold text-stone-900">eSIM-Sperre in der Türkei: vor der Abreise kaufen</h2>
-          <p className="mt-2 text-sm text-pretty text-stone-700">
-            Die türkische Aufsichtsbehörde BTK hat am 10. Juli 2025 den Zugang zu acht internationalen eSIM-Anbietern gesperrt.
-            Aus diesem Vergleich standen Airalo, Holafly und Saily auf der Liste. Einen Grund hat die Behörde nicht veröffentlicht (
-            <a href="https://www.mobiflip.de/tuerkei-blockiert-zugang-zu-zahlreichen-esim-diensten/" rel="noopener nofollow" target="_blank" className="underline underline-offset-2 hover:text-stone-900">
-              mobiFlip, 11. Juli 2025
-            </a>
-            ). Gesperrt ist der Zugang zu den Anbietern, nicht die eSIM-Technik.
-          </p>
-          <p className="mt-2 text-sm text-pretty text-stone-700">
-            In der Türkei kannst du die Webseiten und Apps dieser Anbieter deshalb unter Umständen nicht öffnen. Kauf und
-            installier die eSIM also zu Hause, bevor du fliegst, und nimm einen Tarif, der für die ganze Reise reicht:
-            Nachbuchen kann vor Ort scheitern. Mehrere Anbieter schreiben, dass eine vorher installierte eSIM in der Türkei
-            weiter funktioniert; selbst geprüft haben wir das nicht. Ratgeber vom Juli und Oktober 2026 beschreiben die
-            Sperre als weiter gültig, inzwischen für deutlich mehr Anbieter. Eine offizielle Liste gibt es nicht. Schau vor
-            der Reise auf die Seite deines Anbieters.
-          </p>
-        </section>
-      ) : null}
+      {d.slug === "turkey" ? <TurkeyBlock offers={o} lang="de" id="sperre" /> : null}
 
       {hasMatrix ? (
         <section aria-labelledby="reisedauer" className="mt-12">
