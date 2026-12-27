@@ -30,6 +30,7 @@ export default function sitemap() {
       priority: 0.7,
       alternates: langs(destinationAlternates(d.slug)),
     })),
+    { url: absoluteUrl("/de/anbieter/roamic"), lastModified, changeFrequency: "weekly", priority: 0.6 },
   ];
   const pairs = validPairs().map((p) => ({
     url: absoluteUrl(`/compare/${pairSlug(p)}`),

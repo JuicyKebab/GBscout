@@ -16,6 +16,9 @@ export default function SiteFooterDe() {
               dem Preis pro GB. Die Reihenfolge richtet sich nur nach dem Preis. Einige Links sind Affiliate-Links.
             </p>
             <p>
+              <Link href="/de/anbieter/roamic">Roamic: Erfahrungen und Preise</Link>
+            </p>
+            <p>
               <Link href="/" hrefLang="en" lang="en">GBScout in English</Link>
             </p>
           </div>
