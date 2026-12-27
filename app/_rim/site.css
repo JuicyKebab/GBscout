@@ -67,6 +67,8 @@ html, body { overflow-x: clip; }
 .rm-foot-cols p { margin: 0; text-wrap: pretty; }
 .rm-foot-cols > div > p + p { margin-top: var(--space-xs); }
 .rm-foot-cols ul { display: grid; gap: var(--space-2xs); margin: var(--space-xs) 0 0; padding: 0; list-style: none; }
+.rm-foot-wide { grid-column: span 2; }
+.rm-foot-cols .rm-foot-wide ul { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--gap-columns); }
 .rm-foot-cols ul + .rm-foot-title { margin-top: var(--space-lg); }
 .rm-foot-title { font-weight: 500; color: var(--color-ink); }
 .rm-foot a { color: var(--color-ink-2); text-decoration: none; }
@@ -90,6 +92,7 @@ form[role="search"] ul { background: var(--color-paper-2); }
   .rm-nav-links { gap: var(--space-md); }
   .rm-foot { margin-top: var(--space-2xl); }
   .rm-foot-cols { grid-template-columns: minmax(0, 1fr); }
+  .rm-foot-wide { grid-column: auto; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; }
