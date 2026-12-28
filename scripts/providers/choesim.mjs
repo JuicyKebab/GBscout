@@ -1,4 +1,4 @@
-// ChoeSIM: prijzen uit hun publieke planfeed https://choesim.com/plans.json (USD, robots.txt staat alles toe).
+// ChoEsim: prijzen uit hun publieke planfeed https://choesim.com/plans.json (USD, robots.txt staat alles toe).
 //
 // Feed: { currency: "USD", plans: [{ id, name, coverage: [ISO2], priceUsd, pricePer: "plan"|"day",
 // dataGb?, validityDays?, dataPerDayGb?, afterLimit?, unlimited?, networks, planUrl }] }.
@@ -6,7 +6,7 @@
 //   als vaste pakketten (pricePer "plan" met validityDays) in de feed.
 // - dataPerDayGb + afterLimit ("... slowed to 128 kbps ..."): dagbundel die daarna vertraagt = unlimited.
 // - unlimited: true: onbeperkt, eventueel met snelheidslimiet in de naam ("Unlimited (10 Mbps)").
-// Alleen plannen voor precies één land; regioplannen nemen we niet mee.
+// Landpagina: plannen voor precies dat land. Europa-pagina: hun "Europe (N areas)"-plannen. Asia/global niet.
 //
 //   node scripts/providers/choesim.mjs japan
 import { ISO2 } from "../../lib/iso2.mjs";
@@ -18,10 +18,10 @@ let _feed = null;
 function loadFeed() {
   _feed ||= (async () => {
     const res = await fetch(FEED_URL, { headers: { "user-agent": UA, accept: "application/json" } });
-    if (!res.ok) throw new Error(`ChoeSIM feed HTTP ${res.status}`);
+    if (!res.ok) throw new Error(`ChoEsim feed HTTP ${res.status}`);
     const json = await res.json();
-    if (json.currency !== "USD") throw new Error(`ChoeSIM feed currency ${json.currency}`);
-    if (!Array.isArray(json.plans) || !json.plans.length) throw new Error("ChoeSIM feed has no plans");
+    if (json.currency !== "USD") throw new Error(`ChoEsim feed currency ${json.currency}`);
+    if (!Array.isArray(json.plans) || !json.plans.length) throw new Error("ChoEsim feed has no plans");
     return json.plans;
   })();
   return _feed;
@@ -48,17 +48,21 @@ function toPlan(p) {
 }
 
 export async function fetchPlans(slug) {
+  const europe = slug === "europe";
   const iso = ISO2[slug];
-  if (!iso) throw new Error(`ChoeSIM: no single-country plans for region "${slug}"`);
+  if (!iso && !europe) throw new Error(`ChoEsim: no plans for region "${slug}"`);
   const feed = await loadFeed();
-  const plans = feed.filter((p) => p.coverage?.length === 1 && p.coverage[0] === iso).map(toPlan).filter(Boolean);
-  if (!plans.length) throw new Error(`ChoeSIM has no plan for "${slug}"`);
+  const match = europe ? (p) => p.name.startsWith("Europe (") : (p) => p.coverage?.length === 1 && p.coverage[0] === iso;
+  const plans = feed.filter(match).map(toPlan).filter(Boolean);
+  if (!plans.length) throw new Error(`ChoEsim has no plan for "${slug}"`);
   return {
     provider: "choesim",
     slug,
     // Affiliate-link: /r/CODE zet hun cookie zelf. Met ?ref= op /country/xx/ valt de code weg, want die
     // pagina stuurt door naar /country/<naam>/ zonder de parameter.
-    source_url: `https://choesim.com/r/ANTHONYS50?to=/country/${iso.toLowerCase()}/`,
+    source_url: europe
+      ? "https://choesim.com/regions/europe/?ref=ANTHONYS50" // /r/ stuurt een regiopad naar de homepage; hun script leest ?ref hier zelf
+      : `https://choesim.com/r/ANTHONYS50?to=/country/${iso.toLowerCase()}/`,
     fetched_at: new Date().toISOString(),
     currency: "USD",
     plans,
