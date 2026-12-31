@@ -32,6 +32,8 @@ jobs:
         env:
           # Privefeed van Roam2Go: URL niet publiceren (publieke repo), daarom een secret.
           ROAM2GO_FEED_URL: ${{ secrets.ROAM2GO_FEED_URL }}
+          # Partner-API van eSIMMigo.
+          ESIMMIGO_API_KEY: ${{ secrets.ESIMMIGO_API_KEY }}
 
       # Stopt de workflow als de data er dun of verouderd uitziet: dan blijft de vorige versie live.
       - name: Check the data before deploying
